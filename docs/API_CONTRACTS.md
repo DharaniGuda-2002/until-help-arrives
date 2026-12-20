@@ -1,0 +1,103 @@
+# API Contracts
+
+> Status: **draft, not implemented.** Base path `/api/v1`. JSON only. All request bodies are size-limited and schema-validated; invalid input returns `400` with no echo of the body.
+
+## Public API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/v1/health` | Liveness; returns `{ "status": "ok" }`. No dependency checks that call paid APIs. |
+| GET | `/api/v1/knowledge/manifest` | Current published release: `{ version, publishedAt, checksum }` |
+| GET | `/api/v1/knowledge/updates?since=<version>` | Full release package if newer than `since`, else `204` |
+| GET | `/api/v1/knowledge/playbooks/:id` | One approved playbook |
+| POST | `/api/v1/emergency/interpret` | `EmergencyInput` → `EmergencyInterpretation` (Claude, validated) |
+| GET | `/api/v1/resources?city=<raleigh\|durham>&category=<c>` | Verified resources |
+| GET | `/api/v1/alerts?city=<raleigh\|durham>` | NWS alerts and official notices, each with source and timestamps |
+
+Public endpoints are rate-limited.
+
+## Admin API (protected)
+
+| Method | Endpoint |
+|---|---|
+| POST | `/api/v1/admin/knowledge/refresh` |
+| GET | `/api/v1/admin/candidates` |
+| POST | `/api/v1/admin/candidates/:id/approve` |
+| POST | `/api/v1/admin/candidates/:id/reject` |
+| POST | `/api/v1/admin/knowledge/publish` |
+
+- Every admin route rejects unauthenticated requests (`401`) and unauthorized ones (`403`). Tests cover each route.
+- Cloud Scheduler calls `refresh` with an authenticated service-to-service identity token.
+- The admin auth mechanism for human reviewers is an open decision ([ADR 0005](adr/0005-open-decisions.md)).
+
+## Types
+
+```ts
+export type ScenarioId =
+  | "kitchen_fire"
+  | "extreme_heat"
+  | "power_outage"
+  | "carbon_monoxide"
+  | "severe_storm"
+  | "flooding";
+
+export interface EmergencyInput {
+  description: string;
+  inputMethod: "voice" | "text" | "category";
+  city?: string;
+  county?: string;
+}
+
+export interface EmergencyInterpretation {
+  candidateScenarios: ScenarioId[];
+  reportedFacts: string[];
+  possibleWarningSignals: string[];
+  missingInformation: string[];
+  requiresClarification: boolean;
+}
+
+export interface PlaybookStep {
+  id: string;
+  order: number;
+  instruction: string;
+  sourceIds: string[];
+}
+
+export interface EmergencyPlaybook {
+  scenarioId: ScenarioId;
+  title: string;
+  version: number;
+  reviewedAt: string;
+  steps: PlaybookStep[];
+  sourceIds: string[];
+}
+
+export interface EmergencyResource {
+  id: string;
+  name: string;
+  category: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  phone?: string;
+  sourceUrl: string;
+  verifiedAt: string;
+  availability: "confirmed" | "unknown";
+}
+```
+
+### Planned additions (to confirm in their workflow PRs)
+
+- `EmergencyPlaybook.avoid?: PlaybookStep[]` — "what to avoid" items, sourced like steps.
+- `EmergencyResource.availabilityCheckedAt?: string` — required when `availability` is `"confirmed"`.
+- `BriefingCard` — fields: `location`, `whatHappened`, `peopleAffected`, `symptomsOrHazards[]`, `actionsTaken[]`, `additionalInfo[]`, `unknown[]`; every field may be `"unknown"`; each value records whether the user confirmed it.
+
+### Validation rules
+
+- Claude output is parsed against the `EmergencyInterpretation` schema; any mismatch, unknown `ScenarioId` or extra field is rejected and the client uses its local result.
+- `/emergency/interpret` never returns instruction text. Instructions come only from playbooks.
+- Timestamps are ISO 8601 UTC.
+
+## Related
+
+[Database design](DATABASE_DESIGN.md) · [AI design](AI_DESIGN.md)

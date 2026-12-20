@@ -1,0 +1,42 @@
+name: Bug
+description: Something does not work as specified
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Device / OS / app build / online or offline
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Does this affect emergency guidance, escalation or the briefing card?
+      options:
+        - "No"
+        - "Yes — safety-critical"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression test
+      description: The test that will reproduce this bug before the fix.

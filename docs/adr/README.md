@@ -1,0 +1,11 @@
+# Architecture Decision Records
+
+One file per decision: `NNNN-short-title.md` with Status, Context, Decision, Consequences. Superseded records stay, marked `Superseded by NNNN`.
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-new-repository.md) | New repository instead of evolving the prototype | Accepted |
+| [0002](0002-gcp-not-cloudflare.md) | Google Cloud configuration, no Wrangler folder | Accepted |
+| [0003](0003-on-device-safety-rules.md) | Safety rules run on the device | Accepted |
+| [0004](0004-scenario-ids-vs-initial-playbooks.md) | Six scenario IDs, four initial playbooks | Accepted |
+| [0005](0005-open-decisions.md) | Open decisions | Open |

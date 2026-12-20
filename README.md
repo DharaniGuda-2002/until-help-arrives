@@ -19,3 +19,9 @@ Early development. Screens are not designed yet. Work proceeds one workflow at a
 ## Background
 
 This project grows out of a hackathon prototype: [tavily-hackathon-starter](https://github.com/DharaniGuda-2002/tavily-hackathon-starter) (Python/FastAPI). Ideas, prompts, trusted-domain lists and test questions are ported from it; its code is not reused directly.
+
+## Documentation
+
+Start with [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md) and [docs/SAFETY_AND_PRIVACY.md](docs/SAFETY_AND_PRIVACY.md). Architecture: [HLD](docs/HLD.md), [LLD](docs/LLD.md), [workflows](docs/WORKFLOWS.md). Decisions: [docs/adr](docs/adr/README.md).
+
+Check the docs with `scripts/check-docs.sh`.
