@@ -1,0 +1,2698 @@
+{
+  "id": "8:674",
+  "name": "20 — Recovery home",
+  "type": "FRAME",
+  "absoluteBoundingBox": {
+    "x": 1490.0,
+    "y": 3880.0,
+    "width": 390.0,
+    "height": 844.0
+  },
+  "absoluteRenderBounds": {
+    "x": 1490.0,
+    "y": 3880.0,
+    "width": 390.0,
+    "height": 844.0
+  },
+  "constraints": {
+    "vertical": "TOP",
+    "horizontal": "LEFT"
+  },
+  "clipsContent": true,
+  "fills": [
+    {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+        "r": 0.9686274528503418,
+        "g": 0.9607843160629272,
+        "b": 0.9411764740943909,
+        "a": 1.0
+      },
+      "boundVariables": {
+        "color": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:2:3"
+        }
+      }
+    }
+  ],
+  "strokes": [],
+  "strokeWeight": 1.0,
+  "strokeAlign": "INSIDE",
+  "cornerRadius": 28.0,
+  "effects": [],
+  "blendMode": "PASS_THROUGH",
+  "boundVariables": {
+    "fills": [
+      {
+        "type": "VARIABLE_ALIAS",
+        "id": "VariableID:2:3"
+      }
+    ]
+  },
+  "interactions": [],
+  "children": [
+    {
+      "id": "8:675",
+      "name": "Status bar",
+      "type": "TEXT",
+      "characters": "9:41",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Medium",
+        "fontWeight": 500,
+        "fontSize": 10.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 12.102272033691406,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 3892.0,
+        "width": 50.0,
+        "height": 16.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.593017578125,
+        "y": 3894.620849609375,
+        "width": 18.5006103515625,
+        "height": 7.478515625
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:676",
+      "name": "Status symbols",
+      "type": "TEXT",
+      "characters": "◉   ▮   ▰",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Medium",
+        "fontWeight": 500,
+        "fontSize": 10.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 12.102272033691406,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1790.0,
+        "y": 3892.0,
+        "width": 66.0,
+        "height": 16.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1790.510009765625,
+        "y": 3894.419921875,
+        "width": 44.2744140625,
+        "height": 10.4501953125
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:677",
+      "name": "Back",
+      "type": "TEXT",
+      "characters": "‹  Back",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 12.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 14.522727012634277,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 3914.0,
+        "width": 100.0,
+        "height": 20.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.73291015625,
+        "y": 3917.272705078125,
+        "width": 38.2393798828125,
+        "height": 8.859375
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.1411764770746231,
+            "g": 0.3529411852359772,
+            "b": 0.40784314274787903,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:10"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:10"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:678",
+      "name": "Screen title",
+      "type": "TEXT",
+      "characters": "Support after the emergency.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Bold",
+        "fontWeight": 700,
+        "fontSize": 25.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 30.25568199157715,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 3942.0,
+        "width": 342.0,
+        "height": 58.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.9588623046875,
+        "y": 3946.9658203125,
+        "width": 208.629150390625,
+        "height": 54.431884765625
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.125490203499794,
+            "g": 0.1568627506494522,
+            "b": 0.20000000298023224,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:6"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:6"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:679",
+      "name": "Screen subtitle",
+      "type": "TEXT",
+      "characters": "Find practical next steps as you recover.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 12.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 14.522727012634277,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4002.0,
+        "width": 342.0,
+        "height": 34.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1515.0567626953125,
+        "y": 4005.0,
+        "width": 226.1644287109375,
+        "height": 11.45458984375
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.29411765933036804,
+            "g": 0.3333333432674408,
+            "b": 0.38823530077934265,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:7"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:7"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:680",
+      "name": "Card / One step at a time",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4044.0,
+        "width": 342.0,
+        "height": 88.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.0,
+        "y": 4044.0,
+        "width": 342.0,
+        "height": 88.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8627451062202454,
+            "g": 0.9254902005195618,
+            "b": 0.9372549057006836,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:12"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 18.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:12"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:681",
+      "name": "Card title / One step at a time",
+      "type": "TEXT",
+      "characters": "One step at a time",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 15.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 18.15340805053711,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1530.0,
+        "y": 4057.0,
+        "width": 310.0,
+        "height": 22.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1530.7989501953125,
+        "y": 4059.5634765625,
+        "width": 130.0888671875,
+        "height": 14.504638671875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.125490203499794,
+            "g": 0.1568627506494522,
+            "b": 0.20000000298023224,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:6"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:6"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:682",
+      "name": "Card description / One step at a time",
+      "type": "TEXT",
+      "characters": "Start with immediate needs, then work through longer-term support.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 12.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 14.522727012634277,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1530.0,
+        "y": 4083.0,
+        "width": 310.0,
+        "height": 45.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1530.6817626953125,
+        "y": 4086.0,
+        "width": 265.6097412109375,
+        "height": 26.5908203125
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.29411765933036804,
+            "g": 0.3333333432674408,
+            "b": 0.38823530077934265,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:7"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:7"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:683",
+      "name": "Row / Temporary housing",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4150.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.0,
+        "y": 4150.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:4"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8392156958580017,
+            "g": 0.8666666746139526,
+            "b": 0.886274516582489,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:9"
+            }
+          }
+        }
+      ],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 14.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:4"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:9"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:684",
+      "name": "Row icon background / Temporary housing",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1524.0,
+        "y": 4161.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1524.0,
+        "y": 4161.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8627451062202454,
+            "g": 0.9254902005195618,
+            "b": 0.9372549057006836,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:12"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 12.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:12"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:685",
+      "name": "Row icon / Temporary housing",
+      "type": "TEXT",
+      "characters": "⌂",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 16.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 19.363636016845703,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1533.0,
+        "y": 4169.0,
+        "width": 22.0,
+        "height": 22.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1533.7840576171875,
+        "y": 4172.51220703125,
+        "width": 9.887939453125,
+        "height": 11.48779296875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.1411764770746231,
+            "g": 0.3529411852359772,
+            "b": 0.40784314274787903,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:10"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:10"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:686",
+      "name": "Row title / Temporary housing",
+      "type": "TEXT",
+      "characters": "Temporary housing",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 13.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 15.732954025268555,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4160.0,
+        "width": 250.0,
+        "height": 20.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.51708984375,
+        "y": 4163.08837890625,
+        "width": 120.529296875,
+        "height": 12.71826171875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.125490203499794,
+            "g": 0.1568627506494522,
+            "b": 0.20000000298023224,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:6"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:6"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:687",
+      "name": "Row description / Temporary housing",
+      "type": "TEXT",
+      "characters": "Shelter, relocation and short-term stays.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 11.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 13.3125,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4182.0,
+        "width": 255.0,
+        "height": 26.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.625,
+        "y": 4184.75,
+        "width": 207.9189453125,
+        "height": 10.5
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.29411765933036804,
+            "g": 0.3333333432674408,
+            "b": 0.38823530077934265,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:7"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:7"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:688",
+      "name": "Row chevron / Temporary housing",
+      "type": "TEXT",
+      "characters": "›",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 20.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 24.204544067382812,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1832.0,
+        "y": 4170.0,
+        "width": 16.0,
+        "height": 24.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1833.335205078125,
+        "y": 4178.7158203125,
+        "width": 4.3465576171875,
+        "height": 8.7216796875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:689",
+      "name": "Row / Food and essential supplies",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4222.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.0,
+        "y": 4222.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:4"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8392156958580017,
+            "g": 0.8666666746139526,
+            "b": 0.886274516582489,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:9"
+            }
+          }
+        }
+      ],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 14.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:4"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:9"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:690",
+      "name": "Row icon background / Food and essential supplies",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1524.0,
+        "y": 4233.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1524.0,
+        "y": 4233.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8627451062202454,
+            "g": 0.9254902005195618,
+            "b": 0.9372549057006836,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:12"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 12.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:12"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:691",
+      "name": "Row icon / Food and essential supplies",
+      "type": "TEXT",
+      "characters": "♥",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 16.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 19.363636016845703,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1533.0,
+        "y": 4241.0,
+        "width": 22.0,
+        "height": 22.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1534.1817626953125,
+        "y": 4244.11376953125,
+        "width": 14.0,
+        "height": 12.06787109375
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.1411764770746231,
+            "g": 0.3529411852359772,
+            "b": 0.40784314274787903,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:10"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:10"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:692",
+      "name": "Row title / Food and essential supplies",
+      "type": "TEXT",
+      "characters": "Food and essential supplies",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 13.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 15.732954025268555,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4232.0,
+        "width": 250.0,
+        "height": 20.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.9324951171875,
+        "y": 4235.08837890625,
+        "width": 172.600830078125,
+        "height": 12.57080078125
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.125490203499794,
+            "g": 0.1568627506494522,
+            "b": 0.20000000298023224,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:6"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:6"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:693",
+      "name": "Row description / Food and essential supplies",
+      "type": "TEXT",
+      "characters": "Community support and distribution points.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 11.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 13.3125,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4254.0,
+        "width": 255.0,
+        "height": 26.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.65625,
+        "y": 4256.75,
+        "width": 223.8828125,
+        "height": 10.5
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.29411765933036804,
+            "g": 0.3333333432674408,
+            "b": 0.38823530077934265,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:7"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:7"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:694",
+      "name": "Row chevron / Food and essential supplies",
+      "type": "TEXT",
+      "characters": "›",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 20.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 24.204544067382812,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1832.0,
+        "y": 4242.0,
+        "width": 16.0,
+        "height": 24.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1833.335205078125,
+        "y": 4250.7158203125,
+        "width": 4.3465576171875,
+        "height": 8.7216796875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:695",
+      "name": "Row / Utilities and home damage",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4294.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.0,
+        "y": 4294.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:4"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8392156958580017,
+            "g": 0.8666666746139526,
+            "b": 0.886274516582489,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:9"
+            }
+          }
+        }
+      ],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 14.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:4"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:9"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:696",
+      "name": "Row icon background / Utilities and home damage",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1524.0,
+        "y": 4305.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1524.0,
+        "y": 4305.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8627451062202454,
+            "g": 0.9254902005195618,
+            "b": 0.9372549057006836,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:12"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 12.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:12"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:697",
+      "name": "Row icon / Utilities and home damage",
+      "type": "TEXT",
+      "characters": "⚡",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 16.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 19.363636016845703,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1533.0,
+        "y": 4313.0,
+        "width": 22.0,
+        "height": 22.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1533.0,
+        "y": 4313.1201171875,
+        "width": 16.0,
+        "height": 16.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.1411764770746231,
+            "g": 0.3529411852359772,
+            "b": 0.40784314274787903,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:10"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:10"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:698",
+      "name": "Row title / Utilities and home damage",
+      "type": "TEXT",
+      "characters": "Utilities and home damage",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 13.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 15.732954025268555,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4304.0,
+        "width": 250.0,
+        "height": 20.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.9324951171875,
+        "y": 4307.08837890625,
+        "width": 165.4429931640625,
+        "height": 12.71826171875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.125490203499794,
+            "g": 0.1568627506494522,
+            "b": 0.20000000298023224,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:6"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:6"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:699",
+      "name": "Row description / Utilities and home damage",
+      "type": "TEXT",
+      "characters": "Restoration, cleanup and reporting.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 11.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 13.3125,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4326.0,
+        "width": 255.0,
+        "height": 26.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.96875,
+        "y": 4328.75,
+        "width": 181.267578125,
+        "height": 10.625
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.29411765933036804,
+            "g": 0.3333333432674408,
+            "b": 0.38823530077934265,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:7"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:7"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:700",
+      "name": "Row chevron / Utilities and home damage",
+      "type": "TEXT",
+      "characters": "›",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 20.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 24.204544067382812,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1832.0,
+        "y": 4314.0,
+        "width": 16.0,
+        "height": 24.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1833.335205078125,
+        "y": 4322.7158203125,
+        "width": 4.3465576171875,
+        "height": 8.7216796875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:701",
+      "name": "Row / Financial assistance",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4366.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.0,
+        "y": 4366.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:4"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8392156958580017,
+            "g": 0.8666666746139526,
+            "b": 0.886274516582489,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:9"
+            }
+          }
+        }
+      ],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 14.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:4"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:9"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:702",
+      "name": "Row icon background / Financial assistance",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1524.0,
+        "y": 4377.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1524.0,
+        "y": 4377.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8627451062202454,
+            "g": 0.9254902005195618,
+            "b": 0.9372549057006836,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:12"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 12.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:12"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:703",
+      "name": "Row icon / Financial assistance",
+      "type": "TEXT",
+      "characters": "$",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 16.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 19.363636016845703,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1533.0,
+        "y": 4385.0,
+        "width": 22.0,
+        "height": 22.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1533.727294921875,
+        "y": 4386.9091796875,
+        "width": 8.9317626953125,
+        "height": 14.54541015625
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.1411764770746231,
+            "g": 0.3529411852359772,
+            "b": 0.40784314274787903,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:10"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:10"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:704",
+      "name": "Row title / Financial assistance",
+      "type": "TEXT",
+      "characters": "Financial assistance",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 13.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 15.732954025268555,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4376.0,
+        "width": 250.0,
+        "height": 20.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.9324951171875,
+        "y": 4379.08837890625,
+        "width": 125.5924072265625,
+        "height": 10.0546875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.125490203499794,
+            "g": 0.1568627506494522,
+            "b": 0.20000000298023224,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:6"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:6"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:705",
+      "name": "Row description / Financial assistance",
+      "type": "TEXT",
+      "characters": "Government and community programs.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 11.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 13.3125,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4398.0,
+        "width": 255.0,
+        "height": 26.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.65625,
+        "y": 4400.75,
+        "width": 200.9267578125,
+        "height": 10.625
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.29411765933036804,
+            "g": 0.3333333432674408,
+            "b": 0.38823530077934265,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:7"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:7"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:706",
+      "name": "Row chevron / Financial assistance",
+      "type": "TEXT",
+      "characters": "›",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 20.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 24.204544067382812,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1832.0,
+        "y": 4386.0,
+        "width": 16.0,
+        "height": 24.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1833.335205078125,
+        "y": 4394.7158203125,
+        "width": 4.3465576171875,
+        "height": 8.7216796875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:707",
+      "name": "Row / Health and wellbeing",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4438.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.0,
+        "y": 4438.0,
+        "width": 342.0,
+        "height": 64.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:4"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8392156958580017,
+            "g": 0.8666666746139526,
+            "b": 0.886274516582489,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:9"
+            }
+          }
+        }
+      ],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 14.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:4"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:9"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:708",
+      "name": "Row icon background / Health and wellbeing",
+      "type": "RECTANGLE",
+      "absoluteBoundingBox": {
+        "x": 1524.0,
+        "y": 4449.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1524.0,
+        "y": 4449.0,
+        "width": 40.0,
+        "height": 40.0
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.8627451062202454,
+            "g": 0.9254902005195618,
+            "b": 0.9372549057006836,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:12"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 12.0,
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:12"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:709",
+      "name": "Row icon / Health and wellbeing",
+      "type": "TEXT",
+      "characters": "♡",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 16.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 19.363636016845703,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1533.0,
+        "y": 4457.0,
+        "width": 22.0,
+        "height": 22.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1534.1817626953125,
+        "y": 4460.11376953125,
+        "width": 14.0,
+        "height": 12.06787109375
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.1411764770746231,
+            "g": 0.3529411852359772,
+            "b": 0.40784314274787903,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:10"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:10"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:710",
+      "name": "Row title / Health and wellbeing",
+      "type": "TEXT",
+      "characters": "Health and wellbeing",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Semi Bold",
+        "fontWeight": 600,
+        "fontSize": 13.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 15.732954025268555,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4448.0,
+        "width": 250.0,
+        "height": 20.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.9324951171875,
+        "y": 4451.08837890625,
+        "width": 130.0289306640625,
+        "height": 12.71826171875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.125490203499794,
+            "g": 0.1568627506494522,
+            "b": 0.20000000298023224,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:6"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:6"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:711",
+      "name": "Row description / Health and wellbeing",
+      "type": "TEXT",
+      "characters": "Emotional support and care resources.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 11.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 13.3125,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1576.0,
+        "y": 4470.0,
+        "width": 255.0,
+        "height": 26.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1576.96875,
+        "y": 4472.75,
+        "width": 198.6484375,
+        "height": 10.5
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.29411765933036804,
+            "g": 0.3333333432674408,
+            "b": 0.38823530077934265,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:7"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:7"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:712",
+      "name": "Row chevron / Health and wellbeing",
+      "type": "TEXT",
+      "characters": "›",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 20.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 24.204544067382812,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1832.0,
+        "y": 4458.0,
+        "width": 16.0,
+        "height": 24.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1833.335205078125,
+        "y": 4466.7158203125,
+        "width": 4.3465576171875,
+        "height": 8.7216796875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    },
+    {
+      "id": "8:713",
+      "name": "Recovery note",
+      "type": "TEXT",
+      "characters": "Eligibility and availability must be confirmed with each provider.",
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 10.0,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.0,
+        "lineHeightPx": 12.102272033691406,
+        "lineHeightPercent": 100.0,
+        "lineHeightUnit": "INTRINSIC_%"
+      },
+      "styleOverrideTable": {},
+      "characterStyleOverrides": [],
+      "absoluteBoundingBox": {
+        "x": 1514.0,
+        "y": 4528.0,
+        "width": 342.0,
+        "height": 34.0
+      },
+      "absoluteRenderBounds": {
+        "x": 1514.8807373046875,
+        "y": 4530.38623046875,
+        "width": 297.2398681640625,
+        "height": 9.77294921875
+      },
+      "constraints": {
+        "vertical": "TOP",
+        "horizontal": "LEFT"
+      },
+      "fills": [
+        {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+            "r": 0.3764705955982208,
+            "g": 0.41960784792900085,
+            "b": 0.4627451002597809,
+            "a": 1.0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:2:8"
+            }
+          }
+        }
+      ],
+      "strokes": [],
+      "strokeWeight": 1.0,
+      "strokeAlign": "OUTSIDE",
+      "effects": [],
+      "blendMode": "PASS_THROUGH",
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:2:8"
+          }
+        ]
+      },
+      "interactions": []
+    }
+  ]
+}

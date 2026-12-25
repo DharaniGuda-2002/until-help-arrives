@@ -39,7 +39,7 @@ if [ -f docs/SAFETY_AND_PRIVACY.md ]; then
 fi
 
 # Relative markdown links must resolve (external links and anchors are skipped).
-broken=$(find . -name '*.md' -not -path './node_modules/*' -not -path './.git/*' | while IFS= read -r md; do
+broken=$(find . -name '*.md' -not -path '*/node_modules/*' -not -path './.git/*' | while IFS= read -r md; do
   dir=$(dirname "$md")
   grep -oE '\]\([^)#[:space:]]+' "$md" | sed 's/^](//' | grep -vE '^(https?:|mailto:)' | while IFS= read -r link; do
     [ -e "$dir/$link" ] || echo "FAIL: broken link in $md -> $link"

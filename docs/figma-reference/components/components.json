@@ -1,0 +1,334 @@
+{
+  "components": {
+    "3:22": {
+      "key": "a8952c5e1ce58d415be237d65eb273bc2c575c4c",
+      "name": "Navigation / Bottom / Home",
+      "description": "Primary navigation with Home, Prepare and Map. Get Help Now remains a separate high-priority action.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "2:177": {
+      "key": "16fdee8e2c18c84ddb27563b908b3eff5d9a5c8e",
+      "name": "Home",
+      "description": "",
+      "remote": true,
+      "documentationLinks": []
+    },
+    "3:20": {
+      "key": "70ee3cadb1195dbe5a760c39600c88b6ec588180",
+      "name": "Book open",
+      "description": "",
+      "remote": true,
+      "documentationLinks": []
+    },
+    "2:175": {
+      "key": "e9a07c8b65303539491142d08d68e25706beba6e",
+      "name": "Map pin",
+      "description": "",
+      "remote": true,
+      "documentationLinks": []
+    },
+    "3:10": {
+      "key": "fdb6f9b985c37ab6cbff44b35a7675352431d342",
+      "name": "Button / Emergency",
+      "description": "Reusable action button. Use short sentence-case labels and keep tap target at least 48 px high.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "3:6": {
+      "key": "ab8182e9b051235ae86b8e77f3f56e5d77671af6",
+      "name": "Button / Primary",
+      "description": "Reusable action button. Use short sentence-case labels and keep tap target at least 48 px high.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "3:8": {
+      "key": "3259eec879f6fb1d1e1a4ef46f71397efa10101c",
+      "name": "Button / Secondary",
+      "description": "Reusable action button. Use short sentence-case labels and keep tap target at least 48 px high.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "3:48": {
+      "key": "1b7848d133dd0e7f2997d86d17777dd55795807d",
+      "name": "Navigation / Bottom / Map",
+      "description": "Primary navigation with Home, Prepare and Map. Get Help Now remains a separate high-priority action.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "3:35": {
+      "key": "91f9f48ce1eb460d859467a9a344e28a929e22c1",
+      "name": "Navigation / Bottom / Prepare",
+      "description": "Primary navigation with Home, Prepare and Map. Get Help Now remains a separate high-priority action.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "3:12": {
+      "key": "ae34a11a2d7b4522a1d89cda11abbbaaae7551d8",
+      "name": "Card / Feature",
+      "description": "Feature card for a task or destination. Includes a clear title and one-line explanation.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "3:15": {
+      "key": "c4b429bea9be3826cd33fe0847ee7fb870131773",
+      "name": "Chip / Status",
+      "description": "Compact status label. Always pair status color with clear text.",
+      "remote": false,
+      "documentationLinks": []
+    },
+    "3:17": {
+      "key": "8b9cbfaabadaca662b39731c3e7748438742a4aa",
+      "name": "Row / Resource",
+      "description": "Resource list row with a concise title, secondary details and verified/unknown availability state.",
+      "remote": false,
+      "documentationLinks": []
+    }
+  },
+  "componentSets": {},
+  "usageByScreen": {
+    "3:22": [
+      {
+        "screen": "01 — Home",
+        "instanceId": "8:9",
+        "name": "Bottom navigation / Home"
+      }
+    ],
+    "2:177": [
+      {
+        "screen": "01 — Home",
+        "instanceId": "I8:9;3:24",
+        "name": "Icon / Home"
+      },
+      {
+        "screen": "11 — Nearby help map",
+        "instanceId": "I8:322;3:50",
+        "name": "Icon / Home"
+      },
+      {
+        "screen": "13 — Prepare dashboard",
+        "instanceId": "I8:408;3:37",
+        "name": "Icon / Home"
+      },
+      {
+        "screen": "16 — Emergency kit checklist",
+        "instanceId": "I8:532;3:37",
+        "name": "Icon / Home"
+      },
+      {
+        "screen": "17 — Practice mode",
+        "instanceId": "I8:580;3:37",
+        "name": "Icon / Home"
+      }
+    ],
+    "3:20": [
+      {
+        "screen": "01 — Home",
+        "instanceId": "I8:9;3:28",
+        "name": "Icon / Prepare"
+      },
+      {
+        "screen": "11 — Nearby help map",
+        "instanceId": "I8:322;3:54",
+        "name": "Icon / Prepare"
+      },
+      {
+        "screen": "13 — Prepare dashboard",
+        "instanceId": "I8:408;3:41",
+        "name": "Icon / Prepare"
+      },
+      {
+        "screen": "16 — Emergency kit checklist",
+        "instanceId": "I8:532;3:41",
+        "name": "Icon / Prepare"
+      },
+      {
+        "screen": "17 — Practice mode",
+        "instanceId": "I8:580;3:41",
+        "name": "Icon / Prepare"
+      }
+    ],
+    "2:175": [
+      {
+        "screen": "01 — Home",
+        "instanceId": "I8:9;3:32",
+        "name": "Icon / Map"
+      },
+      {
+        "screen": "11 — Nearby help map",
+        "instanceId": "I8:322;3:58",
+        "name": "Icon / Map"
+      },
+      {
+        "screen": "13 — Prepare dashboard",
+        "instanceId": "I8:408;3:45",
+        "name": "Icon / Map"
+      },
+      {
+        "screen": "16 — Emergency kit checklist",
+        "instanceId": "I8:532;3:45",
+        "name": "Icon / Map"
+      },
+      {
+        "screen": "17 — Practice mode",
+        "instanceId": "I8:580;3:45",
+        "name": "Icon / Map"
+      }
+    ],
+    "3:10": [
+      {
+        "screen": "01 — Home",
+        "instanceId": "8:30",
+        "name": "Button / Get Help Now"
+      },
+      {
+        "screen": "07 — Emergency guide — Kitchen fire",
+        "instanceId": "8:224",
+        "name": "Button / Call 911"
+      },
+      {
+        "screen": "08 — Emergency guide — Possible CO",
+        "instanceId": "8:249",
+        "name": "Button / Call 911"
+      },
+      {
+        "screen": "23 — Play help sound",
+        "instanceId": "8:790",
+        "name": "Button / ▶  PLAY HELP SOUND"
+      }
+    ],
+    "3:6": [
+      {
+        "screen": "02 — Get Help Now",
+        "instanceId": "8:60",
+        "name": "Button / Start voice"
+      },
+      {
+        "screen": "03 — Choose a situation",
+        "instanceId": "8:135",
+        "name": "Button / Continue"
+      },
+      {
+        "screen": "04 — Describe by text",
+        "instanceId": "8:155",
+        "name": "Button / Continue"
+      },
+      {
+        "screen": "05 — Voice helper",
+        "instanceId": "8:169",
+        "name": "Button / Start recording"
+      },
+      {
+        "screen": "06 — Review transcript",
+        "instanceId": "8:193",
+        "name": "Button / Use this description"
+      },
+      {
+        "screen": "09 — Emergency guide — Storm and outage",
+        "instanceId": "8:281",
+        "name": "Button / See nearby support"
+      },
+      {
+        "screen": "10 — Emergency briefing card",
+        "instanceId": "8:314",
+        "name": "Button / I’ll show this to 911"
+      },
+      {
+        "screen": "12 — Resource details",
+        "instanceId": "8:399",
+        "name": "Button / Open directions"
+      },
+      {
+        "screen": "14 — Household profile",
+        "instanceId": "8:488",
+        "name": "Button / Save household profile"
+      },
+      {
+        "screen": "15 — Emergency plan",
+        "instanceId": "8:523",
+        "name": "Button / Save emergency plan"
+      },
+      {
+        "screen": "17 — Practice mode",
+        "instanceId": "8:614",
+        "name": "Button / Start practice"
+      },
+      {
+        "screen": "18 — Practice question",
+        "instanceId": "8:645",
+        "name": "Button / Submit answer"
+      },
+      {
+        "screen": "19 — Practice feedback",
+        "instanceId": "8:670",
+        "name": "Button / Next question"
+      },
+      {
+        "screen": "21 — Temporary housing support",
+        "instanceId": "8:743",
+        "name": "Button / View official resources"
+      },
+      {
+        "screen": "22 — Family safety check-in",
+        "instanceId": "8:775",
+        "name": "Button / Create check-in message"
+      }
+    ],
+    "3:8": [
+      {
+        "screen": "02 — Get Help Now",
+        "instanceId": "8:68",
+        "name": "Button / Describe by text"
+      },
+      {
+        "screen": "06 — Review transcript",
+        "instanceId": "8:195",
+        "name": "Button / Record again"
+      },
+      {
+        "screen": "10 — Emergency briefing card",
+        "instanceId": "8:312",
+        "name": "Button / Edit details"
+      },
+      {
+        "screen": "12 — Resource details",
+        "instanceId": "8:401",
+        "name": "Button / Call location"
+      },
+      {
+        "screen": "15 — Emergency plan",
+        "instanceId": "8:525",
+        "name": "Button / Preview printable plan"
+      },
+      {
+        "screen": "19 — Practice feedback",
+        "instanceId": "8:672",
+        "name": "Button / Review playbook"
+      }
+    ],
+    "3:48": [
+      {
+        "screen": "11 — Nearby help map",
+        "instanceId": "8:322",
+        "name": "Bottom navigation / Map"
+      }
+    ],
+    "3:35": [
+      {
+        "screen": "13 — Prepare dashboard",
+        "instanceId": "8:408",
+        "name": "Bottom navigation / Prepare"
+      },
+      {
+        "screen": "16 — Emergency kit checklist",
+        "instanceId": "8:532",
+        "name": "Bottom navigation / Prepare"
+      },
+      {
+        "screen": "17 — Practice mode",
+        "instanceId": "8:580",
+        "name": "Bottom navigation / Prepare"
+      }
+    ]
+  }
+}
