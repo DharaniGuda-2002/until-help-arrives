@@ -1,0 +1,59 @@
+# Offline Design
+
+> Status: **draft, not implemented.** Offline is a primary requirement, not a fallback.
+
+## Available offline
+
+- Emergency playbooks (bundled release, no first-time sync needed).
+- Basic emergency contact information.
+- Emergency Briefing Card.
+- Household emergency plan.
+- Saved emergency resources (names, addresses, coordinates, verified phone numbers, verification dates).
+- Downloaded map information, only where the provider's licence permits offline caching.
+- Prerecorded help audio.
+- Practice Mode content.
+
+## Online only
+
+- Current weather alerts.
+- Current outage status.
+- Current shelter availability.
+- Newly discovered official updates.
+- Live location-based resource availability.
+
+## Synchronization
+
+```mermaid
+flowchart TD
+    A["App launches"] --> B["Load local SQLite"]
+    B --> C["Display saved information"]
+    C --> D{"Internet available?"}
+    D -->|No| E["Continue offline"]
+    D -->|Yes| F["Request knowledge manifest"]
+    F --> G{"Update available?"}
+    G -->|No| H["Keep local version"]
+    G -->|Yes| I["Download approved package"]
+    I --> J["Validate version and checksum"]
+    J --> K{"Valid package?"}
+    K -->|No| L["Keep previous version"]
+    K -->|Yes| M["Atomic SQLite update"]
+    M --> N["Mark new version active"]
+```
+
+Rules:
+
+- The UI never waits on the network to show guidance.
+- A package is accepted only if its version is newer, its checksum matches, its schema validates, and every step references an included source.
+- The update is one SQLite transaction; interruption or failure leaves the previous release active.
+- `sync_state` records last attempt, last success and active version; Home shows the last successful sync.
+
+## Labelling
+
+- Offline or cached screens show "Saved information — last verified <date>". They never show live statuses.
+- Resource availability offline is always "Availability unknown".
+- Alerts shown from cache are labelled with their fetch time and are not presented as active.
+
+## Device-dependent features
+
+- Speech recognition may not work offline on every device; text and category input are always available.
+- Map tiles: initial release prioritizes the saved resource list and coordinates. Tile caching only after the provider's terms explicitly permit it (OpenFreeMap terms to be checked).

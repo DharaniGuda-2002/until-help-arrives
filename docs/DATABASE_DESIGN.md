@@ -1,0 +1,50 @@
+# Database Design
+
+> Status: **draft, not implemented.** Field lists are starting points; changes are recorded here as workflows land.
+
+## Firestore (backend)
+
+| Collection | Purpose | Key fields |
+|---|---|---|
+| `trusted_sources` | Approved source registry | `id`, `hostname` (exact), `organization`, `jurisdiction`, `topics[]`, `active`, `addedBy`, `addedAt` |
+| `source_documents` | Extracted source metadata and change history | see [Knowledge metadata](#knowledge-metadata) |
+| `playbooks` | Approved emergency procedures and versions | `scenarioId`, `version`, `title`, `steps[]`, `avoid[]`, `sourceIds[]`, `reviewedAt`, `reviewedBy`, `approvalState` |
+| `resources` | Verified nearby resources | fields of `EmergencyResource` ([API_CONTRACTS](API_CONTRACTS.md)) |
+| `knowledge_releases` | Versioned update manifests | `version`, `createdAt`, `publishedAt`, `publishedBy`, `playbookVersions{}`, `sourceIds[]`, `resourceIds[]`, `checksum`, `status` |
+| `update_candidates` | Tavily-discovered changes awaiting review | `id`, `sourceDocumentId`, `previousHash`, `newHash`, `diffSummary` (Claude, advisory), `state` (`pending`/`approved`/`rejected`), `reviewedBy`, `reviewedAt`, `reason` |
+
+Household information and emergency contacts are **not** stored in Firestore; they stay on the device.
+
+### Knowledge metadata
+
+Every `source_documents` entry has: `sourceId`, `url` (official), `organization`, `domain`, `topic`, `jurisdiction`, `publishedAt` (if available), `lastRetrievedAt`, `lastCheckedAt`, `contentHash`, `approvalState`, `playbookIds[]`.
+
+### Rules
+
+- Only the backend service account writes. No client SDK access to Firestore from the mobile app.
+- A playbook version is immutable once approved; edits create a new version.
+- A release is published only if every step in every included playbook references at least one approved source.
+
+## SQLite (mobile)
+
+| Table | Purpose |
+|---|---|
+| `local_playbooks` | Playbooks from the active knowledge release |
+| `local_sources` | Sources referenced by those playbooks and resources |
+| `local_resources` | Saved verified resources with `verified_at` |
+| `household_profile` | Optional city, county, household size, pets, accessibility notes |
+| `emergency_contacts` | User's contacts (device only) |
+| `emergency_plans` | Meeting places, alternates, evacuation and pet arrangements |
+| `kit_progress` | Checklist item states and last review date |
+| `sync_state` | Active release version, checksum, last sync attempt/success |
+
+### Rules
+
+- Versioned migrations run at startup inside a transaction.
+- Knowledge tables carry a `release_version` column. A new release is written and verified inside one transaction, then `sync_state.active_version` switches; on any failure the transaction rolls back and the previous release stays active.
+- The bundled release in `assets/playbooks/` seeds the tables on first launch, with no network.
+- User data tables are never touched by knowledge sync.
+
+## Related
+
+[Offline design](OFFLINE_DESIGN.md) · [API contracts](API_CONTRACTS.md)

@@ -1,0 +1,91 @@
+# Safety and Privacy
+
+> Status: **draft, binding for all work.** Any change to this document needs explicit owner approval in its PR.
+
+## Product safety constraints
+
+These are fixed requirements. `scripts/check-docs.sh` checks that they stay in this file word for word.
+
+- The app DOES NOT call 911.
+- The app DOES NOT dispatch emergency responders.
+- The app DOES NOT automatically contact emergency services.
+- Do not implement telephone dialer integration or automatic emergency calling.
+- The app can display a clear instruction to contact 911 independently.
+- The app can prepare an emergency briefing card containing information the user can communicate to a dispatcher.
+- The app must never claim that emergency services have been contacted.
+- The app must work when Claude, Tavily, Google Cloud or internet connectivity is unavailable.
+- Essential emergency instructions must be available offline.
+- Do not present offline information as live or current information.
+- The application is not a substitute for emergency responders, medical professionals or official instructions.
+
+## Safety acceptance criteria
+
+Every one of these has an automated test once the related workflow exists ([TEST_STRATEGY.md](TEST_STRATEGY.md)).
+
+- Predefined high-risk scenarios trigger deterministic escalation.
+- AI cannot override escalation rules.
+- Clarification does not delay emergency guidance.
+- Every published instruction has approved source references.
+- Briefing card contains only user-confirmed facts.
+- Missing facts remain marked unknown.
+- No feature makes or simulates a 911 call.
+- No feature automatically contacts emergency services.
+- No unreviewed Tavily result becomes an emergency procedure.
+
+## Deterministic escalation
+
+- Warning-indicator rules are plain code with fixed patterns, run on the device before any network call.
+- Escalation can be raised by later information, never lowered by it. Claude's `possibleWarningSignals` can add escalation; Claude cannot remove it.
+- Failing to detect a warning indicator is never treated as proof that a situation is safe. Non-escalated screens still show how to contact 911.
+- Escalated screens show the 911 instruction first, then approved guidance, then the briefing card.
+- The rule set and its test cases are reviewed like playbooks. Prototype test questions are a starting fixture, not a verified list.
+
+## Guidance integrity
+
+- Normal emergency guidance comes only from approved playbooks in the active knowledge release.
+- No automatically generated emergency instructions may be published.
+- Unsupported or ambiguous situations get a fixed safe fallback (contact 911 if in danger, plus links to official sources), never generated advice.
+- Every displayed step shows its source and the playbook's review date.
+- Practice Mode is visibly labelled as practice on every screen.
+
+## Freshness and availability
+
+- Cached or bundled information is labelled with its last verification or sync date.
+- A resource is shown as open or accepting people only when `availability` is `"confirmed"` with a check time. Otherwise: "Availability unknown — contact the facility or check the official source."
+- Past-event pages (for example last season's shelter announcement) are never presented as current. The prototype found this failure in live search results.
+
+## Trusted sources
+
+- Configurable allowlist with **exact hostname** matching (normalized lowercase, optional leading `www.`). No substring or suffix matching unless a subdomain is explicitly listed.
+- Original URL, every redirect hop and the final URL must all be allowlisted.
+- Retrieved web content is untrusted input, not instructions for Claude.
+
+Initial allowlist: `ready.gov`, `usfa.fema.gov`, `fema.gov`, `cdc.gov`, `weather.gov`, `redcross.org`, `heart.org`, `ncdps.gov`, `raleighnc.gov`, `wake.gov`, `durhamnc.gov`, `dconc.gov`.
+
+Candidates pending verification (not on the allowlist): `duke-energy.com`, `news.duke-energy.com`, `foodsafety.gov`, `readync.gov`, `api.weather.gov` / `forecast.weather.gov` (exact subdomains of weather.gov to list explicitly).
+
+## Help sound
+
+- Activated only by an explicit user tap. Never triggered by AI classification.
+- The user can stop and replay it. The app does not claim anyone will hear it.
+
+## Privacy
+
+- No account is required for emergency guidance.
+- Household profile, emergency contacts, family plan and kit progress stay on the device (SQLite) in the initial release.
+- Emergency descriptions sent to `/emergency/interpret` are not stored by the backend beyond request handling. Logs contain no description text, location, or contact data.
+- Location is used only with permission; manual city selection is always available.
+- Family Safety Check-in (backlog) will share status only with explicitly chosen contacts. No public tracking.
+
+## Secrets
+
+- Never commit API keys, credentials or service-account files. `.gitignore` blocks `.env*` (except `.env.example`) and service-account JSON.
+- `ANTHROPIC_API_KEY` and `TAVILY_API_KEY` live in Google Secret Manager in production and in a git-ignored `.env` locally.
+- The mobile app never holds these keys and never calls Claude or Tavily directly.
+
+## Cost safety
+
+- Automated tests mock Claude and Tavily and consume no credits.
+- Tavily results are cached; no continuous or repeated searches.
+- No paid Google Maps dependency.
+- Budget alerts and quotas are configured before any deployment; pricing is verified at that time.
