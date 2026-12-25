@@ -1,0 +1,50 @@
+name: Workflow
+description: A complete user workflow from docs/WORKFLOWS.md
+labels: ["type:workflow"]
+body:
+  - type: input
+    id: workflow
+    attributes:
+      label: Workflow
+      placeholder: e.g. Workflow 5 — Emergency Briefing Card
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      placeholder: As a <user>, I want <capability>, so that <benefit>.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: edge-cases
+    attributes:
+      label: Edge cases and failure behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests (unit, integration, e2e)
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Docs to update
+      placeholder: e.g. API_CONTRACTS.md, DATABASE_DESIGN.md
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checklist
+      options:
+        - label: Does not call, dial or contact emergency services, and never claims to.
+        - label: Escalation is deterministic and not delayed by AI, clarification or network.
+        - label: Offline behaviour defined; cached data labelled with dates.
+        - label: Guidance comes only from approved playbooks with sources.

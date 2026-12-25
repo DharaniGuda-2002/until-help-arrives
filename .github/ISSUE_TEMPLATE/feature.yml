@@ -1,0 +1,40 @@
+name: Feature
+description: A new capability or supporting change
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      placeholder: As a <user>, I want <capability>, so that <benefit>.
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+    validations:
+      required: true
+  - type: textarea
+    id: edge-cases
+    attributes:
+      label: Edge cases and failure behaviour
+      description: Offline, API failure, permission denied, invalid data.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests to write first
+      description: Behaviour-level tests, including negative and boundary cases.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checklist
+      options:
+        - label: Does not call, dial or contact emergency services, and never claims to.
+        - label: Works without Claude, Tavily, Cloud Run or internet where it affects emergency guidance.
+        - label: Shows no unreviewed or AI-written emergency instructions.
+        - label: Normal tests mock external APIs (no credits used).
