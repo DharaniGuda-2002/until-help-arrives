@@ -1,0 +1,42 @@
+# Screen-to-route mapping
+
+> Status: **approved by the repository owner on 2026-12-25.** Design source: [screen-manifest.json](screen-manifest.json).
+
+Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are never put in a URL.
+
+| # | Screen | Node | Route |
+|---|---|---|---|
+| 01 | Home | 8:4 | `/` (tab) |
+| 02 | Get Help Now | 8:48 | `/emergency` |
+| 03 | Choose a situation | 8:90 | `/emergency/category` |
+| 04 | Describe by text | 8:137 | `/emergency/describe` |
+| 05 | Voice helper | 8:157 | `/emergency/voice` |
+| 06 | Review transcript | 8:180 | `/emergency/transcript` |
+| 07 | Kitchen fire guide | 8:200 | `/emergency/guide/kitchen_fire` |
+| 08 | Possible CO guide | 8:227 | `/emergency/guide/carbon_monoxide` |
+| 09 | Storm and outage (chooser) | 8:252 | `/emergency/storm-outage` |
+| 10 | Emergency briefing card | 8:284 | `/emergency/briefing` |
+| 11 | Nearby help map | 8:317 | `/map` (tab) |
+| 12 | Resource details | 8:367 | `/map/[resourceId]` |
+| 13 | Prepare dashboard | 8:403 | `/prepare` (tab) |
+| 14 | Household profile | 8:454 | `/prepare/profile` |
+| 15 | Emergency plan | 8:490 | `/prepare/plan` |
+| 16 | Emergency kit checklist | 8:527 | `/prepare/kit` |
+| 17 | Practice mode | 8:575 | `/prepare/practice` |
+| 18 | Practice question | 8:616 | `/prepare/practice/[scenarioId]` |
+| 19 | Practice feedback | 8:647 | `/prepare/practice/[scenarioId]/feedback` |
+| 20 | Recovery home | 8:674 | `/recovery` |
+| 21 | Temporary housing support | 8:714 | `/recovery/accommodation` |
+| 22 | Family safety check-in | 8:745 | None: backlog |
+| 23 | Play help sound | 8:777 | `/emergency/help-sound` |
+| 24 | Settings and offline content | 8:795 | `/settings` |
+
+## Agreed differences from the design
+
+- No dialer: "Call 911" becomes a non-tappable instruction; resource phone numbers are plain text.
+- Medical emergency and gas leak show the 911 instruction and the safe fallback.
+- The extreme heat guide, safe fallback and clarification screens have no design; build them from existing components.
+- Get Help Now appears on every screen outside the emergency flow.
+- Every practice screen is labelled as practice. The severe storm scenario is left out until it has an approved playbook.
+- Settings covers appearance, city and offline content status.
+- Guidance text in the design is sample copy, not approved playbook content.
