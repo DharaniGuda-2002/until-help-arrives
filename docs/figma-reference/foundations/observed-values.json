@@ -1,0 +1,747 @@
+{
+  "foundations": {
+    "colors": [
+      {
+        "hex": "#202833",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 29
+      },
+      {
+        "hex": "#606B76",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 25
+      },
+      {
+        "hex": "#4B5563",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 15
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 8
+      },
+      {
+        "hex": "#FFFFFF",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 4
+      },
+      {
+        "hex": "#D6DDE2",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 4
+      },
+      {
+        "hex": "#F7F5F0",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 2
+      },
+      {
+        "hex": "#DCECEF",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 1
+      },
+      {
+        "hex": "#EEF2F3",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#202833",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#4B5563",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#606B76",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#B42318",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#F5EBD5",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#E4F2EA",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#E4EEF6",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#D6DDE2",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#111820",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#1C2732",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#253340",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#F4F6F8",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#C2CBD3",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#9AA8B5",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#83C1CA",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#FF7B70",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#3D3320",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#203C32",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#23384A",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#364553",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      }
+    ],
+    "typography": [
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 13.0,
+        "lineHeight": 15.732954025268555,
+        "count": 27
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 24
+      },
+      {
+        "family": "Inter",
+        "weight": 500,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 7
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 28.0,
+        "lineHeight": 33.8863639831543,
+        "count": 2
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 16.0,
+        "lineHeight": 19.363636016845703,
+        "count": 2
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 15.0,
+        "lineHeight": 18.15340805053711,
+        "count": 2
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 40.0,
+        "lineHeight": 48.409088134765625,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 18.0,
+        "lineHeight": 21.784090042114258,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 32.0,
+        "lineHeight": 38.727272033691406,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 12.0,
+        "lineHeight": 14.522727012634277,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 13.0,
+        "lineHeight": 15.732954025268555,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 14.0,
+        "lineHeight": 16.94318199157715,
+        "count": 1
+      }
+    ]
+  },
+  "screens": {
+    "colors": [
+      {
+        "hex": "#606B76",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 122
+      },
+      {
+        "hex": "#202833",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 119
+      },
+      {
+        "hex": "#4B5563",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 100
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 97
+      },
+      {
+        "hex": "#FFFFFF",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 83
+      },
+      {
+        "hex": "#D6DDE2",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 83
+      },
+      {
+        "hex": "#DCECEF",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 79
+      },
+      {
+        "hex": "#244A68",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 25
+      },
+      {
+        "hex": "#F7F5F0",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 24
+      },
+      {
+        "hex": "#FFFFFF",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 22
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 22
+      },
+      {
+        "hex": "#5F4718",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 16
+      },
+      {
+        "hex": "#E4EEF6",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 14
+      },
+      {
+        "hex": "#66727D",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 10
+      },
+      {
+        "hex": "#66727D",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 10
+      },
+      {
+        "hex": "#F5EBD5",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 10
+      },
+      {
+        "hex": "#8A1C13",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 9
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 7
+      },
+      {
+        "hex": "#D6DDE2",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 6
+      },
+      {
+        "hex": "#FDE8E7",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 5
+      },
+      {
+        "hex": "#B42318",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 4
+      },
+      {
+        "hex": "#000000",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 4
+      },
+      {
+        "hex": "#FFFFFF",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 4
+      },
+      {
+        "hex": "#B42318",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 3
+      },
+      {
+        "hex": "#E4F2EA",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 2
+      },
+      {
+        "hex": "#216047",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 2
+      }
+    ],
+    "typography": [
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 16.0,
+        "lineHeight": 19.363636016845703,
+        "count": 82
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 12.0,
+        "lineHeight": 14.522727012634277,
+        "count": 67
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 58
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 13.0,
+        "lineHeight": 15.732954025268555,
+        "count": 56
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 20.0,
+        "lineHeight": 24.204544067382812,
+        "count": 56
+      },
+      {
+        "family": "Inter",
+        "weight": 500,
+        "size": 10.0,
+        "lineHeight": 12.102272033691406,
+        "count": 48
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 12.0,
+        "lineHeight": 14.522727012634277,
+        "count": 31
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 15.0,
+        "lineHeight": 18.15340805053711,
+        "count": 30
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 25.0,
+        "lineHeight": 30.25568199157715,
+        "count": 24
+      },
+      {
+        "family": "Inter",
+        "weight": 500,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 16
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 10.0,
+        "lineHeight": 12.102272033691406,
+        "count": 12
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 11
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 12.0,
+        "lineHeight": 14.522727012634277,
+        "count": 10
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 10.0,
+        "lineHeight": 12.102272033691406,
+        "count": 9
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 9.0,
+        "lineHeight": 10.892045021057129,
+        "count": 7
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 13.0,
+        "lineHeight": 15.732954025268555,
+        "count": 2
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 2
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 30.0,
+        "lineHeight": 36.30681610107422,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 500,
+        "size": 17.0,
+        "lineHeight": 20.573863983154297,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 500,
+        "size": 12.0,
+        "lineHeight": 14.522727012634277,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 700,
+        "size": 34.0,
+        "lineHeight": 41.147727966308594,
+        "count": 1
+      }
+    ]
+  },
+  "components": {
+    "colors": [
+      {
+        "hex": "#66727D",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 6
+      },
+      {
+        "hex": "#66727D",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 6
+      },
+      {
+        "hex": "#FFFFFF",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 5
+      },
+      {
+        "hex": "#D6DDE2",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 5
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 4
+      },
+      {
+        "hex": "#4B5563",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 3
+      },
+      {
+        "hex": "#202833",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 3
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 3
+      },
+      {
+        "hex": "#1E1E1E",
+        "opacity": 1.0,
+        "use": "strokes",
+        "count": 2
+      },
+      {
+        "hex": "#FFFFFF",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 2
+      },
+      {
+        "hex": "#245A68",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#DCECEF",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#B42318",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#E4EEF6",
+        "opacity": 1.0,
+        "use": "fills",
+        "count": 1
+      },
+      {
+        "hex": "#244A68",
+        "opacity": 1.0,
+        "use": "text",
+        "count": 1
+      }
+    ],
+    "typography": [
+      {
+        "family": "Inter",
+        "weight": 500,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 6
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 16.0,
+        "lineHeight": 19.363636016845703,
+        "count": 3
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 11.0,
+        "lineHeight": 13.3125,
+        "count": 3
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 13.0,
+        "lineHeight": 15.732954025268555,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 16.0,
+        "lineHeight": 19.363636016845703,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 17.0,
+        "lineHeight": 20.573863983154297,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 14.0,
+        "lineHeight": 16.94318199157715,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 12.0,
+        "lineHeight": 14.522727012634277,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "size": 15.0,
+        "lineHeight": 18.15340805053711,
+        "count": 1
+      },
+      {
+        "family": "Inter",
+        "weight": 400,
+        "size": 12.0,
+        "lineHeight": 14.522727012634277,
+        "count": 1
+      }
+    ]
+  }
+}
