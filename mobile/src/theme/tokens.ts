@@ -58,7 +58,7 @@ export const colors: Record<ColorScheme, ThemeColors> = { light, dark };
 
 export const spacing = { xxs: 4, xs: 8, sm: 12, md: 16, lg: 20, xl: 24, xxl: 32 } as const;
 
-export const radii = { row: 14, button: 16, card: 20, pill: 999 } as const;
+export const radii = { icon: 12, row: 14, button: 16, notice: 18, card: 20, pill: 999 } as const;
 
 export const minTouchTarget = 48;
 
@@ -74,5 +74,7 @@ export const typography = {
   heading: { fontFamily: fonts.semiBold, fontSize: 16, lineHeight: 20 },
   body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 22 },
   label: { fontFamily: fonts.semiBold, fontSize: 13, lineHeight: 18 },
+  // Figma uses 10-11 px in places; 12 is the smallest size used in the app.
+  small: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 16 },
   caption: { fontFamily: fonts.semiBold, fontSize: 12, lineHeight: 16 },
 } as const;
