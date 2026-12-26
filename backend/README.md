@@ -7,7 +7,7 @@ One Fastify service (TypeScript, Node.js 22.18 or later, no build step). It help
 | `GET /api/v1/health` | Liveness. No paid calls. |
 | `POST /api/v1/emergency/interpret` | Sorts and quotes a description. Never returns instructions. |
 
-The app does not call this service yet, and it is not deployed.
+The app calls it only when built with this service's address (`EXPO_PUBLIC_API_URL`). It is not deployed.
 
 ## Run
 
@@ -40,4 +40,4 @@ Descriptions are sent to the Claude API and are not stored or logged here. Logs 
 ## Before deploying
 
 - Rate limits are kept in memory for each running instance. Cap the number of instances and set a spending limit for the API key.
-- Check the Claude API data retention terms for the chosen model, and update the app's privacy text.
+- Check the Claude API data retention terms for the chosen model, and check that the app's privacy text still matches.

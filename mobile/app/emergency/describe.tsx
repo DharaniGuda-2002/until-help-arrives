@@ -1,26 +1,46 @@
-import { useState } from 'react';
+import { router, useNavigation } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { DangerNotice, escalatedTitle } from '@/modules/emergency/DangerNotice';
+import { Suggestion } from '@/modules/emergency/Suggestion';
 import { SituationRow } from '@/modules/emergency/SituationRow';
+import { canInterpret, interpretDescription } from '@/modules/emergency/api.client';
 import { evaluateDescription } from '@/modules/emergency/safety.rules';
-import { situations } from '@/modules/emergency/situations';
+import { situations, type ScenarioId } from '@/modules/emergency/situations';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radii, spacing, typography } from '@/theme/tokens';
 
 const prompt = 'What happened? What can you see or feel?';
 
-/** The description lives only in this screen's state. Do not save, log or link it. */
+const privacyText = {
+  offline: 'What you type stays on this phone and is not saved.',
+  online:
+    'When you continue, your words are sent to our server and to Claude, an AI service, to suggest a situation. Claude may keep them for up to 30 days. Leave out names and addresses. To send nothing, go back and choose a situation.',
+};
+
+/** Do not save, log or link the description. It leaves the phone only through interpret(). */
 export default function Describe() {
   const { colors } = useTheme();
   const [step, setStep] = useState<'write' | 'question' | 'choose'>('write');
   const [description, setDescription] = useState('');
   const [escalated, setEscalated] = useState(false);
   const [isBlank, setIsBlank] = useState(false);
+  const [suggestion, setSuggestion] = useState<ScenarioId | null>();
+  const lastSent = useRef('');
+  const isOpen = useRef(true);
+  const navigation = useNavigation();
   const heading = [typography.label, { color: colors.textPrimary }];
+
+  useEffect(() => {
+    isOpen.current = true;
+    return () => {
+      isOpen.current = false;
+    };
+  }, []);
 
   // Escalation is only ever raised here, even if the words are deleted later.
   function escalate() {
@@ -35,8 +55,26 @@ export default function Describe() {
     if (evaluateDescription(text).escalated) escalate();
   }
 
+  // Never awaited: the danger question and the full list must not depend on the network.
+  async function interpret(text: string) {
+    if (!canInterpret() || text === lastSent.current) return;
+    lastSent.current = text;
+    setSuggestion(undefined);
+    const result = await interpretDescription(text);
+    if (!isOpen.current) return;
+    if (result?.hasWarning) {
+      escalate();
+      // A guide may already be open on top of this screen.
+      if (!navigation.isFocused()) router.setParams({ escalated: 'true' });
+    }
+    if (text !== lastSent.current) return;
+    setSuggestion(result?.scenarioId ?? null);
+    if (!result) lastSent.current = '';
+  }
+
   function submit() {
     if (!description.trim()) return setIsBlank(true);
+    void interpret(description.trim());
     // The rules miss many real descriptions, so no match leads to a direct question.
     setStep(escalated ? 'choose' : 'question');
   }
@@ -78,12 +116,12 @@ export default function Describe() {
               Write a few words, or go back and choose a situation.
             </Text>
           )}
-          <Button label="Continue" onPress={submit} />
           <NoticeCard
             tone="information"
             title="Privacy"
-            text="What you type stays on this phone and is not saved."
+            text={canInterpret() ? privacyText.online : privacyText.offline}
           />
+          <Button label="Continue" onPress={submit} />
         </>
       )}
       {step === 'question' && (
@@ -101,6 +139,7 @@ export default function Describe() {
           <Text accessibilityRole="header" style={[typography.heading, { color: colors.textPrimary }]}>
             Choose the closest situation
           </Text>
+          {canInterpret() && <Suggestion scenarioId={suggestion} escalated={escalated} />}
           {situations.map(({ id }) => (
             <SituationRow key={id} id={id} escalated={escalated} />
           ))}
