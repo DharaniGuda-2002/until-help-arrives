@@ -25,6 +25,14 @@ Set `CLAUDE_MODEL` to a Claude model ID and `ANTHROPIC_API_KEY` to a key in `.en
 npm run typecheck && npm run lint && npm test
 ```
 
+## Try the real Claude API
+
+```bash
+npm run try-claude
+```
+
+This sends the 45 made-up descriptions in `evals/descriptions.json` to Claude and compares the result with the phone's danger-sign rules. It uses paid credits and never runs in CI. It is a small check, not an accuracy measurement.
+
 ## Privacy
 
 Descriptions are sent to the Claude API and are not stored or logged here. Logs hold the method, route, status and timing, never the body, query string or IP address.
