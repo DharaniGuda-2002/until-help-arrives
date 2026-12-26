@@ -1,6 +1,6 @@
 # AI Design
 
-> Status: **draft.** AI 1 is implemented in the backend but not connected to the app. All AI calls run on the backend. The app works without them.
+> Status: **draft.** AI 1 is connected to the text screen when the app has a server address. All AI calls run on the backend. The app works without them.
 
 ## Principles
 

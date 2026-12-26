@@ -124,3 +124,10 @@ it('says the description stays on the phone', async () => {
   await open();
   expect(screen.getByText(/stays on this phone/)).toBeTruthy();
 });
+
+it('shows no suggestion without a server', async () => {
+  await open();
+  await type('The house is on fire');
+  await press('Continue');
+  expect(screen.queryByTestId('suggestion')).toBeNull();
+});

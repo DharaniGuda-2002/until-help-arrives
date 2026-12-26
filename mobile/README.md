@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules and describing by text (offline, without AI) are built. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules and describing by text are built. With a server address, the text screen also suggests a situation. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
 
 ```bash
 npm ci
@@ -14,6 +14,10 @@ npm run typecheck && npm run lint && npm test
 ```
 
 Colors, spacing and type live in `src/theme/tokens.ts`. Use those tokens instead of hard-coded values.
+
+## Server address
+
+Set `EXPO_PUBLIC_API_URL` in `.env` to the backend's address, without a slash at the end. Without it, descriptions never leave the phone and the text screen shows no suggestion. The address is built into the app, so never put a key in it. See `../backend/README.md` to run the backend.
 
 ## Offline guides
 

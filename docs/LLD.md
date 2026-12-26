@@ -119,6 +119,7 @@ sequenceDiagram
 Key rules:
 
 - Escalation is shown before any network call and is never removed by a later result.
+- The app shows a suggestion next to the full list and never waits for it. A warning in a late reply also reaches a guide that is already open.
 - If the backend fails or returns invalid data, the local result stands.
 - Playbook text always comes from SQLite (approved release), never from the API response.
 
