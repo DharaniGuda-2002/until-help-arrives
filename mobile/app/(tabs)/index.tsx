@@ -26,7 +26,7 @@ export default function Home() {
       <NoticeCard
         tone="emergency"
         title="Get clear next steps"
-        text="Tell us what is happening. Choose voice, text or a situation to see reviewed guidance."
+        text="Choose your situation to see how to get help."
       >
         <GetHelpNowButton />
       </NoticeCard>

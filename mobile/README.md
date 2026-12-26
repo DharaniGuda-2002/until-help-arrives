@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation and Home are built; Prepare, Map, Recovery and Get Help Now are placeholders.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home and the situation picker are built. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
 
 ```bash
 npm ci
