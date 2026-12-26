@@ -6,6 +6,7 @@ import { Screen } from '@/components/Screen';
 import { DangerNotice } from '@/modules/emergency/DangerNotice';
 import { GuideSteps } from '@/modules/emergency/GuideSteps';
 import { OfficialSources } from '@/modules/emergency/OfficialSources';
+import { escalateSituation } from '@/modules/emergency/safety.rules';
 import { findSituation, officialSources } from '@/modules/emergency/situations';
 import { useGuide } from '@/modules/knowledge/guides';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -35,7 +36,7 @@ export default function GuideScreen() {
       title={situation?.title ?? 'Situation not recognized'}
       subtitle="Follow official emergency instructions."
     >
-      <DangerNotice />
+      <DangerNotice escalated={situation && escalateSituation(situation.id).escalated} />
       {guide === undefined && (
         <Text style={[typography.body, { color: colors.textSecondary }]}>Opening saved guide…</Text>
       )}
