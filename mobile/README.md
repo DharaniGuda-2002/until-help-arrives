@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: no designed screens yet.
+Expo app (TypeScript, Expo Router). Early development: navigation and Home are built; Prepare, Map, Recovery and Get Help Now are placeholders.
 
 ```bash
 npm ci
