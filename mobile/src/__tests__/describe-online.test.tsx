@@ -20,13 +20,17 @@ const reply = (body: unknown, status = 200) => ({
   status,
   json: async () => body,
 });
-const result = (candidateScenarios: string[], possibleWarningSignals: string[] = []) =>
+const result = (
+  candidateScenarios: string[],
+  possibleWarningSignals: string[] = [],
+  requiresClarification = false,
+) =>
   reply({
     candidateScenarios,
     possibleWarningSignals,
     reportedFacts: [],
     missingInformation: [],
-    requiresClarification: false,
+    requiresClarification,
   });
 
 let answers: { resolve: (value: unknown) => void; reject: (error: Error) => void }[];
@@ -191,4 +195,82 @@ it('ignores an older suggestion after an edit, but not its warning', async () =>
   await press('No');
   expect(slot().getByRole('link', { name: /^Flooding/ })).toBeTruthy();
   expect(screen.getByText(escalated)).toBeTruthy();
+});
+
+describe('when the description is unclear', () => {
+  const which = 'Which fits best?';
+  const addDetails = 'Add what you see, hear or smell';
+  const several = result(['power_outage', 'severe_storm', 'flooding', 'extreme_heat'], [], true);
+  const vague = result([], [], true);
+
+  it('offers up to three situations and the full list', async () => {
+    await send();
+    await answer(several);
+    await press('No');
+    expect(slot().getByText(which)).toBeTruthy();
+    expect(screen.getByText('All situations')).toBeTruthy();
+    const names = slot().getAllByRole('link').map((row) => row.props.accessibilityLabel);
+    expect(names).toEqual([
+      expect.stringMatching(/^Power outage/),
+      expect.stringMatching(/^Severe weather/),
+      expect.stringMatching(/^Flooding/),
+    ]);
+    expect(screen.getAllByRole('link')).toHaveLength(12);
+    await fireEvent.press(slot().getByRole('link', { name: /^Severe weather/ }));
+    expect(screen).toHavePathname('/emergency/guide/severe_storm');
+  });
+
+  it('does not repeat a situation or offer an unknown one', async () => {
+    await send();
+    await answer(result(['earthquake', 'flooding', 'flooding'], [], true));
+    await press('No');
+    expect(slot().queryByText(which)).toBeNull();
+    expect(slot().getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('shows one suggestion if the list is already open, so it does not move', async () => {
+    await send();
+    await press('No');
+    await answer(several);
+    expect(slot().queryByText(which)).toBeNull();
+    expect(slot().getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('does not get in the way of the danger question', async () => {
+    await send();
+    await answer(several);
+    expect(screen.getByText('Is anyone hurt, trapped or in danger?')).toBeTruthy();
+    expect(screen.queryByText(which)).toBeNull();
+  });
+
+  it('offers to add details once, keeping the words', async () => {
+    await send();
+    await press('No');
+    await answer(vague);
+    expect(screen.getAllByRole('link')).toHaveLength(9);
+    expect(slot().getByText('No clear match yet')).toBeTruthy();
+    await press(addDetails);
+    expect(screen.getByLabelText(/^What happened/)).toHaveProp('value', text);
+    await send(`${text} and it is dark`);
+    await press('No');
+    await answer(vague, 1);
+    expect(screen.queryByRole('button', { name: addDetails })).toBeNull();
+    expect(slot().getByText(noMatch)).toBeTruthy();
+  });
+
+  it('does not ask for more typing once the 911 instruction is showing', async () => {
+    await send();
+    await press('Yes');
+    await answer(vague);
+    expect(screen.queryByRole('button', { name: addDetails })).toBeNull();
+    expect(slot().getByText(noMatch)).toBeTruthy();
+  });
+
+  it.each(['yes', null])('does not ask when the flag is %j', async (flag) => {
+    await send();
+    await press('No');
+    await answer(result([], [], flag as never));
+    expect(slot().getByText(noMatch)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: addDetails })).toBeNull();
+  });
 });
