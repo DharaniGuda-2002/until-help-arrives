@@ -33,6 +33,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 
 ## Agreed differences from the design
 
+- Describe by text: a yes/no danger question is added when no danger sign is found (owner decision, 2026-12-26). The location field is left out until the map uses it.
 - No dialer: "Call 911" becomes a non-tappable instruction; resource phone numbers are plain text.
 - Medical emergency and gas leak show the 911 instruction and the safe fallback.
 - The extreme heat guide, safe fallback and clarification screens have no design; build them from existing components.

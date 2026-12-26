@@ -43,9 +43,9 @@ describe('Get Help Now screen', () => {
     expect(screen).toHavePathname(path);
   });
 
-  it('does not offer voice or text input before they work', async () => {
+  it('does not offer voice input before it works', async () => {
     await open('/emergency');
-    expect(screen.queryByText(/speak it|start voice|type it/i)).toBeNull();
+    expect(screen.queryByText(/speak it|start voice/i)).toBeNull();
   });
 });
 
