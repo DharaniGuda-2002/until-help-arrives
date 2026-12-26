@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation, Home and the situation picker are built. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker and offline guide storage are built. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
 
 ```bash
 npm ci
@@ -14,3 +14,7 @@ npm run typecheck && npm run lint && npm test
 ```
 
 Colors, spacing and type live in `src/theme/tokens.ts`. Use those tokens instead of hard-coded values.
+
+## Offline guides
+
+`assets/playbooks/release.json` ships with the app and is saved to SQLite on first launch. If the database cannot be opened, the app reads the file directly. To add an owner-approved guide, edit the file, raise `version`, and update the approved list in `src/modules/knowledge/__tests__/release.test.ts`. A release with a missing source, an untrusted link or steps out of order is rejected as a whole.

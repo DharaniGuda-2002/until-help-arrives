@@ -3,21 +3,24 @@ import { useState } from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 
 import { LinkRow } from '@/components/LinkRow';
+import { hostnameOf } from '@/modules/knowledge/trusted-hosts';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
 
-import { officialSources } from './situations';
+interface OfficialSourcesProps {
+  sources: readonly { name: string; url: string }[];
+}
 
-export function OfficialSources() {
+export function OfficialSources({ sources }: OfficialSourcesProps) {
   const { colors } = useTheme();
   const [failedHost, setFailedHost] = useState<string | null>(null);
 
-  async function open(source: (typeof officialSources)[number]) {
+  async function open(url: string) {
     setFailedHost(null);
     try {
-      await Linking.openURL(source.url);
+      await Linking.openURL(url);
     } catch {
-      setFailedHost(source.hostname);
+      setFailedHost(hostnameOf(url));
     }
   }
 
@@ -26,13 +29,13 @@ export function OfficialSources() {
       <Text accessibilityRole="header" style={[typography.caption, { color: colors.textMuted }]}>
         OFFICIAL SOURCES
       </Text>
-      {officialSources.map((source) => (
+      {sources.map(({ name, url }) => (
         <LinkRow
-          key={source.hostname}
-          title={source.name}
-          description={`${source.hostname} · needs internet`}
+          key={url}
+          title={name}
+          description={`${hostnameOf(url)} · needs internet`}
           icon={ExternalLink}
-          onPress={() => open(source)}
+          onPress={() => open(url)}
         />
       ))}
       {failedHost && (
