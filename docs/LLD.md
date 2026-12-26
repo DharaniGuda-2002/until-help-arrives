@@ -56,7 +56,7 @@ mobile/
     playbooks/               Bundled approved knowledge release
 ```
 
-`safety.rules.ts` is an addition to the spec layout: escalation must work offline, so the deterministic rules run on the device. The backend runs the same rule set (shared fixtures keep them in step).
+`safety.rules.ts` is an addition to the spec layout: escalation must work offline, so the deterministic rules run on the device. The backend runs the same rule set (`shared/safety-fixtures.json` keeps them in step). The signs are listed in [SAFETY_RULES.md](SAFETY_RULES.md).
 
 ## Backend structure
 

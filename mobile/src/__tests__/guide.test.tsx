@@ -7,7 +7,8 @@ import * as bundled from '@/modules/knowledge/bundled-release';
 import { installRelease } from '@/modules/knowledge/playbook.repository';
 import { testRelease } from '@/test/release-fixture';
 
-const danger = 'In immediate danger? Call 911 yourself.';
+// escalation.test.tsx checks which wording each situation gets.
+const danger = /Call 911 yourself/;
 
 async function open(initialUrl: string) {
   await renderRouter('./app', { initialUrl });

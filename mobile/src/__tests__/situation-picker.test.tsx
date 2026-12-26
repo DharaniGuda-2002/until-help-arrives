@@ -2,7 +2,8 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import { Linking } from 'react-native';
 
-const danger = 'In immediate danger? Call 911 yourself.';
+// escalation.test.tsx checks which wording each situation gets.
+const danger = /Call 911 yourself/;
 
 async function open(initialUrl: string) {
   await renderRouter('./app', { initialUrl });
