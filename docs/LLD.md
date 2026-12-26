@@ -63,7 +63,8 @@ mobile/
 ```text
 backend/
   src/
-    index.ts                 Fastify app factory + server start
+    index.ts                 Configuration + server start
+    app.ts                   Fastify app factory
     routes/
       emergency.routes.ts
       knowledge.routes.ts

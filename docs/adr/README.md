@@ -9,3 +9,4 @@ One file per decision: `NNNN-short-title.md` with Status, Context, Decision, Con
 | [0003](0003-on-device-safety-rules.md) | Safety rules run on the device | Accepted |
 | [0004](0004-scenario-ids-vs-initial-playbooks.md) | Six scenario IDs, four initial playbooks | Accepted |
 | [0005](0005-open-decisions.md) | Open decisions | Open |
+| [0006](0006-zod-validation.md) | Zod for backend validation | Accepted |

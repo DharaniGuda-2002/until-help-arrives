@@ -1,0 +1,35 @@
+# Backend
+
+One Fastify service (TypeScript, Node.js 22.18 or later, no build step). It helps the app understand a typed description when there is internet. The app works without it.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/v1/health` | Liveness. No paid calls. |
+| `POST /api/v1/emergency/interpret` | Sorts and quotes a description. Never returns instructions. |
+
+The app does not call this service yet, and it is not deployed.
+
+## Run
+
+```bash
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+Set `CLAUDE_MODEL` to a Claude model ID and `ANTHROPIC_API_KEY` to a key in `.env`. Never commit `.env`. Each interpretation request to a running server uses paid credits. Tests do not.
+
+## Check
+
+```bash
+npm run typecheck && npm run lint && npm test
+```
+
+## Privacy
+
+Descriptions are sent to the Claude API and are not stored or logged here. Logs hold the method, route, status and timing, never the body, query string or IP address.
+
+## Before deploying
+
+- Rate limits are kept in memory for each running instance. Cap the number of instances and set a spending limit for the API key.
+- Check the Claude API data retention terms for the chosen model, and update the app's privacy text.

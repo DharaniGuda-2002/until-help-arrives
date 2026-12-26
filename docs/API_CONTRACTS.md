@@ -1,6 +1,6 @@
 # API Contracts
 
-> Status: **draft, not implemented.** Base path `/api/v1`. JSON only. All request bodies are size-limited and schema-validated; invalid input returns `400` with no echo of the body.
+> Status: **draft.** Implemented: `health` and `emergency/interpret`. Base path `/api/v1`. JSON only. All request bodies are size-limited and schema-validated; invalid input returns `400` with no echo of the body.
 
 ## Public API
 
@@ -52,7 +52,7 @@ export interface EmergencyInterpretation {
   candidateScenarios: ScenarioId[];
   reportedFacts: string[];
   possibleWarningSignals: string[];
-  missingInformation: string[];
+  missingInformation: ("location" | "people_affected" | "symptoms_or_hazards" | "actions_taken")[];
   requiresClarification: boolean;
 }
 
@@ -95,6 +95,8 @@ export interface EmergencyResource {
 ### Validation rules
 
 - Claude output is parsed against the `EmergencyInterpretation` schema; any mismatch, unknown `ScenarioId` or extra field is rejected and the client uses its local result.
+- `reportedFacts` and `possibleWarningSignals` hold only exact quotes of the description. Facts that are not quotes are dropped. A warning that is not a quote is replaced with the whole description, so the warning is kept.
+- Errors are `{ "error": "<code>" }`: `400 invalid_request`, `413 request_too_large`, `429 too_many_requests`, `503 interpretation_unavailable`. On any error the app uses its local result.
 - `/emergency/interpret` never returns instruction text. Instructions come only from playbooks.
 - Timestamps are ISO 8601 UTC.
 

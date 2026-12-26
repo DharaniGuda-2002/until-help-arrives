@@ -1,13 +1,13 @@
 # AI Design
 
-> Status: **draft, not implemented.** All AI calls run on the backend. The app works without them.
+> Status: **draft.** AI 1 is implemented in the backend but not connected to the app. All AI calls run on the backend. The app works without them.
 
 ## Principles
 
 - AI helps understand the user and organize facts. It does not decide safety and does not write emergency instructions.
 - Every Claude response is schema-validated before use. Invalid output is rejected and the safe local path is used.
 - No LangChain, LangGraph, agent framework, vector database or second LLM provider initially.
-- Model ID and token limits are configuration, chosen when the interpretation workflow is built.
+- The model ID is configuration (`CLAUDE_MODEL`). If the model declines a request, the API retries it on another Claude model within the same call. If that fails too, the app uses its local result.
 
 ## Capabilities
 
