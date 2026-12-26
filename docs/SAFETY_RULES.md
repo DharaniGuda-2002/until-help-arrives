@@ -42,7 +42,7 @@ Extreme heat, severe weather, flooding and power outage keep the usual reminder,
 
 ## Known limits
 
-Fixed patterns miss many real descriptions. On the last set of phrases written without looking at the rules, they caught **9 of 30** danger descriptions and wrongly escalated 0 of 15 ordinary questions. This is one small hand-written check, not an accuracy measurement. Examples missed: "he got hit by a car", "hes got a fever of 105", "current pulled my friend under".
+Fixed patterns miss many real descriptions. On a set of phrases that was not used to tune them, they caught **9 of 30** danger descriptions and wrongly escalated 0 of 15 ordinary questions. This is one small check, with phrases written by the author of the rules, not an accuracy measurement. Examples missed: "he got hit by a car", "hes got a fever of 105", "current pulled my friend under".
 
 - The fixtures in `shared/safety-fixtures.json` were used to write the rules, so passing them does not show how well the rules work on new wording.
 - English only. Descriptions in Spanish or other languages are not recognised.
