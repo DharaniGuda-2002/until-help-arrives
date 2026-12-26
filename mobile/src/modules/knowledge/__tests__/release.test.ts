@@ -1,0 +1,56 @@
+import { testRelease } from '@/test/release-fixture';
+
+import { bundledRelease } from '../bundled-release';
+import { validateRelease } from '../release';
+
+type Mutable = ReturnType<typeof testRelease>;
+
+it('accepts a valid release', () => {
+  expect(validateRelease(testRelease())).toEqual(testRelease());
+});
+
+it.each<[string, (r: Mutable) => void]>([
+  ['a version below 1', (r) => (r.version = 0)],
+  ['a fractional version', (r) => (r.version = 1.5)],
+  ['an invalid publish date', (r) => (r.publishedAt = 'yesterday')],
+  ['an impossible date', (r) => (r.playbooks[0].reviewedAt = '2026-02-31')],
+  ['a missing review date', (r) => (r.playbooks[0].reviewedAt = '')],
+  ['an unknown scenario', (r) => (r.playbooks[0].scenarioId = 'gas_leak' as never)],
+  ['a repeated scenario', (r) => r.playbooks.push(r.playbooks[0])],
+  ['a blank title', (r) => (r.playbooks[0].title = '  ')],
+  ['no steps', (r) => (r.playbooks[0].steps = [])],
+  ['a blank instruction', (r) => (r.playbooks[0].steps[0].instruction = ' ')],
+  ['a gap in the step order', (r) => (r.playbooks[0].steps[1].order = 3)],
+  ['steps out of order', (r) => r.playbooks[0].steps.reverse()],
+  ['a step without a source', (r) => (r.playbooks[0].steps[0].sourceIds = [])],
+  ['a step with an unknown source', (r) => (r.playbooks[0].steps[0].sourceIds = ['nope'])],
+  ['an avoid item without a source', (r) => (r.playbooks[0].avoid[0].sourceIds = [])],
+  ['a step source the playbook does not list', (r) => (r.playbooks[0].sourceIds = ['s1'])],
+  ['a repeated source ID', (r) => r.sources.push(r.sources[0])],
+  ['a blank organization', (r) => (r.sources[0].organization = '')],
+  ['an http source', (r) => (r.sources[0].url = 'http://www.ready.gov/x')],
+  ['a source off the allowlist', (r) => (r.sources[0].url = 'https://example.com/')],
+  ['a lookalike hostname', (r) => (r.sources[0].url = 'https://ready.gov.example.com/')],
+  ['an unlisted subdomain', (r) => (r.sources[0].url = 'https://blog.ready.gov/')],
+  ['a hostname in the user part', (r) => (r.sources[0].url = 'https://ready.gov@example.com/')],
+  ['a source that is not a URL', (r) => (r.sources[0].url = 'ready.gov')],
+])('rejects a release with %s', (_, change) => {
+  const release = testRelease();
+  change(release);
+  expect(() => validateRelease(release)).toThrow(/Invalid release/);
+});
+
+it.each([null, undefined, 'text', [], {}, { version: 1 }])('rejects %p', (value) => {
+  expect(() => validateRelease(value)).toThrow(/Invalid release/);
+});
+
+describe('bundled release', () => {
+  it('is valid', () => {
+    expect(() => validateRelease(bundledRelease)).not.toThrow();
+  });
+
+  // Change this list only together with owner-approved content.
+  it('contains only approved playbooks', () => {
+    expect(bundledRelease.playbooks.map((p) => p.scenarioId)).toEqual([]);
+  });
+});

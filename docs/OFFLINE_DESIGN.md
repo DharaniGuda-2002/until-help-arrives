@@ -1,6 +1,6 @@
 # Offline Design
 
-> Status: **draft, not implemented.** Offline is a primary requirement, not a fallback.
+> Status: **draft.** Implemented: bundled release, local storage and the guide screen. Downloads and checksums are not. Offline is a primary requirement, not a fallback.
 
 ## Available offline
 

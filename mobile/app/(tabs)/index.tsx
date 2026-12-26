@@ -9,20 +9,25 @@ import { LinkRow } from '@/components/LinkRow';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { StatusChip } from '@/components/StatusChip';
+import { useSavedGuideCount } from '@/modules/knowledge/guides';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
 
 export default function Home() {
   const router = useRouter();
   const { colors } = useTheme();
+  const savedGuides = useSavedGuideCount();
   return (
     <Screen
       kind="tab"
       title="A little more prepared."
       subtitle="Until Help Arrives · Local guidance for Raleigh–Durham."
     >
-      {/* No approved playbooks are bundled yet, so this must not say "ready". */}
-      <StatusChip label="Offline guide not available yet" tone="warning" />
+      {savedGuides > 0 ? (
+        <StatusChip label={`Offline guides saved: ${savedGuides}`} tone="success" />
+      ) : (
+        <StatusChip label="Offline guide not available yet" tone="warning" />
+      )}
       <NoticeCard
         tone="emergency"
         title="Get clear next steps"

@@ -1,6 +1,6 @@
 # Database Design
 
-> Status: **draft, not implemented.** Field lists are starting points; changes are recorded here as workflows land.
+> Status: **draft.** Implemented on mobile: `local_playbooks`, `local_sources` and `sync_state.active_version`. Field lists are starting points; changes are recorded here as workflows land.
 
 ## Firestore (backend)
 
@@ -43,6 +43,7 @@ Every `source_documents` entry has: `sourceId`, `url` (official), `organization`
 - Versioned migrations run at startup inside a transaction.
 - Knowledge tables carry a `release_version` column. A new release is written and verified inside one transaction, then `sync_state.active_version` switches; on any failure the transaction rolls back and the previous release stays active.
 - The bundled release in `assets/playbooks/` seeds the tables on first launch, with no network.
+- A playbook is stored as validated JSON in one row per scenario. If SQLite cannot be opened, the app reads the bundled release directly.
 - User data tables are never touched by knowledge sync.
 
 ## Related

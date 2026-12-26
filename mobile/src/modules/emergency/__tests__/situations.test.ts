@@ -1,20 +1,6 @@
-import { findSituation, officialSources, scenarioIds, situations } from '../situations';
+import { isTrustedUrl } from '@/modules/knowledge/trusted-hosts';
 
-// Initial allowlist in docs/SAFETY_AND_PRIVACY.md.
-const allowlist = [
-  'ready.gov',
-  'usfa.fema.gov',
-  'fema.gov',
-  'cdc.gov',
-  'weather.gov',
-  'redcross.org',
-  'heart.org',
-  'ncdps.gov',
-  'raleighnc.gov',
-  'wake.gov',
-  'durhamnc.gov',
-  'dconc.gov',
-];
+import { findSituation, officialSources, scenarioIds } from '../situations';
 
 describe('situations', () => {
   it('registers the six agreed scenario IDs', () => {
@@ -36,10 +22,6 @@ describe('situations', () => {
     expect(findSituation(id)?.scenarioId).toBeNull();
   });
 
-  it('claims no approved playbook until one exists', () => {
-    expect(situations.filter((s) => s.hasApprovedPlaybook)).toEqual([]);
-  });
-
   it.each(['', 'unknown', 'KITCHEN_FIRE', 'constructor', '__proto__', undefined])(
     'does not recognize %p',
     (id) => {
@@ -51,10 +33,6 @@ describe('situations', () => {
 describe('official sources', () => {
   it('uses https and exact allowlisted hostnames', () => {
     expect(officialSources.length).toBeGreaterThan(0);
-    for (const { url } of officialSources) {
-      const { protocol, hostname } = new URL(url);
-      expect(protocol).toBe('https:');
-      expect(allowlist).toContain(hostname.replace(/^www\./, ''));
-    }
+    for (const { url } of officialSources) expect(isTrustedUrl(url)).toBe(true);
   });
 });

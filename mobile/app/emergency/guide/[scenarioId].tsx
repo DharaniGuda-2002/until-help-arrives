@@ -1,15 +1,34 @@
 import { useLocalSearchParams } from 'expo-router';
+import { Text } from 'react-native';
 
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { DangerNotice } from '@/modules/emergency/DangerNotice';
+import { GuideSteps } from '@/modules/emergency/GuideSteps';
 import { OfficialSources } from '@/modules/emergency/OfficialSources';
-import { findSituation } from '@/modules/emergency/situations';
+import { findSituation, officialSources } from '@/modules/emergency/situations';
+import { useGuide } from '@/modules/knowledge/guides';
+import { useTheme } from '@/theme/ThemeProvider';
+import { typography } from '@/theme/tokens';
 
-// Shows the safe fallback for every situation until approved playbooks can be stored and shown.
-export default function Guide() {
+function SafeFallback() {
+  return (
+    <>
+      <NoticeCard
+        tone="information"
+        title="No approved guide yet"
+        text="This app has no reviewed steps for this situation. Use the official sources below."
+      />
+      <OfficialSources sources={officialSources} />
+    </>
+  );
+}
+
+export default function GuideScreen() {
   const { scenarioId } = useLocalSearchParams<{ scenarioId: string }>();
+  const { colors } = useTheme();
   const situation = findSituation(scenarioId);
+  const guide = useGuide(situation?.scenarioId ?? null);
   return (
     <Screen
       kind="emergency"
@@ -17,12 +36,11 @@ export default function Guide() {
       subtitle="Follow official emergency instructions."
     >
       <DangerNotice />
-      <NoticeCard
-        tone="information"
-        title="No approved guide yet"
-        text="This app has no reviewed steps for this situation. Use the official sources below."
-      />
-      <OfficialSources />
+      {guide === undefined && (
+        <Text style={[typography.body, { color: colors.textSecondary }]}>Opening saved guide…</Text>
+      )}
+      {guide === null && <SafeFallback />}
+      {guide && <GuideSteps guide={guide} />}
     </Screen>
   );
 }

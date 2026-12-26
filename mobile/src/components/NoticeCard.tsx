@@ -7,12 +7,13 @@ import { radii, spacing, typography } from '@/theme/tokens';
 interface NoticeCardProps {
   title: string;
   text: string;
-  tone: 'emergency' | 'information';
+  tone: keyof typeof tones;
   children?: ReactNode;
 }
 
 const tones = {
   emergency: { surface: 'emergencySurface', text: 'onEmergencySurface' },
+  warning: { surface: 'warningSurface', text: 'onWarningSurface' },
   information: { surface: 'informationSurface', text: 'onInformationSurface' },
 } as const;
 
