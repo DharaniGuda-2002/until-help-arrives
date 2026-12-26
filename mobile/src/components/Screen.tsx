@@ -39,7 +39,11 @@ export function Screen({ title, subtitle, kind, children }: ScreenProps) {
       edges={isTab ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}
       style={[styles.screen, { backgroundColor: colors.background }]}
     >
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
         {!isTab && <BackButton />}
         <View style={styles.heading}>
           <Text

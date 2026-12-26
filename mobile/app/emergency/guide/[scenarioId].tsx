@@ -26,7 +26,10 @@ function SafeFallback() {
 }
 
 export default function GuideScreen() {
-  const { scenarioId } = useLocalSearchParams<{ scenarioId: string }>();
+  const { scenarioId, escalated } = useLocalSearchParams<{
+    scenarioId: string;
+    escalated?: string;
+  }>();
   const { colors } = useTheme();
   const situation = findSituation(scenarioId);
   const guide = useGuide(situation?.scenarioId ?? null);
@@ -36,7 +39,11 @@ export default function GuideScreen() {
       title={situation?.title ?? 'Situation not recognized'}
       subtitle="Follow official emergency instructions."
     >
-      <DangerNotice escalated={situation && escalateSituation(situation.id).escalated} />
+      <DangerNotice
+        escalated={
+          escalated === 'true' || (situation && escalateSituation(situation.id).escalated)
+        }
+      />
       {guide === undefined && (
         <Text style={[typography.body, { color: colors.textSecondary }]}>Opening saved guide…</Text>
       )}

@@ -1,17 +1,31 @@
 import { useRouter } from 'expo-router';
 import List from 'lucide-react-native/icons/list';
+import Pencil from 'lucide-react-native/icons/pencil';
+import { Text } from 'react-native';
 
 import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { DangerNotice } from '@/modules/emergency/DangerNotice';
 import { SituationRow, StormOutageRow } from '@/modules/emergency/SituationRow';
+import { useTheme } from '@/theme/ThemeProvider';
+import { typography } from '@/theme/tokens';
 
-// Voice and text input join this screen in their own workflows.
+// Voice input joins this screen in its own workflow.
 export default function Emergency() {
   const router = useRouter();
+  const { colors } = useTheme();
   return (
-    <Screen kind="emergency" title="What’s happening?" subtitle="Choose the closest situation.">
+    <Screen kind="emergency" title="What’s happening?" subtitle="Choose the easiest way to tell us.">
       <DangerNotice />
+      <LinkRow
+        title="Type it"
+        description="Write a few words. You can edit before continuing."
+        icon={Pencil}
+        onPress={() => router.push('/emergency/describe')}
+      />
+      <Text accessibilityRole="header" style={[typography.label, { color: colors.textMuted }]}>
+        OR CHOOSE A SITUATION
+      </Text>
       <SituationRow id="kitchen_fire" />
       <SituationRow id="extreme_heat" />
       <StormOutageRow />

@@ -48,7 +48,7 @@ Fixed patterns miss many real descriptions. On a set of phrases that was not use
 - English only. Descriptions in Spanish or other languages are not recognised.
 - Some harmless questions escalate, such as "how do I use a fire extinguisher".
 
-A screen that accepts a description must therefore not rely on these rules alone.
+A screen that accepts a description must therefore not rely on these rules alone. When no sign is found, the text screen asks "Is anyone hurt, trapped or in danger?" Yes and Not sure show the 911 instruction. No keeps the usual reminder.
 
 ## Related
 

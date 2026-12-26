@@ -6,19 +6,22 @@ import { radii, spacing, typography } from '@/theme/tokens';
 interface ButtonProps {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'emergency';
+  variant?: 'primary' | 'secondary' | 'emergency';
 }
 
 export function Button({ label, onPress, variant = 'primary' }: ButtonProps) {
   const { colors } = useTheme();
+  const isSecondary = variant === 'secondary';
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      style={[styles.button, { backgroundColor: colors[variant] }]}
+      style={[styles.button, { backgroundColor: isSecondary ? colors.primarySurface : colors[variant] }]}
     >
-      <Text style={[typography.heading, { color: colors.onAction }]}>{label}</Text>
+      <Text style={[typography.heading, { color: isSecondary ? colors.primary : colors.onAction }]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
