@@ -1,6 +1,6 @@
 # Safety Rules
 
-> Status: **draft, awaiting owner approval.** The danger signs below are a proposal. They have not been checked by a medical or emergency professional.
+> Status: **approved by the repository owner on 2026-12-26.** The danger signs have not been checked by a medical or emergency professional. Changes to them need owner approval.
 
 `mobile/src/modules/emergency/safety.rules.ts` looks for danger signs on the device, with no network or AI ([ADR 0003](adr/0003-on-device-safety-rules.md)). A match shows "Call 911 yourself now." The rules give no other advice.
 
