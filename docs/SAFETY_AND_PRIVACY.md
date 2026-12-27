@@ -83,7 +83,7 @@ Starts only after a tap. It reads only what the guide screen shows, with the 911
 
 - No account is required for emergency guidance.
 - With a server address, the app checks for new guides at launch. The request contains only the saved version number.
-- Household profile, emergency contacts, family plan and kit progress stay on the device (SQLite) in the initial release. Android backups are turned off, so Google does not receive a copy. An iPhone backup may include them, and the profile and plan screens say so.
+- Household profile, emergency contacts, family plan, kit progress and recovery tasks stay on the device (SQLite) in the initial release. Android backups are turned off, so Google does not receive a copy. An iPhone backup may include them, and the profile, plan and recovery checklist screens say so.
 - Phone numbers of emergency contacts are plain text. The app never calls or messages a contact.
 - The emergency plan leaves the app only when the user opens the phone's print screen and prints it or saves a PDF.
 - Emergency descriptions sent to `/emergency/interpret` are not stored by the backend beyond request handling. Logs contain no description text, location, or contact data.
