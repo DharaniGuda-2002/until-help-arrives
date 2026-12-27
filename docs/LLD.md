@@ -35,7 +35,7 @@ mobile/
         briefing.ts              Briefing card fields and unknown details
         EmergencyProvider.tsx    Escalation, description and card, in memory only
       voice/
-        speech.service.ts        expo-speech-recognition + expo-speech
+        speech.service.ts        Speech to words, live only; read-aloud comes later
         audio.service.ts         expo-audio help sound
       map/
         map.service.ts

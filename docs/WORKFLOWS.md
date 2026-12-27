@@ -69,7 +69,7 @@ flowchart TD
     I --> J["Option to read aloud"]
 ```
 
-The user can also edit the transcript as text instead of re-recording.
+The user can also edit the transcript as text instead of re-recording. Danger signs are checked while the user speaks. If speech is missing, refused or fails, the screen says so and offers typing.
 
 ## Workflow 4: Audible help
 

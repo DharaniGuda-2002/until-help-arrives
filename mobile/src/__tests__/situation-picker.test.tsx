@@ -42,11 +42,6 @@ describe('Get Help Now screen', () => {
     await choose(name);
     expect(screen).toHavePathname(path);
   });
-
-  it('does not offer voice input before it works', async () => {
-    await open('/emergency');
-    expect(screen.queryByText(/speak it|start voice/i)).toBeNull();
-  });
 });
 
 describe('situation list', () => {

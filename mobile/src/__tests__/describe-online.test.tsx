@@ -275,3 +275,15 @@ describe('when the description is unclear', () => {
     expect(screen.queryByRole('button', { name: addDetails })).toBeNull();
   });
 });
+
+it('says so before sending words that were spoken', async () => {
+  await screen.unmount();
+  await renderRouter('./app', { initialUrl: '/emergency/transcript' });
+  expect(screen.getByText(/your words are sent to our server and to Claude/)).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('What you said'), text);
+  await press('Use this description');
+  expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toEqual({
+    description: text,
+    inputMethod: 'voice',
+  });
+});

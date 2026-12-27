@@ -55,5 +55,5 @@ Rules:
 
 ## Device-dependent features
 
-- Speech recognition may not work offline on every device; text and category input are always available.
+- Speech recognition may not work offline on every device; text and category input are always available. The app asks for recognition on the phone when the phone supports it for US English. On Android 12 and older it cannot confirm that, so it uses the phone's own service.
 - Map tiles: initial release prioritizes the saved resource list and coordinates. Tile caching only after the provider's terms explicitly permit it (OpenFreeMap terms to be checked).
