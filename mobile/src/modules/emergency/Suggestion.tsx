@@ -10,7 +10,6 @@ import { SituationRow } from './SituationRow';
 interface SuggestionProps {
   /** Undefined while waiting, null when there was no usable reply. */
   result: Interpretation | null | undefined;
-  escalated: boolean;
   /** Set only when the app may ask for more words. */
   onAddDetails?: () => void;
 }
@@ -19,7 +18,7 @@ interface SuggestionProps {
  * All wording is fixed here, never written by Claude. With one suggestion or none the height stays
  * the same, so a late reply does not move the list below.
  */
-export function Suggestion({ result, escalated, onAddDetails }: SuggestionProps) {
+export function Suggestion({ result, onAddDetails }: SuggestionProps) {
   const { colors } = useTheme();
   const scenarioIds = result?.scenarioIds ?? [];
   const canAsk = result?.isUnclear && scenarioIds.length === 0 && onAddDetails;
@@ -31,7 +30,7 @@ export function Suggestion({ result, escalated, onAddDetails }: SuggestionProps)
     <View testID="suggestion" accessibilityLiveRegion="polite" style={styles.group}>
       <Text style={heading}>{title}</Text>
       {scenarioIds.map((id) => (
-        <SituationRow key={id} id={id} escalated={escalated} />
+        <SituationRow key={id} id={id} />
       ))}
       {scenarioIds.length === 0 && (
         <View style={styles.slot}>

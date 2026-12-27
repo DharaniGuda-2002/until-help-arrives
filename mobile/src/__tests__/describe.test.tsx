@@ -117,7 +117,7 @@ it('never puts the description in the path', async () => {
   await type('The house is on fire');
   await press('Continue');
   await choose(/^Kitchen fire/);
-  expect(screen).toHavePathnameWithParams('/emergency/guide/kitchen_fire?escalated=true');
+  expect(screen).toHavePathnameWithParams('/emergency/guide/kitchen_fire');
 });
 
 it('says the description stays on the phone', async () => {

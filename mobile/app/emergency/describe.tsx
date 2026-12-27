@@ -1,11 +1,12 @@
-import { router, useNavigation } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
-import { DangerNotice, escalatedTitle } from '@/modules/emergency/DangerNotice';
+import { TextField } from '@/components/TextField';
+import { DangerNotice } from '@/modules/emergency/DangerNotice';
+import { useEmergency } from '@/modules/emergency/EmergencyProvider';
 import { Suggestion } from '@/modules/emergency/Suggestion';
 import { SituationRow } from '@/modules/emergency/SituationRow';
 import {
@@ -13,10 +14,9 @@ import {
   interpretDescription,
   type Interpretation,
 } from '@/modules/emergency/api.client';
-import { evaluateDescription } from '@/modules/emergency/safety.rules';
 import { situations } from '@/modules/emergency/situations';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radii, spacing, typography } from '@/theme/tokens';
+import { spacing, typography } from '@/theme/tokens';
 
 const prompt = 'What happened? What can you see or feel?';
 
@@ -31,34 +31,17 @@ export default function Describe() {
   const { colors } = useTheme();
   const [step, setStep] = useState<'write' | 'question' | 'choose'>('write');
   const [description, setDescription] = useState('');
-  const [escalated, setEscalated] = useState(false);
+  const { escalated, escalate, checkWords, setDescription: putOnBrief } = useEmergency();
   const [isBlank, setIsBlank] = useState(false);
   const [result, setResult] = useState<Interpretation | null>();
   const [hasAsked, setHasAsked] = useState(false);
   const isListOpen = useRef(false);
   const lastSent = useRef('');
-  const isOpen = useRef(true);
-  const navigation = useNavigation();
-  const heading = [typography.label, { color: colors.textPrimary }];
-
-  useEffect(() => {
-    isOpen.current = true;
-    return () => {
-      isOpen.current = false;
-    };
-  }, []);
-
-  // Escalation is only ever raised here, even if the words are deleted later.
-  function escalate() {
-    if (escalated) return;
-    setEscalated(true);
-    AccessibilityInfo.announceForAccessibility(escalatedTitle);
-  }
 
   function change(text: string) {
     setDescription(text);
     setIsBlank(false);
-    if (evaluateDescription(text).escalated) escalate();
+    checkWords(text);
   }
 
   // Never awaited: the danger question and the full list must not depend on the network.
@@ -67,12 +50,8 @@ export default function Describe() {
     lastSent.current = text;
     setResult(undefined);
     const reply = await interpretDescription(text);
-    if (!isOpen.current) return;
-    if (reply?.hasWarning) {
-      escalate();
-      // A guide may already be open on top of this screen.
-      if (!navigation.isFocused()) router.setParams({ escalated: 'true' });
-    }
+    // Reaches every emergency screen, including a guide that is already open.
+    if (reply?.hasWarning) escalate();
     if (text !== lastSent.current) return;
     // Extra rows would move the list under the user's finger, so a late reply adds only one.
     setResult(
@@ -96,6 +75,7 @@ export default function Describe() {
 
   function submit() {
     if (!description.trim()) return setIsBlank(true);
+    putOnBrief(description.trim());
     void interpret(description.trim());
     // The rules miss many real descriptions, so no match leads to a direct question.
     openStep(escalated ? 'choose' : 'question');
@@ -112,26 +92,15 @@ export default function Describe() {
       title="Tell us in your words."
       subtitle="A few details are enough to start."
     >
-      <DangerNotice escalated={escalated} />
+      <DangerNotice />
       {step === 'write' && (
         <>
-          <Text style={heading}>{prompt.toUpperCase()}</Text>
-          <TextInput
-            accessibilityLabel={prompt}
-            multiline
+          <TextField
+            size="large"
+            label={prompt}
             value={description}
             onChangeText={change}
             placeholder="Example: There is smoke coming from the kitchen. The pan is still on the stove."
-            placeholderTextColor={colors.textMuted}
-            style={[
-              styles.input,
-              typography.body,
-              {
-                backgroundColor: colors.card,
-                borderColor: colors.border,
-                color: colors.textPrimary,
-              },
-            ]}
           />
           {isBlank && (
             <Text accessibilityRole="alert" style={[typography.body, { color: colors.emergency }]}>
@@ -164,12 +133,11 @@ export default function Describe() {
           {canInterpret() && (
             <Suggestion
               result={result}
-              escalated={escalated}
               onAddDetails={hasAsked || escalated ? undefined : addDetails}
             />
           )}
           {situations.map(({ id }) => (
-            <SituationRow key={id} id={id} escalated={escalated} />
+            <SituationRow key={id} id={id} />
           ))}
         </>
       )}
@@ -181,12 +149,5 @@ export default function Describe() {
 }
 
 const styles = StyleSheet.create({
-  input: {
-    minHeight: 152,
-    padding: spacing.md,
-    textAlignVertical: 'top',
-    borderWidth: 1,
-    borderRadius: radii.card,
-  },
   group: { gap: spacing.sm },
 });

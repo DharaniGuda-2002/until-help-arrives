@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules and describing by text are built. With a server address, the text screen also suggests a situation. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules and describing by text are built. With a server address, the text screen also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
 
 ```bash
 npm ci
