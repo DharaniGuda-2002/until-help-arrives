@@ -92,4 +92,7 @@ list(
 );
 console.log(`\nTime: middle ${times[Math.floor(times.length / 2)] ?? '-'} ms, slowest ${times.at(-1) ?? '-'} ms.`);
 console.log(`Tokens: ${tokens.input} in, ${tokens.output} out.`);
-if (answered.length === 0) process.exitCode = 1;
+if (answered.length === 0) {
+  console.log('\nNo request succeeded, so this says nothing about Claude. See the reasons above.');
+  process.exitCode = 1;
+}

@@ -45,6 +45,7 @@ function describeError(error: unknown): string {
   if (error instanceof Anthropic.APIError) {
     return `${error.constructor.name} ${error.status ?? ''}`.trim();
   }
+  if (error instanceof Anthropic.CredentialsError) return 'CredentialsError: no Claude sign-in or key';
   return error instanceof Anthropic.AnthropicError ? 'invalid output' : 'unexpected error';
 }
 

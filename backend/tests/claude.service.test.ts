@@ -1,3 +1,4 @@
+import Anthropic from '@anthropic-ai/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { createInterpreter, InterpretationError } from '../src/services/claude.service.ts';
@@ -53,6 +54,15 @@ describe('quotes', () => {
     expect(result.reportedFacts).toEqual([]);
     expect(result.possibleWarningSignals).toEqual([]);
   });
+});
+
+it('names a missing sign-in instead of blaming the output', async () => {
+  const { client } = fakeClaude(() => reply(interpretation));
+  client.beta.messages.parse = (() =>
+    Promise.reject(new Anthropic.CredentialsError('no key'))) as never;
+  await expect(createInterpreter(client, 'test-model')(description)).rejects.toThrow(
+    'CredentialsError',
+  );
 });
 
 describe('rejects', () => {
