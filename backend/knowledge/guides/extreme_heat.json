@@ -1,0 +1,149 @@
+{
+  "title": "Extreme heat",
+  "steps": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "If you suspect heat stroke, call 9-1-1 or take the person to a hospital immediately."
+        },
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Symptoms: Throbbing headache; confusion; slurred speech; nausea; dizziness; body temperature above 103°F; hot, red, dry or damp skin; rapid and strong pulse; fainting; loss of consciousness."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "If possible, move the person suffering from heat stroke into a cool, shaded area. Remove any outer clothing. Place a cold, wet cloth or ice pack on the head, neck, armpits, and groin."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "If you have signs of heat cramps or heat exhaustion, go to a cooler location and cool down by removing excess clothing and taking sips of sports drinks or water."
+        },
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Signs: Heavy sweating, paleness, muscle cramps, tiredness, weakness, fast or weak pulse, dizziness, headache, fainting, nausea, vomiting"
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Seek immediate medical attention if the person vomits, symptoms worsen or last longer than 1 hour"
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "If air conditioning is not available in your home find a cooling center."
+        },
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Take cool showers or baths."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Drink plenty of fluids to stay hydrated."
+        },
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Avoid high-energy activities or outdoor work during midday heat if possible."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Check on family members, older adults and neighbors."
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Heat stroke is a severe medical emergency."
+        },
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Do NOT give fluids."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Never leave people or pets in a closed car on a warm day."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Do not rely on a fan as your primary cooling device."
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "situation": "It is a very hot day. Your neighbor is confused, their speech is slurred, and their skin is hot and red.",
+      "question": "What do you do first?",
+      "options": [
+        {
+          "title": "Call 911",
+          "description": "Get emergency help right away."
+        },
+        {
+          "title": "Give them a cold drink",
+          "description": "Help them drink a full glass."
+        },
+        {
+          "title": "Let them rest for an hour",
+          "description": "See if they feel better."
+        }
+      ],
+      "answer": 1,
+      "stepId": "step-1"
+    },
+    {
+      "situation": "It is very hot, and your home has no air conditioning.",
+      "question": "What is the best plan?",
+      "options": [
+        {
+          "title": "Sit in front of a fan",
+          "description": "Use it as your main way to cool down."
+        },
+        {
+          "title": "Go to a cooling center",
+          "description": "Spend time somewhere that is cool."
+        },
+        {
+          "title": "Wait in a parked car",
+          "description": "Sit in the car with the windows closed."
+        }
+      ],
+      "answer": 2,
+      "stepId": "step-5"
+    }
+  ]
+}

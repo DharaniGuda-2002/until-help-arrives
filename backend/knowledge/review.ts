@@ -9,6 +9,7 @@ import {
   buildRelease,
   changedLines,
   decide,
+  instructionOf,
   outdatedGuides,
   ReviewError,
 } from '../src/services/review.service.ts';
@@ -80,9 +81,9 @@ async function publish(name: string) {
   const release = buildRelease(scenarioId, draft, repository.load(), loadRelease(), new Date());
 
   const print = (steps: typeof draft.steps) =>
-    steps.forEach(({ instruction, evidence }, index) => {
-      console.log(`\n${index + 1}. ${instruction}`);
-      evidence.forEach(({ url, quote }) => console.log(`   "${quote}"\n   ${url}`));
+    steps.forEach((step, index) => {
+      console.log(`\n${index + 1}. ${instructionOf(step)}`);
+      step.evidence.forEach(({ url, quote }) => console.log(`   "${quote}"\n   ${url}`));
     });
   console.log(`TITLE: ${draft.title}\n\nSTEPS`);
   print(draft.steps);

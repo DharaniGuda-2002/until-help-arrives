@@ -63,8 +63,11 @@ const plain = (text: string) =>
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')
     .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
+    .trim();
+
+/** The words of a step: its quotes and nothing else. */
+export const instructionOf = ({ evidence }: GuideDraft['steps'][number]) =>
+  evidence.map(({ quote }) => plain(quote)).join(' ');
 
 const sourceId = (url: string) => pageKey(url).replace('https://', '');
 
@@ -83,9 +86,9 @@ export function buildRelease(
   const sources = new Map(release.sources.map((source) => [source.id, source]));
 
   const toSteps = (steps: GuideDraft['steps'], name: string) =>
-    steps.map(({ instruction, evidence }, index) => {
+    steps.map((step, index) => {
       const where = `${name} ${index + 1}`;
-      const sourceIds = evidence.map(({ url, quote }) => {
+      const sourceIds = step.evidence.map(({ url, quote }) => {
         const id = sourceId(url);
         const page = store.documents.find((document) => sourceId(document.url) === id);
         if (page?.approvalState !== 'approved') {
@@ -101,7 +104,7 @@ export function buildRelease(
       return {
         id: `${name}-${index + 1}`,
         order: index + 1,
-        instruction,
+        instruction: instructionOf(step),
         sourceIds: [...new Set(sourceIds)],
       };
     });

@@ -1,0 +1,137 @@
+{
+  "title": "Power outage",
+  "steps": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/prevention/fire-officials/public-information-officers/sample-press-releases",
+          "quote": "Never touch a downed power line. Stay away from it, and report it to the power company. If the wire is sparking or touching a building, call 911."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Go to a community location with power if heat or cold is extreme."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle",
+          "quote": "Use flashlights, not candles, if you have a power outage."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Generators and fuel should always be used outdoors and at least 20 feet away from windows, doors and attached garages."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Turn off or disconnect appliances, equipment, or electronics. Power may return with momentary surges or spikes that can cause damage."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Keep freezers and refrigerators closed. The refrigerator will keep food cold for about four hours. A full freezer will keep the temperature for about 48 hours."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Throw away any food that has been exposed to temperatures 40 degrees or higher for two hours or more, or that has an unusual odor, color or texture."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "If the power is out for more than a day, discard any medication that should be refrigerated, unless the drug's label says otherwise. Consult your doctor or pharmacist immediately for a new supply."
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Do not use a gas stove or oven to heat your home. It increases your risk of carbon monoxide poisoning."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/hurricane-after",
+          "quote": "Never use a portable generator inside your home or garage."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "Do not use charcoal grills or propane stoves indoors, even in a fireplace."
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "situation": "The power is out, and you want to run a generator.",
+      "question": "Where do you put it?",
+      "options": [
+        {
+          "title": "In the garage",
+          "description": "Leave the garage door open."
+        },
+        {
+          "title": "Outside, next to a window",
+          "description": "Keep the cord short."
+        },
+        {
+          "title": "Outside, far from the house",
+          "description": "At least 20 feet from windows and doors."
+        }
+      ],
+      "answer": 3,
+      "stepId": "step-4"
+    },
+    {
+      "situation": "The power went out an hour ago. You have food in the refrigerator.",
+      "question": "What do you do?",
+      "options": [
+        {
+          "title": "Keep the door closed",
+          "description": "The food stays cold for longer."
+        },
+        {
+          "title": "Check the food often",
+          "description": "Open the door to see if it is cold."
+        },
+        {
+          "title": "Throw everything away",
+          "description": "Empty the refrigerator now."
+        }
+      ],
+      "answer": 1,
+      "stepId": "step-6"
+    }
+  ]
+}

@@ -66,16 +66,15 @@ const store: KnowledgeStore = {
 const draft: GuideDraft = {
   title: 'Test guide',
   steps: [
-    { instruction: 'TEST STEP ONE', evidence: [{ url: heat, quote: 'Test quote one of the page.' }] },
+    { evidence: [{ url: heat, quote: 'TEST QUOTE one of the page.' }] },
     {
-      instruction: 'TEST STEP TWO',
       evidence: [
         { url: heat, quote: 'one of the page' },
         { url: cdc, quote: 'TEST QUOTE two' },
       ],
     },
   ],
-  avoid: [{ instruction: 'TEST AVOID', evidence: [{ url: cdc, quote: "Don't do it." }] }],
+  avoid: [{ evidence: [{ url: cdc, quote: "Don't do it." }] }],
   practice: [
     {
       situation: 'TEST SITUATION',
@@ -167,15 +166,15 @@ describe('publishing', () => {
           version: 1,
           reviewedAt: '2027-01-05',
           steps: [
-            { id: 'step-1', order: 1, instruction: 'TEST STEP ONE', sourceIds: ['ready.gov/heat'] },
+            { id: 'step-1', order: 1, instruction: 'TEST QUOTE one of the page.', sourceIds: ['ready.gov/heat'] },
             {
               id: 'step-2',
               order: 2,
-              instruction: 'TEST STEP TWO',
+              instruction: 'one of the page TEST QUOTE two',
               sourceIds: ['ready.gov/heat', 'cdc.gov/heat'],
             },
           ],
-          avoid: [{ id: 'avoid-1', order: 1, instruction: 'TEST AVOID', sourceIds: ['cdc.gov/heat'] }],
+          avoid: [{ id: 'avoid-1', order: 1, instruction: "Don't do it.", sourceIds: ['cdc.gov/heat'] }],
           practice: [{ id: 'question-1', ...draft.practice[0] }],
           sourceIds: ['ready.gov/heat', 'cdc.gov/heat'],
         },
@@ -225,11 +224,12 @@ describe('publishing', () => {
 
   const withStep = (url: string, quote: string): GuideDraft => ({
     ...draft,
-    steps: [{ instruction: 'TEST', evidence: [{ url, quote }] }],
+    steps: [{ evidence: [{ url, quote }] }],
   });
 
   it.each([
     ['a quote that is not on the page', { draft: withStep(heat, 'Made up') }, /quote/],
+    ['a quote with other capital letters', { draft: withStep(heat, 'Test quote one') }, /quote/],
     ['a quote with no words', { draft: withStep(heat, ' ** ') }, /quote/],
     ['an unknown page', { draft: withStep('https://ready.gov/other', 'x') }, /not approved/],
     [
@@ -255,4 +255,9 @@ it('names published guides whose source changed since approval', () => {
   expect(outdatedGuides(release, store)).toEqual([]);
   const changed = { ...store, documents: [page(heat, 'New', 'pending'), store.documents[1]!] };
   expect(outdatedGuides(release, changed)).toEqual([{ scenarioId: 'extreme_heat', urls: [heat] }]);
+});
+
+it('does not accept wording of its own for a step', () => {
+  const step = { instruction: 'MY WORDS', evidence: [{ url: heat, quote: 'one of the page' }] };
+  expect(guideDraft.safeParse({ ...draft, steps: [step] }).success).toBe(false);
 });

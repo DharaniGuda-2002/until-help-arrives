@@ -1,0 +1,113 @@
+{
+  "title": "Carbon monoxide",
+  "steps": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "Even low levels of carbon monoxide can cause dizziness, fatigue, nausea, headaches, confusion or fainting. If you are experiencing these symptoms, get to fresh air immediately and seek medical attention."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/prevention/life-safety-hazards/burns-first-aid-911",
+          "quote": "When in doubt, call 911. Don't wait to call 911 or your local emergency number for medical help."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "People who are sleeping or intoxicated can die from carbon monoxide poisoning without ever becoming aware of their symptoms."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Generators and fuel should always be used outdoors and at least 20 feet away from windows, doors and attached garages."
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/hurricane-after",
+          "quote": "Never use a portable generator inside your home or garage."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "Do not use charcoal grills or propane stoves indoors, even in a fireplace."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "Do not idle your car, truck or other vehicle in the garage, even if the garage door to the outside is open."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Do not use a gas stove or oven to heat your home. It increases your risk of carbon monoxide poisoning."
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "situation": "A heater is running in a closed room. You and a friend both have a headache and feel dizzy.",
+      "question": "What do you do first?",
+      "options": [
+        {
+          "title": "Lie down and rest",
+          "description": "Wait for the headache to pass."
+        },
+        {
+          "title": "Get to fresh air",
+          "description": "Leave the room immediately."
+        },
+        {
+          "title": "Turn the heater down",
+          "description": "Stay in the room and see if it helps."
+        }
+      ],
+      "answer": 2,
+      "stepId": "step-1"
+    },
+    {
+      "situation": "It is cold, and you want to warm up the car before you leave.",
+      "question": "What is safe?",
+      "options": [
+        {
+          "title": "Run it in the closed garage",
+          "description": "The garage stays warm."
+        },
+        {
+          "title": "Run it with the garage door open",
+          "description": "The fumes can blow out."
+        },
+        {
+          "title": "Do not run it in the garage",
+          "description": "Take the car outside first."
+        }
+      ],
+      "answer": 3,
+      "stepId": "avoid-3"
+    }
+  ]
+}

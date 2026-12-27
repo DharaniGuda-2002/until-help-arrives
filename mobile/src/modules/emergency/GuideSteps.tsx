@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { formatDate } from '@/modules/knowledge/dates';
 import type { Guide } from '@/modules/knowledge/playbook.repository';
-import type { PlaybookStep } from '@/modules/knowledge/release';
+import { organizationNames, type PlaybookStep } from '@/modules/knowledge/release';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radii, spacing, typography } from '@/theme/tokens';
 
@@ -13,7 +13,7 @@ export function guideLines({ playbook, sources }: Guide): string[] {
   return [
     ...playbook.steps.map(({ order, instruction }) => `Step ${order}. ${instruction}`),
     ...playbook.avoid.map(({ instruction }) => `Avoid. ${instruction}`),
-    `Sources: ${sources.map(({ organization }) => organization).join(', ')}`,
+    `Sources: ${organizationNames(sources)}`,
     `Saved information, last verified ${formatDate(playbook.reviewedAt)}`,
   ];
 }
@@ -21,10 +21,7 @@ export function guideLines({ playbook, sources }: Guide): string[] {
 export function GuideSteps({ guide: { playbook, sources } }: { guide: Guide }) {
   const { colors } = useTheme();
   const sourceNames = (step: PlaybookStep) =>
-    sources
-      .filter(({ id }) => step.sourceIds.includes(id))
-      .map(({ organization }) => organization)
-      .join(', ');
+    organizationNames(sources.filter(({ id }) => step.sourceIds.includes(id)));
 
   return (
     <>

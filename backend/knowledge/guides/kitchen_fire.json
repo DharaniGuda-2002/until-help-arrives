@@ -1,0 +1,169 @@
+{
+  "title": "Kitchen fire",
+  "steps": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "When in doubt, just get out."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Get everyone outside."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Call the fire department from outside."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf",
+          "quote": "If grease catches fire:"
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf",
+          "quote": "Slide a lid over the pan."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf",
+          "quote": "Turn off the heat if it is safe to do so."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Keep the lid on the pan until it is cool."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/cooking_fire_safety_flyer.pdf",
+          "quote": "If you have a fire in your oven, turn it off."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/cooking_fire_safety_flyer.pdf",
+          "quote": "If you have a fire in your oven and the flames escape it, leave your home and call 911."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers",
+          "quote": "If you're unsure about whether it is safe to use a fire extinguisher, and for all other situations, alert others, leave the building, and call 911 from a mobile or neighbor's phone."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "Drop down to the floor and crawl low, under any smoke to your exit."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "Before opening a door, feel the doorknob and door. If either is hot, or if there is smoke coming around the door, leave the door closed and use your second way out."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "If you can't get to someone needing assistance, leave the home and call 9-1-1 or the fire department. Tell the emergency operator where the person is located."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "If you can't get out, close the door and cover vents and cracks around doors with cloth or tape to keep smoke out. Call 9-1-1 or your fire department. Say where you are and signal for help at the window with a light-colored cloth or a flashlight."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "If your clothes catch fire, stop, drop and roll – stop immediately, drop to the ground and cover your face with your hands. Roll over and over or back and forth until the fire is out."
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Never try to stop a grease or oil fire with water."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Keep the pan where it is. Do not move it!"
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Never go back inside a burning building."
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "situation": "You are frying food and the oil in the pan catches fire. The fire is small and only in the pan.",
+      "question": "What do you do?",
+      "options": [
+        {
+          "title": "Pour water on it",
+          "description": "Use water from the sink."
+        },
+        {
+          "title": "Cover the pan",
+          "description": "Use a lid or a baking sheet."
+        },
+        {
+          "title": "Carry the pan outside",
+          "description": "Move the fire out of the kitchen."
+        }
+      ],
+      "answer": 2,
+      "stepId": "step-2"
+    },
+    {
+      "situation": "A fire starts in your kitchen. You have a fire extinguisher, but you are not sure it is safe to use it.",
+      "question": "What do you do?",
+      "options": [
+        {
+          "title": "Try it anyway",
+          "description": "Use it before the fire grows."
+        },
+        {
+          "title": "Leave and call 911",
+          "description": "Tell others and get out."
+        },
+        {
+          "title": "Look up how it works",
+          "description": "Read the label first."
+        }
+      ],
+      "answer": 2,
+      "stepId": "step-4"
+    }
+  ]
+}

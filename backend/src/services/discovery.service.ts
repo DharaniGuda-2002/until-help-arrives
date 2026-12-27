@@ -13,6 +13,8 @@ import type { Tavily } from './tavily.service.ts';
 export interface Topic {
   id: TopicId;
   query: string;
+  /** Pages that the guide quotes. They are always fetched, ahead of the search results. */
+  pages: readonly { title: string; url: string }[];
 }
 
 export interface DiscoverySummary {
@@ -55,18 +57,23 @@ export async function discover(
     credits: found.credits,
   };
 
-  const results = new Map<string, { url: string; title: string; publishedAt: string | null }>();
-  for (const page of found.pages) {
+  type Page = { url: string; title: string; publishedAt: string | null };
+  const results = new Map<string, Page>();
+  const listed = topic.pages.map((page) => ({ ...page, publishedAt: null }));
+  for (const page of [...listed, ...found.pages]) {
     const url = URL.canParse(page.url) ? normalizeUrl(page.url) : page.url;
-    if (!isTrustedUrl(url)) summary.rejected.push({ url, reason: 'not on the allowlist' });
-    else if (!translation.test(new URL(url).pathname) && !results.has(pageKey(url))) {
-      results.set(pageKey(url), { ...page, url });
+    if (!isTrustedUrl(url)) {
+      summary.rejected.push({ url, reason: 'not on the allowlist' });
+      continue;
     }
+    const known = results.get(pageKey(url));
+    if (known) known.publishedAt ??= page.publishedAt;
+    else if (!translation.test(new URL(url).pathname)) results.set(pageKey(url), { ...page, url });
   }
 
-  const pages = new Map<string, { url: string; title: string; publishedAt: string | null }>();
+  const pages = new Map<string, Page>();
   for (const page of results.values()) {
-    if (pages.size === maxPages) break;
+    if (pages.size >= Math.max(maxPages, topic.pages.length)) break;
     const checked = await checkUrl(page.url);
     if ('rejected' in checked) summary.rejected.push({ url: page.url, reason: checked.rejected });
     else {

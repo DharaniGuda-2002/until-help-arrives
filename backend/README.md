@@ -48,6 +48,7 @@ npm run find-sources
 
 Set `TAVILY_API_KEY` in `.env` first. The command searches for official pages about the first four guides with Tavily, and saves their text in `knowledge/review/`, one file for each guide. Git ignores that folder, because some of the text is under copyright.
 
+- The pages quoted by the drafts in `knowledge/guides/` are listed in `knowledge/topics.ts` and are always fetched. Search results fill the remaining places, up to five pages for each guide.
 - Only pages on the exact-hostname allowlist are kept, and every redirect is checked.
 - The text is for a person to review, with the commands below. Nothing is approved or shown in the app.
 - It uses Tavily credits and never runs in CI. A topic searched in the last seven days is skipped. Add `-- --force` to search again.
@@ -62,13 +63,13 @@ This lists the pages waiting for review and the other commands. It runs only on 
 
 1. Read a page with `npm run review -- show <ID>`. For a page you approved before, it shows only what changed.
 2. Approve it with `npm run review -- approve <ID>`, or reject it with `npm run review -- reject <ID> <reason>`.
-3. Write the guide in `knowledge/guides/<guide>.json`, for example `extreme_heat.json`:
+3. Read the draft in `knowledge/guides/<guide>.json` and correct anything you disagree with. The first four guides have drafts. They are not approved. If you quote another page, list it in `knowledge/topics.ts`. The format is:
 
    ```json
    {
      "title": "...",
      "steps": [
-       { "instruction": "...", "evidence": [{ "url": "https://...", "quote": "..." }] }
+       { "evidence": [{ "url": "https://...", "quote": "..." }] }
      ],
      "avoid": [],
      "practice": [
@@ -86,12 +87,14 @@ This lists the pages waiting for review and the other commands. It runs only on 
    }
    ```
 
+   A step has no wording of its own. The app shows its quotes, joined in order.
+
    `practice` is optional. `answer` is the number of the option that matches the guide. `stepId` is the step or avoid item that the app shows as feedback, such as `step-1` or `avoid-2`.
 
 4. Run `npm run review -- publish <guide>`. It shows the whole guide with its quotes and practice questions, and publishes only after you type the approval.
 5. Add the guide to the list in `mobile/src/modules/knowledge/__tests__/release.test.ts`. That test fails until you do, so a guide cannot slip in by accident. Then open a pull request.
 
-Each quote must be copied exactly from an approved page, or publishing stops. If an approved page changes later, the published guide stays, and `npm run review` tells you to check it.
+Each quote must be copied exactly from an approved page, including capital letters, or publishing stops. Check that a page's terms allow its text to be reused. The American Red Cross terms do not, so do not quote its pages. If an approved page changes later, the published guide stays, and `npm run review` tells you to check it.
 
 ## Privacy
 
