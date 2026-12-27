@@ -21,6 +21,9 @@ interface Emergency {
   escalate: () => void;
   /** Runs the danger-sign rules on anything the user types. */
   checkWords: (text: string) => void;
+  /** The last words from the voice screen. */
+  transcript: string;
+  setTranscript: (text: string) => void;
   brief: Brief;
   isBriefReviewed: boolean;
   editBrief: (changes: Brief) => void;
@@ -34,6 +37,7 @@ const EmergencyContext = createContext<Emergency | null>(null);
 /** Holds what the user entered, in memory only. Do not save, log or put it in a URL. */
 export function EmergencyProvider({ children }: { children: ReactNode }) {
   const [escalated, setEscalated] = useState(false);
+  const [transcript, setTranscript] = useState('');
   const [brief, setBrief] = useState<Brief>({});
   const [isBriefReviewed, setIsBriefReviewed] = useState(false);
   const description = useRef('');
@@ -90,13 +94,25 @@ export function EmergencyProvider({ children }: { children: ReactNode }) {
       escalated,
       escalate,
       checkWords,
+      transcript,
+      setTranscript,
       brief,
       isBriefReviewed,
       editBrief,
       reviewBrief,
       setDescription,
     }),
-    [escalated, escalate, checkWords, brief, isBriefReviewed, editBrief, reviewBrief, setDescription],
+    [
+      escalated,
+      escalate,
+      checkWords,
+      transcript,
+      brief,
+      isBriefReviewed,
+      editBrief,
+      reviewBrief,
+      setDescription,
+    ],
   );
   return <EmergencyContext value={value}>{children}</EmergencyContext>;
 }

@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import List from 'lucide-react-native/icons/list';
+import Mic from 'lucide-react-native/icons/mic';
 import Pencil from 'lucide-react-native/icons/pencil';
 import { Text } from 'react-native';
 
@@ -10,13 +11,18 @@ import { SituationRow, StormOutageRow } from '@/modules/emergency/SituationRow';
 import { useTheme } from '@/theme/ThemeProvider';
 import { typography } from '@/theme/tokens';
 
-// Voice input joins this screen in its own workflow.
 export default function Emergency() {
   const router = useRouter();
   const { colors } = useTheme();
   return (
     <Screen kind="emergency" title="What’s happening?" subtitle="Choose the easiest way to tell us.">
       <DangerNotice />
+      <LinkRow
+        title="Speak it"
+        description="Describe what you see or need in your own words."
+        icon={Mic}
+        onPress={() => router.push('/emergency/voice')}
+      />
       <LinkRow
         title="Type it"
         description="Write a few words. You can edit before continuing."

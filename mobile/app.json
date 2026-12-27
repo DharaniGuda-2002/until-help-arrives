@@ -14,7 +14,16 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       }
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Until Help Arrives uses the microphone only when you choose to describe an emergency by voice.",
+          "speechRecognitionPermission": "Until Help Arrives turns your speech into words you can review. Apple may receive the audio to do this."
+        }
+      ]
+    ],
     "experiments": { "typedRoutes": true }
   }
 }

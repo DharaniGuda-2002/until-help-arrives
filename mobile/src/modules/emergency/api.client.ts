@@ -1,5 +1,7 @@
 import { scenarioIds, type ScenarioId } from './situations';
 
+export type InputMethod = 'text' | 'voice';
+
 export interface Interpretation {
   /** Best match first, at most three. */
   scenarioIds: ScenarioId[];
@@ -22,14 +24,17 @@ const isScenario = (value: unknown): value is ScenarioId =>
 const isList = (value: unknown): value is unknown[] => Array.isArray(value);
 
 /** Resolves to null on any failure. The app then relies on its own rules and the full list. */
-export async function interpretDescription(description: string): Promise<Interpretation | null> {
+export async function interpretDescription(
+  description: string,
+  inputMethod: InputMethod,
+): Promise<Interpretation | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(`${apiUrl()}/api/v1/emergency/interpret`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ description: description.slice(0, maxLength), inputMethod: 'text' }),
+      body: JSON.stringify({ description: description.slice(0, maxLength), inputMethod }),
       signal: controller.signal,
     });
     if (!response.ok) return null;

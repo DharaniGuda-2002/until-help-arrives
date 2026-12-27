@@ -76,6 +76,7 @@ Candidates pending verification (not on the allowlist): `duke-energy.com`, `news
 - Household profile, emergency contacts, family plan and kit progress stay on the device (SQLite) in the initial release.
 - Emergency descriptions sent to `/emergency/interpret` are not stored by the backend beyond request handling. Logs contain no description text, location, or contact data.
 - The text screen says, before the user continues, that the description goes to our server and to Claude. Without a server address in the app, it stays on the phone. City and county are not sent.
+- The microphone starts only after the user taps, and stops when they leave the voice screen or the app. The app never records audio to a file or sends it to our server. Words are recognized on the phone when it supports that; otherwise the phone may send the audio to Apple or Google, and the voice screen says so. The user reviews the words before they go further.
 - The emergency description and briefing card are kept in memory only. They are cleared when the user leaves Get Help Now. The card is never sent anywhere.
 - Location is used only with permission; manual city selection is always available.
 - Family Safety Check-in (backlog) will share status only with explicitly chosen contacts. No public tracking.
