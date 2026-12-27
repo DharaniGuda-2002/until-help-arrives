@@ -36,7 +36,6 @@ beforeEach(() => {
 
 afterEach(() => {
   expect(fetchSpy).not.toHaveBeenCalled();
-  jest.useRealTimers();
   jest.restoreAllMocks();
 });
 
@@ -159,7 +158,6 @@ describe('microphone', () => {
     await press(start);
     await emit('start');
     await say(words);
-    jest.useFakeTimers();
     await press(stop);
     await act(async () => jest.advanceTimersByTime(3000));
     expect(transcript()).toHaveProp('value', words);

@@ -16,6 +16,16 @@ function formatDate(isoDate: string): string {
   });
 }
 
+/** What "Read aloud" says for this guide. */
+export function guideLines({ playbook, sources }: Guide): string[] {
+  return [
+    ...playbook.steps.map(({ order, instruction }) => `Step ${order}. ${instruction}`),
+    ...playbook.avoid.map(({ instruction }) => `Avoid. ${instruction}`),
+    `Sources: ${sources.map(({ organization }) => organization).join(', ')}`,
+    `Saved information, last verified ${formatDate(playbook.reviewedAt)}`,
+  ];
+}
+
 export function GuideSteps({ guide: { playbook, sources } }: { guide: Guide }) {
   const { colors } = useTheme();
   const sourceNames = (step: PlaybookStep) =>
