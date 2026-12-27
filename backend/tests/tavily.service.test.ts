@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 
 import { createTavily, TavilyError } from '../src/services/tavily.service.ts';
-import { trustedHosts } from '../src/validators/source.validator.ts';
+import { collectableHosts } from '../src/validators/source.validator.ts';
 
 const key = 'tvly-secret';
 function tavily(respond: () => Response | Promise<Response>) {
@@ -28,7 +28,9 @@ it('searches only the allowlist, without asking for an AI answer', async () => {
   });
   expect(sent().url).toBe('https://api.tavily.com/search');
   expect(sent().headers.get('authorization')).toBe(`Bearer ${key}`);
-  expect(sent().body).toMatchObject({ query: 'heat', include_domains: trustedHosts, include_answer: false });
+  expect(sent().body).toMatchObject({ query: 'heat', include_domains: collectableHosts, include_answer: false });
+  expect(collectableHosts).toContain('ready.gov');
+  expect(collectableHosts).not.toContain('redcross.org');
   expect(JSON.stringify(sent().body)).not.toContain(key);
 });
 

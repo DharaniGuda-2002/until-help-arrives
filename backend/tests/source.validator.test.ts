@@ -89,3 +89,12 @@ describe('redirects', () => {
     });
   });
 });
+
+it('never requests a site whose terms do not allow it, even after a redirect', async () => {
+  const location = 'https://www.redcross.org/heat';
+  const fetch = vi.fn<typeof globalThis.fetch>(
+    async () => new Response(null, { status: 302, headers: { location } }),
+  );
+  await expect(createUrlChecker(fetch)('https://www.ready.gov/heat')).resolves.toHaveProperty('rejected');
+  expect(fetch).toHaveBeenCalledTimes(1);
+});

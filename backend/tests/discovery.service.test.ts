@@ -194,3 +194,14 @@ it('checks a listed page like any other', async () => {
   const { summary } = await run({ pages: [listed] }).result;
   expect(summary.rejected).toEqual([{ url: listed.url, reason: 'not on the allowlist' }]);
 });
+
+it('never requests a page from a site whose terms do not allow it', async () => {
+  const redCross = 'https://www.redcross.org/get-help/heat.html';
+  const checkUrl = vi.fn<CheckUrl>(async (url) => ({ url }));
+  const { tavily, result } = run({ found: [redCross, heat], checkUrl });
+  expect((await result).summary.rejected).toEqual([
+    { url: redCross, reason: 'its terms do not allow collecting pages' },
+  ]);
+  expect(checkUrl).not.toHaveBeenCalledWith(redCross);
+  expect(tavily.extract).toHaveBeenCalledWith([heat]);
+});

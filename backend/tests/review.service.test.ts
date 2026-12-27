@@ -245,6 +245,14 @@ describe('publishing', () => {
       },
       /allowlist/,
     ],
+    [
+      'a page whose terms do not allow quoting it',
+      {
+        draft: withStep('https://www.redcross.org/a', 'Text'),
+        store: { ...store, documents: [page('https://www.redcross.org/a', 'Text')] },
+      },
+      /terms/,
+    ],
   ])('refuses %s', (_name, options, message) => {
     expect(() => publish(options)).toThrow(message);
   });

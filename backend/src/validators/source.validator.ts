@@ -16,6 +16,10 @@ export const organizations: Readonly<Record<string, string>> = {
 
 export const trustedHosts: readonly string[] = Object.keys(organizations);
 
+/** The app may link to these sites, but their terms do not allow collecting or reusing pages. */
+const linkOnlyHosts = ['redcross.org'];
+export const collectableHosts = trustedHosts.filter((host) => !linkOnlyHosts.includes(host));
+
 const maxRedirects = 5;
 const timeoutMs = 10_000;
 const trackingParameter = /^(utm_.*|gclid|fbclid|mc_cid|mc_eid)$/i;
@@ -30,6 +34,9 @@ export function isTrustedUrl(url: string): boolean {
     protocol === 'https:' && !port && !username && !password && trustedHosts.includes(domainOf(url))
   );
 }
+
+export const isCollectableUrl = (url: string) =>
+  isTrustedUrl(url) && collectableHosts.includes(domainOf(url));
 
 /** One form for addresses that lead to the same page. */
 export function normalizeUrl(address: string): string {
@@ -48,12 +55,12 @@ export const pageKey = (url: string) => normalizeUrl(url).replace('https://www.'
 
 export type CheckUrl = (url: string) => Promise<{ url: string } | { rejected: string }>;
 
-/** Follows redirects one at a time, so an untrusted address is never requested. */
+/** Follows redirects one at a time, so an address that may not be collected is never requested. */
 export function createUrlChecker(fetch: typeof globalThis.fetch): CheckUrl {
   return async (start) => {
     let url = start;
     for (let hops = 0; hops <= maxRedirects; hops++) {
-      if (!isTrustedUrl(url)) return { rejected: 'redirects to an untrusted address' };
+      if (!isCollectableUrl(url)) return { rejected: 'redirects to an untrusted address' };
       let response: Response;
       try {
         response = await fetch(url, {

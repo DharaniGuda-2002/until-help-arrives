@@ -49,7 +49,7 @@ npm run find-sources
 Set `TAVILY_API_KEY` in `.env` first. The command searches for official pages about the first four guides with Tavily, and saves their text in `knowledge/review/`, one file for each guide. Git ignores that folder, because some of the text is under copyright.
 
 - The pages quoted by the drafts in `knowledge/guides/` are listed in `knowledge/topics.ts` and are always fetched. Search results fill the remaining places, up to five pages for each guide.
-- Only pages on the exact-hostname allowlist are kept, and every redirect is checked.
+- Only pages on the exact-hostname allowlist are kept, and every redirect is checked. American Red Cross pages are left out, because their terms do not allow collecting or reusing them. The app still links to them.
 - The text is for a person to review, with the commands below. Nothing is approved or shown in the app.
 - It uses Tavily credits and never runs in CI. A topic searched in the last seven days is skipped. Add `-- --force` to search again.
 

@@ -2,7 +2,13 @@ import { isDeepStrictEqual } from 'node:util';
 
 import type { GuideDraft, KnowledgeRelease, KnowledgeStore, TopicId } from '../types/knowledge.ts';
 import { scenarioIds } from '../types/emergency.ts';
-import { domainOf, isTrustedUrl, organizations, pageKey } from '../validators/source.validator.ts';
+import {
+  domainOf,
+  isCollectableUrl,
+  isTrustedUrl,
+  organizations,
+  pageKey,
+} from '../validators/source.validator.ts';
 
 /** The message tells the reviewer what to fix. */
 export class ReviewError extends Error {}
@@ -95,6 +101,9 @@ export function buildRelease(
           throw new ReviewError(`${where}: ${url} is not approved`);
         }
         if (!isTrustedUrl(page.url)) throw new ReviewError(`${where}: ${url} is not on the allowlist`);
+        if (!isCollectableUrl(page.url)) {
+          throw new ReviewError(`${where}: the terms of ${url} do not allow quoting it`);
+        }
         if (!plain(quote) || !plain(page.content).includes(plain(quote))) {
           throw new ReviewError(`${where}: the quote "${quote}" is not on ${url}`);
         }
