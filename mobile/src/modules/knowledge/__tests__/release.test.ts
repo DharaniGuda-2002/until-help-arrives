@@ -3,6 +3,9 @@ import { testRelease } from '@/test/release-fixture';
 import { bundledRelease } from '../bundled-release';
 import { validateRelease, type EmergencyPlaybook } from '../release';
 
+// The real one, not the empty stand-in from jest.setup.ts.
+jest.unmock('@/modules/knowledge/bundled-release');
+
 type Mutable = ReturnType<typeof testRelease>;
 
 it('accepts a valid release', () => {
@@ -50,6 +53,9 @@ it.each<[string, (r: Mutable) => void]>([
   ['a missing coordinate', (r) => (r.resources[0].latitude = undefined as never)],
   ['911 as a place phone number', (r) => (r.resources[0].phone = '911')],
   ['a place source off the allowlist', (r) => (r.resources[0].sourceUrl = 'https://example.com/')],
+  ['a lookalike of a hospital site', (r) => (r.resources[0].sourceUrl = 'https://wakemed.org.example.com/')],
+  // Approved for places only.
+  ['a hospital site as a guide source', (r) => (r.sources[0].url = 'https://www.wakemed.org/')],
   ['a place without a verification date', (r) => (r.resources[0].verifiedAt = '')],
 ])('rejects a release with %s', (_, change) => {
   const release = testRelease();
@@ -73,6 +79,15 @@ describe('bundled release', () => {
 
   // Change this list only together with places the owner approved.
   it('contains only approved places', () => {
-    expect(bundledRelease.resources.map((r) => r.id)).toEqual([]);
+    expect(bundledRelease.resources.map((r) => r.id)).toEqual([
+      'wakemed-raleigh',
+      'wakemed-north',
+      'unc-rex',
+      'duke-raleigh',
+      'duke-university',
+      'duke-regional',
+      'wake-recovery-response',
+      'durham-recovery-response',
+    ]);
   });
 });

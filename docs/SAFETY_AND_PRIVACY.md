@@ -67,6 +67,8 @@ Every one of these has an automated test once the related workflow exists ([TEST
 
 Initial allowlist: `ready.gov`, `usfa.fema.gov`, `fema.gov`, `cdc.gov`, `weather.gov`, `redcross.org`, `heart.org`, `ncdps.gov`, `raleighnc.gov`, `wake.gov`, `durhamnc.gov`, `dconc.gov`.
 
+`wakemed.org`, `unchealth.org` and `dukehealth.org` are sources for places on the map only, never for guides (owner decision, 2026-12-27).
+
 `redcross.org` is for links only. Its terms do not allow collecting pages or reusing their text, so the source search and the guides leave it out.
 
 Candidates pending verification (not on the allowlist): `duke-energy.com`, `news.duke-energy.com`, `foodsafety.gov`, `readync.gov`, `api.weather.gov` / `forecast.weather.gov` (exact subdomains of weather.gov to list explicitly).

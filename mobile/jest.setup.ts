@@ -12,3 +12,7 @@ jest.mock('expo-location', () => ({
   getCurrentPositionAsync: jest.fn(),
 }));
 jest.mock('expo-print', () => ({ printAsync: jest.fn(async () => {}) }));
+// An empty release, so that tests do not depend on what is published. release.test.ts checks the real one.
+jest.mock('@/modules/knowledge/bundled-release', () => ({
+  bundledRelease: { version: 1, publishedAt: '2026-01-01', sources: [], playbooks: [], resources: [] },
+}));

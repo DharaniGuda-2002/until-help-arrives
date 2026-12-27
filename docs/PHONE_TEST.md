@@ -92,6 +92,9 @@ You need two builds, because one build cannot test everything:
 | 5.4 | Tap **Use my location** and refuse. | It explains, and offers the two cities. | | |
 | 5.5 | Allow location in the phone's settings and tap it again. | "You" appears if you are in the area shown. The map does not move to follow you. | | |
 | 5.6 | Close the app fully, turn on airplane mode and open **Map**. | The app does not freeze or crash. Write down whether you see saved map images, an empty map or "Map not available". The lists still open. | | |
+| 5.7 | Open **Map** and look at the eight places. | Pins are in the right spots, and tapping one opens that place. | | |
+| 5.8 | Tap **Use my location** in the area. | The nearest places come first. | | |
+| 5.9 | Open directions to a place. | The phone's maps app opens at the right address. | | |
 
 ## 6. Prepare, recover and print
 
@@ -132,7 +135,7 @@ Set up the backend as `backend/README.md` describes, including the two Claude se
 
 ## 9. Wait for approved content
 
-These cannot be tested yet, because no guides or places are published.
+These cannot be tested yet, because no guides are published.
 
 | # | Do this | Expect | iPhone | Android |
 |---|---|---|---|---|
@@ -140,9 +143,6 @@ These cannot be tested yet, because no guides or places are published.
 | 9.2 | Tap **Read aloud** on it. | Every step is read, in order. "9-1-1" sounds right. | | |
 | 9.3 | Do a practice scenario. | It is marked as practice. Feedback shows the step and its source. | | |
 | 9.4 | Install the app with an older `release.json`, then open it with the server running a newer one. | The new guide appears without a new install, and still opens in airplane mode. | | |
-| 9.5 | Open **Map** with approved places. | Pins are in the right spots, and tapping one opens that place. | | |
-| 9.6 | Tap **Use my location** in the area. | The nearest places come first. | | |
-| 9.7 | Open directions to a place. | The phone's maps app opens at the right address. | | |
 
 ## Must pass before anyone relies on the app
 
