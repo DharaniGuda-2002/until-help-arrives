@@ -74,7 +74,7 @@ describe('bundled release', () => {
 
   // Change this list only together with owner-approved content.
   it('contains only approved playbooks', () => {
-    expect(bundledRelease.playbooks.map((p) => p.scenarioId)).toEqual([]);
+    expect(bundledRelease.playbooks.map((p) => p.scenarioId)).toEqual(['kitchen_fire']);
   });
 
   // Change this list only together with places the owner approved.

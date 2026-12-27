@@ -48,7 +48,7 @@ You need two builds, because one build cannot test everything:
 
 | # | Do this | Expect | iPhone | Android |
 |---|---|---|---|---|
-| 2.1 | Open Get Help Now, then **Kitchen fire**. | "Call 911 yourself now." is at the top. Without a published guide, it says "No approved guide yet" and lists official sources. | | |
+| 2.1 | Open Get Help Now, then **Kitchen fire**. | "Call 911 yourself now." is at the top, then nine steps and the "Avoid" list. In **Extreme heat**, which has no published guide yet, it says "No approved guide yet" and lists official sources. | | |
 | 2.2 | Open **Type it** and type "I smell gas". | The 911 warning appears while you type. The keyboard does not cover the field, and you can scroll to **Continue**. | | |
 | 2.3 | Go back Home and start again. Type "I need some help" and tap **Continue**. | It asks "Is anyone hurt, trapped or in danger?" **Not sure** shows the 911 warning. | | |
 | 2.4 | Open a situation, then **Emergency brief**. Edit a detail and tap **Done**, then **Details are correct**. | Your words appear. Empty details stay marked as unknown. | | |
@@ -133,9 +133,9 @@ Set up the backend as `backend/README.md` describes, including the two Claude se
 | 8.5 | Turn on airplane mode, wait 10 minutes and tap **Check again**. | It says it could not check. It never says there are no alerts. | | |
 | 8.6 | Turn airplane mode off, close the app fully and open it. | Home shows today's date for "Last checked for updates". | | |
 
-## 9. Wait for approved content
+## 9. Published guides
 
-These cannot be tested yet, because no guides are published.
+Kitchen fire is the only published guide. Use build A for 9.1 to 9.3. Repeat these checks for each new guide.
 
 | # | Do this | Expect | iPhone | Android |
 |---|---|---|---|---|
