@@ -24,13 +24,7 @@ const icons: Record<SituationId, LucideIcon> = {
   gas_leak: TriangleAlert,
 };
 
-interface SituationRowProps {
-  id: SituationId;
-  /** Keeps the 911 instruction on the guide when danger was already reported. */
-  escalated?: boolean;
-}
-
-export function SituationRow({ id, escalated = false }: SituationRowProps) {
+export function SituationRow({ id }: { id: SituationId }) {
   const router = useRouter();
   const situation = findSituation(id)!;
   return (
@@ -41,7 +35,7 @@ export function SituationRow({ id, escalated = false }: SituationRowProps) {
       onPress={() =>
         router.push({
           pathname: '/emergency/guide/[scenarioId]',
-          params: { scenarioId: id, ...(escalated && { escalated: 'true' }) },
+          params: { scenarioId: id },
         })
       }
     />

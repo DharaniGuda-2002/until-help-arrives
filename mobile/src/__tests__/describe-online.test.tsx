@@ -103,7 +103,8 @@ describe('warnings', () => {
     expect(screen.getByText(escalated)).toBeTruthy();
     expect(announce).toHaveBeenCalledWith(escalated);
     await fireEvent.press(slot().getByRole('link'));
-    expect(screen).toHavePathnameWithParams('/emergency/guide/power_outage?escalated=true');
+    expect(screen).toHavePathnameWithParams('/emergency/guide/power_outage');
+    expect(screen.getByText(escalated)).toBeTruthy();
   });
 
   it('reaches a guide that is already open', async () => {

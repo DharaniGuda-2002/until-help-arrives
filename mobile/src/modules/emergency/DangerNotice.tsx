@@ -1,11 +1,15 @@
 import { NoticeCard } from '@/components/NoticeCard';
 
-export const escalatedTitle = 'Call 911 yourself now.';
+import { escalatedTitle, useEmergency } from './EmergencyProvider';
+import { escalateSituation } from './safety.rules';
+import type { SituationId } from './situations';
+
 const disclaimer = 'This app does not call 911, dispatch responders or contact emergency services.';
 
 /** Always shown in the emergency flow. Escalated situations get a direct instruction. */
-export function DangerNotice({ escalated = false }: { escalated?: boolean }) {
-  return escalated ? (
+export function DangerNotice({ situationId }: { situationId?: SituationId }) {
+  const { escalated } = useEmergency();
+  return escalated || (situationId && escalateSituation(situationId).escalated) ? (
     <NoticeCard
       tone="emergency"
       title={escalatedTitle}

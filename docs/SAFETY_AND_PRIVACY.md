@@ -36,6 +36,7 @@ Every one of these has an automated test once the related workflow exists ([TEST
 
 - Warning-indicator rules are plain code with fixed patterns, run on the device before any network call.
 - Escalation can be raised by later information, never lowered by it. Claude's `possibleWarningSignals` can add escalation; Claude cannot remove it.
+- Once raised, the 911 instruction stays on every emergency screen until the user leaves Get Help Now. Danger signs typed into the briefing card raise it too.
 - Failing to detect a warning indicator is never treated as proof that a situation is safe. Non-escalated screens still show how to contact 911.
 - Escalated screens show the 911 instruction first, then approved guidance, then the briefing card.
 - The rule set and its test cases are reviewed like playbooks. Prototype test questions are a starting fixture, not a verified list.
@@ -75,6 +76,7 @@ Candidates pending verification (not on the allowlist): `duke-energy.com`, `news
 - Household profile, emergency contacts, family plan and kit progress stay on the device (SQLite) in the initial release.
 - Emergency descriptions sent to `/emergency/interpret` are not stored by the backend beyond request handling. Logs contain no description text, location, or contact data.
 - The text screen says, before the user continues, that the description goes to our server and to Claude. Without a server address in the app, it stays on the phone. City and county are not sent.
+- The emergency description and briefing card are kept in memory only. They are cleared when the user leaves Get Help Now. The card is never sent anywhere.
 - Location is used only with permission; manual city selection is always available.
 - Family Safety Check-in (backlog) will share status only with explicitly chosen contacts. No public tracking.
 

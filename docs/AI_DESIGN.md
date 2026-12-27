@@ -16,7 +16,7 @@
 | AI 1 | Emergency understanding | User description | `EmergencyInterpretation` (candidate scenarios, reported facts, possible warning signals, missing info) | Deterministic rules decide escalation; scenario allowlist decides which playbook |
 | AI 2 | Contextual clarification | Interpretation | `requiresClarification` flag only, no question text | App rules decide whether to ask; never before showing escalation or guidance |
 | AI 3 | Grounded guidance retrieval | Scenario ID, jurisdiction, topic | Approved playbook (metadata/keyword lookup, no generation) | Playbook text is shown as approved; Claude does not rewrite it |
-| AI 4 | Emergency Briefing Card | Conversation facts | `BriefingCard` with unknowns marked | User reviews and corrects every field |
+| AI 4 | Emergency Briefing Card | None yet | Not built: the card uses the user's own words and works without AI | User reviews and corrects every field |
 | — | Knowledge update assistant | Old vs new source content | Change summary for reviewer | Human approves or rejects |
 
 ## Clarification

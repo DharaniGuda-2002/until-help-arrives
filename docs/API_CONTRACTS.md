@@ -90,7 +90,7 @@ export interface EmergencyResource {
 
 - `EmergencyPlaybook.avoid?: PlaybookStep[]` — "what to avoid" items, sourced like steps.
 - `EmergencyResource.availabilityCheckedAt?: string` — required when `availability` is `"confirmed"`.
-- `BriefingCard` — fields: `location`, `whatHappened`, `peopleAffected`, `symptomsOrHazards[]`, `actionsTaken[]`, `additionalInfo[]`, `unknown[]`; every field may be `"unknown"`; each value records whether the user confirmed it.
+- The briefing card is not part of the API. It lives only on the phone, as text fields: `location`, `whatHappened`, `peopleAffected`, `symptomsOrHazards`, `actionsTaken`. An empty field counts as unknown. The user reviews the whole card at once, and any change needs a new review.
 
 ### Validation rules
 

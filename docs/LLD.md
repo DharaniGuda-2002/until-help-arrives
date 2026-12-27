@@ -32,7 +32,8 @@ mobile/
         emergency.service.ts     Orchestrates the emergency workflow
         scenario.matcher.ts      Category/keyword → ScenarioId (offline)
         safety.rules.ts          Deterministic warning-indicator rules (offline)
-        briefing.service.ts      Builds and edits the briefing card
+        briefing.ts              Briefing card fields and unknown details
+        EmergencyProvider.tsx    Escalation, description and card, in memory only
       voice/
         speech.service.ts        expo-speech-recognition + expo-speech
         audio.service.ts         expo-audio help sound
