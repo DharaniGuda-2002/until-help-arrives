@@ -5,6 +5,8 @@ import { Button } from '@/components/Button';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { TextField } from '@/components/TextField';
+import { saveSetting, useSettings } from '@/modules/settings/settings';
+import { AiConsent, retentionText } from './AiConsent';
 import { DangerNotice } from './DangerNotice';
 import { useEmergency } from './EmergencyProvider';
 import { Suggestion } from './Suggestion';
@@ -19,8 +21,9 @@ import { situations } from './situations';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
 
-const onlinePrivacyText =
-  'When you continue, your words are sent to our server and to Claude, an AI service, to suggest a situation. Claude may keep them for up to 30 days. Leave out names and addresses. To send nothing, go back and choose a situation.';
+const allowedText = `When you continue, your words are sent to our server and to Claude, an AI service made by Anthropic, to suggest a situation. ${retentionText} Leave out names and addresses. You can turn this off in Settings, Privacy and data.`;
+const notAskedText =
+  'Your words stay on this phone unless you allow the app to send them to Claude, an AI service. It asks you first.';
 
 interface DescriptionFlowProps {
   inputMethod: InputMethod;
@@ -55,6 +58,10 @@ export function DescriptionFlow({
   const [isBlank, setIsBlank] = useState(false);
   const [result, setResult] = useState<Interpretation | null>();
   const [hasAsked, setHasAsked] = useState(false);
+  const [answered, setAnswered] = useState<'allowed' | 'declined'>();
+  const { aiSharing } = useSettings();
+  // The answer counts at once, also when it cannot be saved.
+  const sharing = answered ?? aiSharing;
   const isListOpen = useRef(false);
   const lastSent = useRef('');
 
@@ -96,15 +103,25 @@ export function DescriptionFlow({
   function submit() {
     if (!description.trim()) return setIsBlank(true);
     putOnBrief(description.trim());
-    void interpret(description.trim());
+    if (sharing === 'allowed') void interpret(description.trim());
     // The rules miss many real descriptions, so no match leads to a direct question.
     openStep(escalated ? 'choose' : 'question');
+  }
+
+  function answerSharing(next: 'allowed' | 'declined') {
+    setAnswered(next);
+    saveSetting('aiSharing', next).catch(() => {});
+    if (next === 'allowed') void interpret(description.trim());
   }
 
   function answer(inDanger: boolean) {
     if (inDanger) escalate();
     openStep('choose');
   }
+
+  let noticeText = privacyText;
+  if (hasServer() && sharing === 'allowed') noticeText = allowedText;
+  if (hasServer() && !sharing) noticeText = notAskedText;
 
   return (
     <Screen kind="emergency" title={title} subtitle={subtitle}>
@@ -126,7 +143,7 @@ export function DescriptionFlow({
           <NoticeCard
             tone="information"
             title="Privacy"
-            text={hasServer() ? onlinePrivacyText : privacyText}
+            text={noticeText}
           />
           <Button label={submitLabel} onPress={submit} />
           {children}
@@ -147,7 +164,9 @@ export function DescriptionFlow({
           <Text accessibilityRole="header" style={[typography.heading, { color: colors.textPrimary }]}>
             Choose the closest situation
           </Text>
-          {hasServer() && (
+          {/* Not asked while the 911 instruction is showing. */}
+          {hasServer() && !sharing && !escalated && <AiConsent onAnswer={answerSharing} />}
+          {hasServer() && sharing === 'allowed' && (
             <Suggestion
               result={result}
               onAddDetails={hasAsked || escalated ? undefined : addDetails}

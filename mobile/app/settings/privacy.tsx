@@ -1,13 +1,22 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { ChoiceRow } from '@/components/ChoiceRow';
 import { DetailCard } from '@/components/DetailCard';
 import { Screen } from '@/components/Screen';
+import { retentionText } from '@/modules/emergency/AiConsent';
 import { hasServer } from '@/modules/emergency/api.client';
 import { DeleteData } from '@/modules/settings/DeleteData';
+import { SaveProblem } from '@/modules/settings/SaveProblem';
+import { useSaveSetting, useSettings } from '@/modules/settings/settings';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
 
-// Keep in line with docs/SAFETY_AND_PRIVACY.md.
+const sharingOptions = [
+  { value: 'allowed', label: 'Allow' },
+  { value: 'declined', label: 'Don’t allow' },
+] as const;
+
+// Keep in line with docs/PRIVACY_POLICY.md.
 const staying = [
   {
     title: 'What you save',
@@ -23,7 +32,7 @@ const leaving = (isOnline: boolean) => [
   {
     title: 'Emergency descriptions',
     text: isOnline
-      ? 'If you describe an emergency and continue, your words go to our server and to Claude, an AI service, to suggest a situation. Claude may keep them for up to 30 days. To send nothing, choose a situation instead.'
+      ? 'Only if you allow it below, your words go to our server and to Claude, an AI service made by Anthropic, to suggest a situation. ' + retentionText
       : 'This version does not send your descriptions.',
   },
   {
@@ -46,6 +55,8 @@ const leaving = (isOnline: boolean) => [
 
 export default function Privacy() {
   const { colors } = useTheme();
+  const { aiSharing } = useSettings();
+  const { save, hasFailed } = useSaveSetting();
   const heading = (text: string) => (
     <Text accessibilityRole="header" style={[typography.caption, { color: colors.textMuted }]}>
       {text}
@@ -69,6 +80,18 @@ export default function Privacy() {
           <DetailCard key={item.title} {...item} />
         ))}
       </View>
+      {hasServer() && (
+        <View style={styles.section}>
+          {heading('SENDING DESCRIPTIONS TO CLAUDE')}
+          <ChoiceRow
+            label="Sending descriptions to Claude"
+            options={sharingOptions}
+            value={aiSharing}
+            onChange={(value) => void save('aiSharing', value)}
+          />
+          {hasFailed && <SaveProblem />}
+        </View>
+      )}
       <View style={styles.section}>
         {heading('DELETE')}
         <DeleteData />

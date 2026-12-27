@@ -2,6 +2,8 @@ import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
+import * as settings from '@/modules/settings/settings';
+
 // The check for new guides at launch has its own tests.
 jest.mock('@/modules/knowledge/knowledge.sync', () => ({
   onSync: () => () => {},
@@ -49,10 +51,13 @@ beforeEach(async () => {
   fetchSpy = jest.spyOn(globalThis, 'fetch').mockImplementation(
     () => new Promise((resolve, reject) => answers.push({ resolve: resolve as never, reject })),
   );
+  // ai-consent.test.tsx covers what happens before the user allows it.
+  await settings.saveSetting('aiSharing', 'allowed');
   await renderRouter('./app', { initialUrl: '/emergency/describe' });
 });
 
-afterEach(() => {
+afterEach(async () => {
+  await settings.saveSetting('aiSharing', undefined);
   if (originalUrl === undefined) delete process.env.EXPO_PUBLIC_API_URL;
   else process.env.EXPO_PUBLIC_API_URL = originalUrl;
   jest.useRealTimers();
