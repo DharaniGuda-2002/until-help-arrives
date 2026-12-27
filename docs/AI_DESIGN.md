@@ -14,10 +14,20 @@
 | # | Capability | Input | Output | Who decides |
 |---|---|---|---|---|
 | AI 1 | Emergency understanding | User description | `EmergencyInterpretation` (candidate scenarios, reported facts, possible warning signals, missing info) | Deterministic rules decide escalation; scenario allowlist decides which playbook |
-| AI 2 | Contextual clarification | Interpretation + playbook slots | Suggested clarification question | App rules decide whether to ask; never before showing escalation or guidance |
+| AI 2 | Contextual clarification | Interpretation | `requiresClarification` flag only, no question text | App rules decide whether to ask; never before showing escalation or guidance |
 | AI 3 | Grounded guidance retrieval | Scenario ID, jurisdiction, topic | Approved playbook (metadata/keyword lookup, no generation) | Playbook text is shown as approved; Claude does not rewrite it |
 | AI 4 | Emergency Briefing Card | Conversation facts | `BriefingCard` with unknowns marked | User reviews and corrects every field |
 | — | Knowledge update assistant | Old vs new source content | Change summary for reviewer | Human approves or rejects |
+
+## Clarification
+
+The question text is fixed in the app. Claude only says whether the description is unclear.
+
+- Several situations fit: "Which fits best?" with up to three of them.
+- None fits: a button to add what the person sees, hears or smells. It is offered once, and never while the 911 instruction is showing.
+- The full list is always there, so no answer is needed. A reply that arrives while the list is open adds only one suggestion, so the list does not move.
+
+Questions from guides wait until approved guides exist. Location, people and actions taken belong to the briefing card.
 
 ## Guardrails (deterministic code, not prompts)
 

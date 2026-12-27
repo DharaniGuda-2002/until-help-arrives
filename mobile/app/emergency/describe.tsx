@@ -8,9 +8,13 @@ import { Screen } from '@/components/Screen';
 import { DangerNotice, escalatedTitle } from '@/modules/emergency/DangerNotice';
 import { Suggestion } from '@/modules/emergency/Suggestion';
 import { SituationRow } from '@/modules/emergency/SituationRow';
-import { canInterpret, interpretDescription } from '@/modules/emergency/api.client';
+import {
+  canInterpret,
+  interpretDescription,
+  type Interpretation,
+} from '@/modules/emergency/api.client';
 import { evaluateDescription } from '@/modules/emergency/safety.rules';
-import { situations, type ScenarioId } from '@/modules/emergency/situations';
+import { situations } from '@/modules/emergency/situations';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radii, spacing, typography } from '@/theme/tokens';
 
@@ -29,7 +33,9 @@ export default function Describe() {
   const [description, setDescription] = useState('');
   const [escalated, setEscalated] = useState(false);
   const [isBlank, setIsBlank] = useState(false);
-  const [suggestion, setSuggestion] = useState<ScenarioId | null>();
+  const [result, setResult] = useState<Interpretation | null>();
+  const [hasAsked, setHasAsked] = useState(false);
+  const isListOpen = useRef(false);
   const lastSent = useRef('');
   const isOpen = useRef(true);
   const navigation = useNavigation();
@@ -59,29 +65,45 @@ export default function Describe() {
   async function interpret(text: string) {
     if (!canInterpret() || text === lastSent.current) return;
     lastSent.current = text;
-    setSuggestion(undefined);
-    const result = await interpretDescription(text);
+    setResult(undefined);
+    const reply = await interpretDescription(text);
     if (!isOpen.current) return;
-    if (result?.hasWarning) {
+    if (reply?.hasWarning) {
       escalate();
       // A guide may already be open on top of this screen.
       if (!navigation.isFocused()) router.setParams({ escalated: 'true' });
     }
     if (text !== lastSent.current) return;
-    setSuggestion(result?.scenarioId ?? null);
-    if (!result) lastSent.current = '';
+    // Extra rows would move the list under the user's finger, so a late reply adds only one.
+    setResult(
+      reply && isListOpen.current
+        ? { ...reply, scenarioIds: reply.scenarioIds.slice(0, 1) }
+        : reply,
+    );
+    if (!reply) lastSent.current = '';
+  }
+
+  function openStep(next: typeof step) {
+    isListOpen.current = next === 'choose';
+    setStep(next);
+  }
+
+  // Asked once at most, and never when the user should be calling 911.
+  function addDetails() {
+    setHasAsked(true);
+    openStep('write');
   }
 
   function submit() {
     if (!description.trim()) return setIsBlank(true);
     void interpret(description.trim());
     // The rules miss many real descriptions, so no match leads to a direct question.
-    setStep(escalated ? 'choose' : 'question');
+    openStep(escalated ? 'choose' : 'question');
   }
 
   function answer(inDanger: boolean) {
     if (inDanger) escalate();
-    setStep('choose');
+    openStep('choose');
   }
 
   return (
@@ -139,14 +161,20 @@ export default function Describe() {
           <Text accessibilityRole="header" style={[typography.heading, { color: colors.textPrimary }]}>
             Choose the closest situation
           </Text>
-          {canInterpret() && <Suggestion scenarioId={suggestion} escalated={escalated} />}
+          {canInterpret() && (
+            <Suggestion
+              result={result}
+              escalated={escalated}
+              onAddDetails={hasAsked || escalated ? undefined : addDetails}
+            />
+          )}
           {situations.map(({ id }) => (
             <SituationRow key={id} id={id} escalated={escalated} />
           ))}
         </>
       )}
       {step !== 'write' && (
-        <Button label="Edit description" variant="secondary" onPress={() => setStep('write')} />
+        <Button label="Edit description" variant="secondary" onPress={() => openStep('write')} />
       )}
     </Screen>
   );

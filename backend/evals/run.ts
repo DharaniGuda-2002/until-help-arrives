@@ -86,6 +86,10 @@ list(
     .filter(({ scenarios, output }) => !scenarios.length && output!.candidateScenarios.length)
     .map(({ text, output }) => `${text} -> ${output!.candidateScenarios.join(', ')}`),
 );
+list(
+  'Marked unclear, so the app may ask a question',
+  answered.filter(({ output }) => output!.requiresClarification).map(({ text }) => text),
+);
 console.log(`\nTime: middle ${times[Math.floor(times.length / 2)] ?? '-'} ms, slowest ${times.at(-1) ?? '-'} ms.`);
 console.log(`Tokens: ${tokens.input} in, ${tokens.output} out.`);
 if (answered.length === 0) {
