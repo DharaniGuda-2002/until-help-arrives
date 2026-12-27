@@ -15,6 +15,18 @@ export interface PlaybookStep {
   sourceIds: string[];
 }
 
+/** Approved together with its guide. */
+export interface PracticeQuestion {
+  id: string;
+  situation: string;
+  question: string;
+  options: { title: string; description: string }[];
+  /** The number of the option that matches the guide, starting at 1. */
+  answer: number;
+  /** The step or avoid item that the feedback shows. */
+  stepId: string;
+}
+
 export interface EmergencyPlaybook {
   scenarioId: ScenarioId;
   title: string;
@@ -22,6 +34,7 @@ export interface EmergencyPlaybook {
   reviewedAt: string;
   steps: PlaybookStep[];
   avoid: PlaybookStep[];
+  practice: PracticeQuestion[];
   sourceIds: string[];
 }
 
@@ -125,6 +138,31 @@ function checkSteps(steps: unknown, allowedSources: unknown[], where: string) {
   check(isUnique(steps.map((step) => step.id)), `${where} IDs repeat`);
 }
 
+function checkPractice(practice: unknown, stepIds: unknown[], where: string) {
+  check(Array.isArray(practice), `${where} has no practice list`);
+  practice.forEach((item, index) => {
+    const name = `${where} practice question ${index + 1}`;
+    check(isRecord(item) && isText(item.id), `${name} has no ID`);
+    check(isText(item.situation) && isText(item.question), `${name} has no text`);
+    const { options } = item;
+    check(Array.isArray(options) && isBetween(options.length, 2, 4), `${name} needs 2 to 4 options`);
+    check(
+      options.every((option) => isRecord(option) && isText(option.title) && isText(option.description)),
+      `${name} has an option without text`,
+    );
+    check(isUnique(options.map(({ title }) => title)), `${name} repeats an option`);
+    check(
+      Number.isInteger(item.answer) && isBetween(item.answer, 1, options.length),
+      `${name} has no valid answer`,
+    );
+    check(
+      stepIds.filter((id) => id === item.stepId).length === 1,
+      `${name} does not point to one step`,
+    );
+  });
+  check(isUnique(practice.map(({ id }) => id)), `${where} practice IDs repeat`);
+}
+
 /** Returns the release unchanged, or throws. One bad entry rejects the whole release. */
 export function validateRelease(value: unknown): KnowledgeRelease {
   check(isRecord(value), 'not an object');
@@ -158,6 +196,8 @@ export function validateRelease(value: unknown): KnowledgeRelease {
     checkSteps(steps, listed, `${scenarioId} step`);
     check((steps as unknown[]).length > 0, `${scenarioId} has no steps`);
     checkSteps(avoid, listed, `${scenarioId} avoid item`);
+    const stepIds = [...(steps as PlaybookStep[]), ...(avoid as PlaybookStep[])].map(({ id }) => id);
+    checkPractice(playbook.practice, stepIds, `${scenarioId}`);
   }
   check(isUnique(playbooks.map((playbook) => playbook.scenarioId)), 'scenarios repeat');
   checkResources(value.resources);

@@ -24,7 +24,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 | 16 | Emergency kit checklist | 8:527 | `/prepare/kit` |
 | 17 | Practice mode | 8:575 | `/prepare/practice` |
 | 18 | Practice question | 8:616 | `/prepare/practice/[scenarioId]` |
-| 19 | Practice feedback | 8:647 | `/prepare/practice/[scenarioId]/feedback` |
+| 19 | Practice feedback | 8:647 | `/prepare/practice/[scenarioId]` |
 | 20 | Recovery home | 8:674 | `/recovery` |
 | 21 | Temporary housing support | 8:714 | `/recovery/accommodation` (the other needs use the same layout at `/recovery/[need]`) |
 | 22 | Family safety check-in | 8:745 | None: backlog |
@@ -50,6 +50,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 - Medical emergency and gas leak show the 911 instruction and the safe fallback.
 - The extreme heat guide, safe fallback and clarification screens have no design; build them from existing components.
 - Get Help Now appears on every screen outside the emergency flow.
+- Practice feedback and the result appear in the question's screen, so Back cannot change an answer that was already given. The result screen has no design. Rows in the list open a scenario directly, so there is no "Start practice" button.
 - Every practice screen is labelled as practice. The severe storm scenario is left out until it has an approved playbook.
 - Settings covers appearance, city and offline content status.
 - Guidance text in the design is sample copy, not approved playbook content.

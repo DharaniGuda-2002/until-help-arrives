@@ -109,7 +109,13 @@ export function buildRelease(
   const steps = toSteps(draft.steps, 'step');
   const avoid = toSteps(draft.avoid, 'avoid');
   const sourceIds = [...new Set([...steps, ...avoid].flatMap((step) => step.sourceIds))];
-  const content = { scenarioId, title: draft.title, steps, avoid, sourceIds };
+  const practice = draft.practice.map((question, index) => {
+    if (![...steps, ...avoid].some(({ id }) => id === question.stepId)) {
+      throw new ReviewError(`question ${index + 1}: there is no ${question.stepId} in this guide`);
+    }
+    return { id: `question-${index + 1}`, ...question };
+  });
+  const content = { scenarioId, title: draft.title, steps, avoid, practice, sourceIds };
 
   const current = release.playbooks.find((playbook) => playbook.scenarioId === scenarioId);
   if (

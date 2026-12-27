@@ -64,6 +64,10 @@ export const migrations: readonly string[] = [
      title TEXT NOT NULL,
      is_done INTEGER NOT NULL
    );`,
+  `CREATE TABLE practice_results (
+     scenario_id TEXT PRIMARY KEY,
+     finished_at TEXT NOT NULL
+   );`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {

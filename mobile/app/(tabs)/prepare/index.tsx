@@ -1,5 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import ClipboardList from 'lucide-react-native/icons/clipboard-list';
+import GraduationCap from 'lucide-react-native/icons/graduation-cap';
 import Package from 'lucide-react-native/icons/package';
 import Users from 'lucide-react-native/icons/users';
 import { useCallback, useState } from 'react';
@@ -10,12 +11,19 @@ import { Screen } from '@/components/Screen';
 import { isKitComplete, loadKit } from '@/modules/prepare/kit';
 import { isPlanComplete, loadPlan } from '@/modules/prepare/plan';
 import { loadProfile } from '@/modules/prepare/profile';
+import { hasPracticed } from '@/modules/practice/practice';
 
 const stepCount = 4;
 
 async function countDone(): Promise<number> {
-  const [profile, plan, kit] = await Promise.all([loadProfile(), loadPlan(), loadKit()]);
-  return [profile !== null, isPlanComplete(plan), isKitComplete(kit)].filter(Boolean).length;
+  const [profile, plan, kit, practiced] = await Promise.all([
+    loadProfile(),
+    loadPlan(),
+    loadKit(),
+    hasPracticed(),
+  ]);
+  return [profile !== null, isPlanComplete(plan), isKitComplete(kit), practiced].filter(Boolean)
+    .length;
 }
 
 function readinessText(done: number | null | undefined): string {
@@ -68,10 +76,11 @@ export default function Prepare() {
         icon={Package}
         onPress={() => router.push('/prepare/kit')}
       />
-      <NoticeCard
-        tone="information"
-        title="One more step is coming"
-        text="Practice is not in this version yet."
+      <LinkRow
+        title="Practice a scenario"
+        description="A short simulation using reviewed guidance."
+        icon={GraduationCap}
+        onPress={() => router.push('/prepare/practice')}
       />
       <NoticeCard
         tone="information"
