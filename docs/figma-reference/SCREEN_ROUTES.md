@@ -34,7 +34,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 ## Agreed differences from the design
 
 - Describe by text: a yes/no danger question is added when no danger sign is found (owner decision, 2026-12-26). The location field is left out until the map uses it.
-- Emergency briefing card: the 911 notice stays at the top, and unknown fields are listed by name. After the review, the button gives way to "Reviewed by you".
+- Emergency briefing card: the 911 notice stays at the top, and unknown fields are listed by name. The button says "Details are correct" instead of "I’ll show this to 911", which could suggest that the card is sent (owner decision, 2026-12-27). It then gives way to "Reviewed by you".
 - No dialer: "Call 911" becomes a non-tappable instruction; resource phone numbers are plain text.
 - Medical emergency and gas leak show the 911 instruction and the safe fallback.
 - The extreme heat guide, safe fallback and clarification screens have no design; build them from existing components.

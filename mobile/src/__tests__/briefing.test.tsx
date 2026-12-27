@@ -4,7 +4,7 @@ import { Linking } from 'react-native';
 
 const escalated = 'Call 911 yourself now.';
 const words = 'the lights went off on our street';
-const confirmLabel = 'I’ll show this to 911';
+const confirmLabel = 'Details are correct';
 
 const open = (initialUrl: string) => renderRouter('./app', { initialUrl });
 const press = (name: string) => fireEvent.press(screen.getByRole('button', { name }));

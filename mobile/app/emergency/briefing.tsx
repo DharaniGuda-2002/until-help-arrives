@@ -89,7 +89,7 @@ export default function Briefing() {
           </View>
           <Button label="Edit details" variant="secondary" onPress={() => setIsEditing(true)} />
           {!isBriefReviewed && !isEmpty && (
-            <Button label="I’ll show this to 911" onPress={() => reviewBrief(brief)} />
+            <Button label="Details are correct" onPress={() => reviewBrief(brief)} />
           )}
         </>
       )}
