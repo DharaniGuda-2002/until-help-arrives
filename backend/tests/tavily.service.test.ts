@@ -47,6 +47,8 @@ it('extracts page text', async () => {
   });
   expect(sent().url).toBe('https://api.tavily.com/extract');
   expect(sent().body.urls).toHaveLength(2);
+  // The basic mode dropped safety steps in lists from official pages.
+  expect(sent().body.extract_depth).toBe('advanced');
 });
 
 it.each([

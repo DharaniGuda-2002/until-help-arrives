@@ -37,8 +37,8 @@ export const topics: readonly Topic[] = [
         url: 'https://www.ready.gov/heat',
       },
       {
-        title: 'Heat Cramps, Exhaustion, Stroke',
-        url: 'https://www.weather.gov/safety/heat-illness',
+        title: 'North American Monsoon Heat Stress',
+        url: 'https://www.weather.gov/abq/northamericanmonsoon-heatstress',
       },
     ],
   },
