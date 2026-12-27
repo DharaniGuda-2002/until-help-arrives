@@ -28,6 +28,7 @@ Public endpoints are rate-limited.
 
 - Every admin route rejects unauthenticated requests (`401`) and unauthorized ones (`403`). Tests cover each route.
 - Cloud Scheduler calls `refresh` with an authenticated service-to-service identity token.
+- Not built yet. Until deployment, the owner reviews on their computer ([ADR 0008](adr/0008-review-on-the-owners-computer.md)).
 - The admin auth mechanism for human reviewers is an open decision ([ADR 0005](adr/0005-open-decisions.md)).
 
 ## Types

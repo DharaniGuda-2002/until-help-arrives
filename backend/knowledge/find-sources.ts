@@ -19,13 +19,17 @@ if (!apiKey) {
   process.exit(1);
 }
 
+const reviewId = (store: KnowledgeStore, url: string) =>
+  store.candidates.find((item) => item.url === url && item.state === 'pending')?.id ??
+  'already reviewed';
+
 /** Plain text, so that nothing in a page can run or load when it is opened. */
 function writeReview(store: KnowledgeStore, id: TopicId) {
   const pages = store.documents.filter((document) => document.topics.includes(id));
   const text = pages.map(
     (page) =>
       `${page.title}\n${page.url}\nPublished: ${page.publishedAt ?? 'unknown'}\n` +
-      `Retrieved: ${page.lastRetrievedAt}\nStatus: ${page.approvalState}\n\n${page.content}\n`,
+      `Retrieved: ${page.lastRetrievedAt}\nReview ID: ${reviewId(store, page.url)}\n\n${page.content}\n`,
   );
   mkdirSync(folder, { recursive: true });
   writeFileSync(
@@ -64,4 +68,4 @@ for (const topic of topics) {
   }
 }
 
-console.log(`\nTavily reported ${credits} credits used.\nReview the pages in ${folder}`);
+console.log(`\nTavily reported ${credits} credits used.\nRead the pages in ${folder}\nThen run: npm run review`);

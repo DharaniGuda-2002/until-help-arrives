@@ -24,9 +24,12 @@ const updateCandidate = z.strictObject({
   url: z.string(),
   /** The last approved version, or null if there is none. */
   previousHash: z.string().nullable(),
+  previousContent: z.string().nullable().default(null),
   newHash: z.string(),
   createdAt: z.string(),
   state: z.enum(['pending', 'approved', 'rejected']),
+  reviewedAt: z.string().nullable().default(null),
+  reason: z.string().nullable().default(null),
 });
 
 export const knowledgeStore = z.strictObject({
@@ -36,6 +39,50 @@ export const knowledgeStore = z.strictObject({
   checkedAt: z.partialRecord(topicId, z.string()),
 });
 
+const text = z.string().trim().min(1);
+
+/** `evidence` holds exact quotes from approved pages. It is checked, but not sent to the app. */
+const draftStep = z.strictObject({
+  instruction: text,
+  evidence: z.array(z.strictObject({ url: z.url(), quote: text })).min(1),
+});
+
+/** A guide in knowledge/guides/ that waits for the owner's approval. */
+export const guideDraft = z.strictObject({
+  title: text,
+  steps: z.array(draftStep).min(1),
+  avoid: z.array(draftStep),
+});
+
+const playbookStep = z.strictObject({
+  id: z.string(),
+  order: z.number(),
+  instruction: z.string(),
+  sourceIds: z.array(z.string()).min(1),
+});
+
+/** The file that ships with the app. mobile/src/modules/knowledge/release.ts checks it again. */
+export const knowledgeRelease = z.strictObject({
+  version: z.int().min(1),
+  publishedAt: z.string(),
+  sources: z.array(
+    z.strictObject({ id: z.string(), organization: z.string(), url: z.string() }),
+  ),
+  playbooks: z.array(
+    z.strictObject({
+      scenarioId: topicId,
+      title: z.string(),
+      version: z.int().min(1),
+      reviewedAt: z.string(),
+      steps: z.array(playbookStep).min(1),
+      avoid: z.array(playbookStep),
+      sourceIds: z.array(z.string()),
+    }),
+  ),
+});
+
+export type GuideDraft = z.infer<typeof guideDraft>;
+export type KnowledgeRelease = z.infer<typeof knowledgeRelease>;
 export type TopicId = z.infer<typeof topicId>;
 export type SourceDocument = z.infer<typeof sourceDocument>;
 export type UpdateCandidate = z.infer<typeof updateCandidate>;

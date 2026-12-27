@@ -1,7 +1,13 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 
 import type { KnowledgeStore, SourceDocument, TopicId, UpdateCandidate } from '../types/knowledge.ts';
-import { domainOf, isTrustedUrl, normalizeUrl, type CheckUrl } from '../validators/source.validator.ts';
+import {
+  domainOf,
+  isTrustedUrl,
+  normalizeUrl,
+  pageKey,
+  type CheckUrl,
+} from '../validators/source.validator.ts';
 import type { Tavily } from './tavily.service.ts';
 
 export interface Topic {
@@ -26,8 +32,6 @@ interface Dependencies {
 const maxPages = 5;
 // The app is in English only.
 const translation = /^\/(ar|de|es|fr|gu|hi|ht|it|ja|ko|km|pl|pt(-br)?|ru|so|tl|ur|vi|zh(-\w+)?)(\/|$)/i;
-
-const keyOf = (url: string) => normalizeUrl(url).replace('https://www.', 'https://');
 
 const hashOf = (text: string) =>
   createHash('sha256').update(text.replace(/\s+/g, ' ').trim()).digest('hex');
@@ -55,8 +59,8 @@ export async function discover(
   for (const page of found.pages) {
     const url = URL.canParse(page.url) ? normalizeUrl(page.url) : page.url;
     if (!isTrustedUrl(url)) summary.rejected.push({ url, reason: 'not on the allowlist' });
-    else if (!translation.test(new URL(url).pathname) && !results.has(keyOf(url))) {
-      results.set(keyOf(url), { ...page, url });
+    else if (!translation.test(new URL(url).pathname) && !results.has(pageKey(url))) {
+      results.set(pageKey(url), { ...page, url });
     }
   }
 
@@ -67,7 +71,7 @@ export async function discover(
     if ('rejected' in checked) summary.rejected.push({ url: page.url, reason: checked.rejected });
     else {
       const url = normalizeUrl(checked.url);
-      if (!pages.has(keyOf(url))) pages.set(keyOf(url), { ...page, url });
+      if (!pages.has(pageKey(url))) pages.set(pageKey(url), { ...page, url });
     }
   }
 
@@ -76,11 +80,11 @@ export async function discover(
     const extracted = await tavily.extract([...pages.values()].map(({ url }) => url));
     summary.credits += extracted.credits;
     for (const { url, text } of extracted.pages) {
-      if (URL.canParse(url) && text.trim()) texts.set(keyOf(url), text);
+      if (URL.canParse(url) && text.trim()) texts.set(pageKey(url), text);
     }
   }
 
-  const documents = new Map(store.documents.map((document) => [keyOf(document.url), document]));
+  const documents = new Map(store.documents.map((document) => [pageKey(document.url), document]));
   let candidates = store.candidates;
   for (const [key, page] of pages) {
     const text = texts.get(key);
@@ -112,16 +116,19 @@ export async function discover(
     documents.set(key, document);
     // An open candidate still compares with the last approved version.
     const open = candidates.find(
-      ({ url, state }) => state === 'pending' && keyOf(url) === key,
+      ({ url, state }) => state === 'pending' && pageKey(url) === key,
     );
+    const approved = known?.approvalState === 'approved' ? known : undefined;
     const candidate: UpdateCandidate = {
-      id: open?.id ?? randomUUID(),
+      id: hashOf(`${key} ${contentHash}`).slice(0, 8),
       url: page.url,
-      previousHash:
-        open?.previousHash ?? (known?.approvalState === 'approved' ? known.contentHash : null),
+      previousHash: approved?.contentHash ?? open?.previousHash ?? null,
+      previousContent: approved?.content ?? open?.previousContent ?? null,
       newHash: contentHash,
       createdAt: time,
       state: 'pending',
+      reviewedAt: null,
+      reason: null,
     };
     candidates = [...candidates.filter((item) => item !== open), candidate];
     (known ? summary.changed : summary.added).push(page.url);

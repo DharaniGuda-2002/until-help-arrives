@@ -44,6 +44,7 @@ Every one of these has an automated test once the related workflow exists ([TEST
 ## Guidance integrity
 
 - Normal emergency guidance comes only from approved playbooks in the active knowledge release.
+- A guide is published only if every step has an exact quote from an approved official page, and the owner types their approval after reading it in full.
 - No automatically generated emergency instructions may be published.
 - Unsupported or ambiguous situations get a fixed safe fallback (contact 911 if in danger, plus links to official sources), never generated advice.
 - Every displayed step shows its source and the playbook's review date.

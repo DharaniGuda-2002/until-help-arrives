@@ -64,4 +64,4 @@ All tests use a mock Claude client behind `claude.service.ts`'s interface, with 
 
 Used only in the knowledge ingestion workflow ([Workflow 8](WORKFLOWS.md#workflow-8-tavily-knowledge-updates)) to discover and extract content from allowlisted domains. Results become review candidates, never published guidance. Prototype findings worth keeping: normalize URLs before deduplication (http/https, `www.`, tracking params, translated paths); `.gov` results often lack `published_date`; past-event pages rank highly.
 
-Implemented: search, allowlist and redirect checks, extraction and change detection, run by hand with `npm run find-sources` in `backend/`. Claude's summary of changes, scheduled runs and approval come with the review workflow.
+Implemented: search, allowlist and redirect checks, extraction and change detection, run by hand with `npm run find-sources` in `backend/`. The owner reviews pages with `npm run review`, which shows the lines that changed. Claude's summary of changes and scheduled runs are not built.

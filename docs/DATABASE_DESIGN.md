@@ -13,7 +13,7 @@
 | `knowledge_releases` | Versioned update manifests | `version`, `createdAt`, `publishedAt`, `publishedBy`, `playbookVersions{}`, `sourceIds[]`, `resourceIds[]`, `checksum`, `status` |
 | `update_candidates` | Tavily-discovered changes awaiting review | `id`, `sourceDocumentId`, `previousHash`, `newHash`, `diffSummary` (Claude, advisory), `state` (`pending`/`approved`/`rejected`), `reviewedBy`, `reviewedAt`, `reason` |
 
-Until the review workflow adds Firestore, `source_documents` and `update_candidates` are kept in a local, git-ignored file (`backend/knowledge/review/store.json`). A page can belong to several topics, so `topic` is a list. `previousHash` is the last approved version, or null.
+Until deployment adds Firestore, `source_documents` and `update_candidates` are kept in a local, git-ignored file (`backend/knowledge/review/store.json`). A page can belong to several topics, so `topic` is a list. `previousHash` and `previousContent` are the last approved version, or null.
 
 Household information and emergency contacts are **not** stored in Firestore; they stay on the device.
 

@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | May resource phone numbers be tappable links, given "no dialer integration"? | Display as plain, selectable text only | Map workflow |
 | 2 | How does "Directions" work without Google Maps? | Show address and coordinates; consider an OS maps hand-off | Map workflow |
-| 3 | Admin authentication for human reviewers | Admin routes reject all requests; Scheduler uses OIDC identity token | Knowledge review workflow |
+| 3 | Admin authentication for human reviewers | No admin routes yet: the owner reviews on their computer ([ADR 0008](0008-review-on-the-owners-computer.md)). Once deployed, they reject all requests by default; Scheduler uses OIDC identity token | Deployment |
 | 4 | Who reviews and approves playbooks and safety rules | Repository owner | First playbook |
 | 5 | Repository licence | None (all rights reserved) | Before outside contributions |
 | 6 | Runtime validation library | Decided: Zod in the backend ([ADR 0006](0006-zod-validation.md)) | Done |
