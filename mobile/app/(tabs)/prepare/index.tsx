@@ -1,4 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
+import ClipboardList from 'lucide-react-native/icons/clipboard-list';
 import Package from 'lucide-react-native/icons/package';
 import Users from 'lucide-react-native/icons/users';
 import { useCallback, useState } from 'react';
@@ -7,13 +8,14 @@ import { LinkRow } from '@/components/LinkRow';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { isKitComplete, loadKit } from '@/modules/prepare/kit';
+import { isPlanComplete, loadPlan } from '@/modules/prepare/plan';
 import { loadProfile } from '@/modules/prepare/profile';
 
 const stepCount = 4;
 
 async function countDone(): Promise<number> {
-  const [profile, kit] = await Promise.all([loadProfile(), loadKit()]);
-  return [profile !== null, isKitComplete(kit)].filter(Boolean).length;
+  const [profile, plan, kit] = await Promise.all([loadProfile(), loadPlan(), loadKit()]);
+  return [profile !== null, isPlanComplete(plan), isKitComplete(kit)].filter(Boolean).length;
 }
 
 function readinessText(done: number | null | undefined): string {
@@ -55,6 +57,12 @@ export default function Prepare() {
         onPress={() => router.push('/prepare/profile')}
       />
       <LinkRow
+        title="Emergency plan"
+        description="Contacts, meeting points and evacuation notes."
+        icon={ClipboardList}
+        onPress={() => router.push('/prepare/plan')}
+      />
+      <LinkRow
         title="Emergency kit"
         description="A practical household checklist."
         icon={Package}
@@ -62,13 +70,13 @@ export default function Prepare() {
       />
       <NoticeCard
         tone="information"
-        title="More steps are coming"
-        text="The emergency plan and practice are not in this version yet."
+        title="One more step is coming"
+        text="Practice is not in this version yet."
       />
       <NoticeCard
         tone="information"
         title="Works offline"
-        text="Your saved profile and checklist stay available on this phone."
+        text="Your saved profile, plan and checklist stay available on this phone."
       />
     </Screen>
   );

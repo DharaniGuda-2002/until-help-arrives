@@ -1,10 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Button } from '@/components/Button';
 import { CheckRow } from '@/components/CheckRow';
 import { ChoiceRow } from '@/components/ChoiceRow';
-import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { TextField } from '@/components/TextField';
 import { PeopleStepper } from '@/modules/prepare/PeopleStepper';
@@ -15,6 +13,8 @@ import {
   type HouseholdProfile,
   type Pet,
 } from '@/modules/prepare/profile';
+import { PrivacyNotice } from '@/modules/prepare/PrivacyNotice';
+import { SaveButton } from '@/modules/prepare/SaveButton';
 import { SavedDetails } from '@/modules/prepare/SavedDetails';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
@@ -33,12 +33,6 @@ const petOptions: readonly { pet: Pet; label: string }[] = [
   { pet: 'other', label: 'Other pet' },
 ];
 
-const resultText = {
-  saved: 'Saved on this phone.',
-  removed: 'Your saved profile was removed.',
-  failed: 'Your profile could not be saved. Try again.',
-};
-
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const { colors } = useTheme();
   return (
@@ -52,21 +46,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function ProfileForm({ saved }: { saved: HouseholdProfile }) {
-  const { colors } = useTheme();
   const [profile, setProfile] = useState(saved);
-  const [result, setResult] = useState<keyof typeof resultText | null>(null);
-
-  const edit = (change: Partial<HouseholdProfile>) => {
-    setProfile({ ...profile, ...change });
-    setResult(null);
-  };
-  const save = async () => {
-    try {
-      setResult((await saveProfile(profile)) ? 'saved' : 'removed');
-    } catch {
-      setResult('failed');
-    }
-  };
+  const edit = (change: Partial<HouseholdProfile>) => setProfile({ ...profile, ...change });
 
   return (
     <>
@@ -103,24 +84,8 @@ function ProfileForm({ saved }: { saved: HouseholdProfile }) {
         value={profile.accessNotes}
         onChangeText={(accessNotes) => edit({ accessNotes })}
       />
-      <NoticeCard
-        tone="information"
-        title="Privacy"
-        text="What you add here stays on this phone. The app never sends it. If you back up an iPhone, the backup may include it."
-      />
-      <Button label="Save household profile" onPress={() => void save()} />
-      {result && (
-        <Text
-          accessibilityRole={result === 'failed' ? 'alert' : undefined}
-          accessibilityLiveRegion="polite"
-          style={[
-            typography.label,
-            { color: result === 'failed' ? colors.emergency : colors.textPrimary },
-          ]}
-        >
-          {resultText[result]}
-        </Text>
-      )}
+      <PrivacyNotice />
+      <SaveButton label="Save household profile" value={profile} save={saveProfile} />
     </>
   );
 }

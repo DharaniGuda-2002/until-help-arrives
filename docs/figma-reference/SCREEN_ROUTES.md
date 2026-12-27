@@ -42,6 +42,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 - Weather alerts: `/alerts` has no design. The "Around your area" card on Home opens it, and the guides for severe weather and flooding link to it. The city is chosen there, not on Home (owner decision, 2026-12-27).
 - Prepare: steps that are not built yet have no row, and a notice names them.
 - Household profile: the home area is a choice of Raleigh, Durham, Wake County, Durham County or "Not set". Pets are checkboxes, and "Other / none" is "Other pet", because leaving all of them empty means none. The household size starts as not set. A privacy notice is added.
+- Emergency plan: each section opens at `/prepare/plan/[section]` and has its own "Save emergency plan" button, because the design shows no section screens. The printable plan is at `/prepare/plan/print`.
 - Emergency kit: the design says 12 essentials but names six. The other six are radio, whistle, medicines and glasses, documents, hygiene supplies and cash (owner decision, 2026-12-27). Items are in three groups, and a link to Ready.gov is added.
 - Resource details: "Call location" is left out, and the address and phone number are text to copy (owner decision, 2026-12-27).
 - No dialer: "Call 911" becomes a non-tappable instruction; resource phone numbers are plain text.
