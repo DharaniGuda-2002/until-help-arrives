@@ -9,6 +9,7 @@ import { LinkRow } from '@/components/LinkRow';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { StatusChip } from '@/components/StatusChip';
+import { AreaNotice } from '@/modules/alerts/AreaNotice';
 import { hasServer } from '@/modules/emergency/api.client';
 import { useGuideStatus } from '@/modules/knowledge/guides';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -76,11 +77,7 @@ export default function Home() {
           onPress={() => router.push('/recovery')}
         />
       </View>
-      <NoticeCard
-        tone="information"
-        title="Around your area"
-        text="Local notices are not available in this version. Check official sources for current alerts."
-      />
+      <AreaNotice />
     </Screen>
   );
 }

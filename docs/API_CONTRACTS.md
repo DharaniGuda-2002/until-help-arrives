@@ -1,6 +1,6 @@
 # API Contracts
 
-> Status: **draft.** Implemented: `health`, `emergency/interpret`, `knowledge/manifest` and `knowledge/updates`. Base path `/api/v1`. JSON only. All request bodies are size-limited and schema-validated; invalid input returns `400` with no echo of the body.
+> Status: **draft.** Implemented: `health`, `emergency/interpret`, `knowledge/manifest`, `knowledge/updates` and `alerts`. Base path `/api/v1`. JSON only. All request bodies are size-limited and schema-validated; invalid input returns `400` with no echo of the body.
 
 ## Public API
 
@@ -12,7 +12,7 @@
 | GET | `/api/v1/knowledge/playbooks/:id` | One approved playbook. Not built: the app downloads the whole release |
 | POST | `/api/v1/emergency/interpret` | `EmergencyInput` → `EmergencyInterpretation` (Claude, validated) |
 | GET | `/api/v1/resources?city=<raleigh\|durham>&category=<c>` | Verified resources. Not built: places are part of the knowledge release |
-| GET | `/api/v1/alerts?city=<raleigh\|durham>` | NWS alerts and official notices, each with source and timestamps |
+| GET | `/api/v1/alerts?city=<raleigh\|durham>` | `{ alerts: WeatherAlert[] }`: active National Weather Service alerts for the city's county, most severe first. Kept for one minute. City notices have no feed yet |
 
 Public endpoints are rate-limited.
 
@@ -87,6 +87,21 @@ export interface EmergencyResource {
 }
 ```
 
+```ts
+export interface WeatherAlert {
+  id: string;
+  event: string;
+  severity: "Extreme" | "Severe" | "Moderate" | "Minor" | "Unknown";
+  area: string;
+  sender: string;
+  sentAt: string;
+  startsAt: string;
+  endsAt: string;
+  description: string | null; // official text, word for word
+  instruction: string | null; // official text, word for word
+}
+```
+
 ### Planned additions (to confirm in their workflow PRs)
 
 - `EmergencyPlaybook.avoid?: PlaybookStep[]` — "what to avoid" items, sourced like steps.
@@ -97,7 +112,7 @@ export interface EmergencyResource {
 
 - Claude output is parsed against the `EmergencyInterpretation` schema; any mismatch, unknown `ScenarioId` or extra field is rejected and the client uses its local result.
 - `reportedFacts` and `possibleWarningSignals` hold only exact quotes of the description. Facts that are not quotes are dropped. A warning that is not a quote is replaced with the whole description, so the warning is kept.
-- Errors are `{ "error": "<code>" }`: `400 invalid_request`, `413 request_too_large`, `429 too_many_requests`, `503 interpretation_unavailable`. On any error the app uses its local result.
+- Errors are `{ "error": "<code>" }`: `400 invalid_request`, `413 request_too_large`, `429 too_many_requests`, `503 interpretation_unavailable`, `503 alerts_unavailable`. On any error the app uses its local result.
 - `/emergency/interpret` never returns instruction text. Instructions come only from playbooks.
 - Timestamps are ISO 8601 UTC.
 

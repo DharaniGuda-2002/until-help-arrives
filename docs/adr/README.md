@@ -14,3 +14,4 @@ One file per decision: `NNNN-short-title.md` with Status, Context, Decision, Con
 | [0008](0008-review-on-the-owners-computer.md) | Guides are reviewed on the owner's computer first | Accepted |
 | [0009](0009-phone-numbers-and-directions.md) | Phone numbers are text, directions use the phone's maps app | Accepted |
 | [0010](0010-map-provider-and-location.md) | OpenFreeMap tiles, location read once | Accepted |
+| [0011](0011-weather-alerts.md) | Weather alerts are shown word for word | Accepted |

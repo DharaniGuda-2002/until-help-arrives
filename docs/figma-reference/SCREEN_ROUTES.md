@@ -39,6 +39,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 - Help sound: opens from the bottom of Get Help Now, because the design has no link to it. The "Works offline" card is one line in the message card, and the 911 notice is added at the top.
 - Emergency briefing card: the 911 notice stays at the top, and unknown fields are listed by name. The button says "Details are correct" instead of "I’ll show this to 911", which could suggest that the card is sent (owner decision, 2026-12-27). It then gives way to "Reviewed by you".
 - Nearby help: each group opens a list at `/map/group/[groupId]`, which has no design. The area field is a choice of Raleigh–Durham, Raleigh or Durham. A "Use my location" button is added under the map, and "Illustrative location view" gives way to a line on where the map comes from. The map keeps its light style in dark mode.
+- Weather alerts: `/alerts` has no design. The "Around your area" card on Home opens it, and the guides for severe weather and flooding link to it. The city is chosen there, not on Home (owner decision, 2026-12-27).
 - Resource details: "Call location" is left out, and the address and phone number are text to copy (owner decision, 2026-12-27).
 - No dialer: "Call 911" becomes a non-tappable instruction; resource phone numbers are plain text.
 - Medical emergency and gas leak show the 911 instruction and the safe fallback.

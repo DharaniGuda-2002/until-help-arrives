@@ -6,6 +6,7 @@ One Fastify service (TypeScript, Node.js 22.18 or later, no build step). It help
 |---|---|
 | `GET /api/v1/health` | Liveness. No paid calls. |
 | `POST /api/v1/emergency/interpret` | Sorts and quotes a description. Never returns instructions. |
+| `GET /api/v1/alerts?city=raleigh` | Active National Weather Service alerts, word for word. Free, no key. |
 
 The app calls it only when built with this service's address (`EXPO_PUBLIC_API_URL`). It is not deployed.
 
@@ -18,6 +19,8 @@ npm run dev
 ```
 
 Set `CLAUDE_MODEL` to a Claude model ID and `ANTHROPIC_API_KEY` to a key in `.env`. Never commit `.env`. Each interpretation request to a running server uses paid credits. Tests do not.
+
+The National Weather Service asks callers to identify themselves. Before deploying, set `NWS_USER_AGENT` to a name and a contact address for the app. It may refuse a request without one.
 
 ## Check
 
@@ -81,6 +84,13 @@ Each quote must be copied exactly from an approved page, or publishing stops. If
 Descriptions are sent to the Claude API and are not stored or logged here. Logs hold the method, route, status and timing, never the body, query string or IP address.
 
 ## Before deploying
+
+- Check the county codes against the live weather service. These pages must name Wake and Durham:
+
+  ```bash
+  curl -A "weather-alerts-client" https://api.weather.gov/zones/county/NCC183
+  curl -A "weather-alerts-client" https://api.weather.gov/zones/county/NCC063
+  ```
 
 - Rate limits are kept in memory for each running instance. Cap the number of instances and set a spending limit for the API key.
 - Check the Claude API data retention terms for the chosen model, and check that the app's privacy text still matches.

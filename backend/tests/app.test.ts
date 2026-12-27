@@ -26,6 +26,7 @@ async function start(interpret = vi.fn<Interpret>(async () => interpretation)) {
   app = await buildApp({
     interpret,
     release: readRelease(releasePath),
+    getAlerts: vi.fn(),
     logger: { level: 'info', stream },
   });
   return interpret;

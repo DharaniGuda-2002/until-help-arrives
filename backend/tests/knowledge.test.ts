@@ -20,7 +20,11 @@ function save(content: string) {
 }
 
 beforeEach(async () => {
-  app = await buildApp({ interpret: vi.fn(), release: readRelease(save(text)) });
+  app = await buildApp({
+    interpret: vi.fn(),
+    release: readRelease(save(text)),
+    getAlerts: vi.fn(),
+  });
 });
 afterEach(() => app.close());
 

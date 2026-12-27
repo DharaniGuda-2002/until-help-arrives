@@ -1,10 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import ClipboardList from 'lucide-react-native/icons/clipboard-list';
+import CloudLightning from 'lucide-react-native/icons/cloud-lightning';
 import { Text } from 'react-native';
 
 import { LinkRow } from '@/components/LinkRow';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
+import { hasServer } from '@/modules/emergency/api.client';
 import { DangerNotice, useDangerText } from '@/modules/emergency/DangerNotice';
 import { guideLines, GuideSteps } from '@/modules/emergency/GuideSteps';
 import { OfficialSources } from '@/modules/emergency/OfficialSources';
@@ -13,6 +15,8 @@ import { findSituation, officialSources } from '@/modules/emergency/situations';
 import { useGuide } from '@/modules/knowledge/guides';
 import { useTheme } from '@/theme/ThemeProvider';
 import { typography } from '@/theme/tokens';
+
+const weatherSituations = ['severe_storm', 'flooding'];
 
 const fallback = {
   title: 'No approved guide yet',
@@ -42,6 +46,14 @@ export default function GuideScreen() {
       subtitle="Follow official emergency instructions."
     >
       <DangerNotice situationId={situation?.id} />
+      {situation && weatherSituations.includes(situation.id) && hasServer() && (
+        <LinkRow
+          title="Weather alerts"
+          description="National Weather Service alerts for your area. Needs internet."
+          icon={CloudLightning}
+          onPress={() => router.push('/alerts')}
+        />
+      )}
       {guide === undefined && (
         <Text style={[typography.body, { color: colors.textSecondary }]}>Opening saved guide…</Text>
       )}

@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Nearby help shows saved places on a map and in lists, but has no approved places yet. Prepare and Recovery are placeholders.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. With a server address, Home shows National Weather Service alerts. Nearby help shows saved places on a map and in lists, but has no approved places yet. Prepare and Recovery are placeholders.
 
 ```bash
 npm ci
@@ -19,7 +19,7 @@ Colors, spacing and type live in `src/theme/tokens.ts`. Use those tokens instead
 
 ## Server address
 
-Set `EXPO_PUBLIC_API_URL` in `.env` to the backend's address, without a slash at the end. Without it, the app makes no requests: descriptions never leave the phone, the text screen shows no suggestion, and guides are not updated. The address is built into the app, so never put a key in it. See `../backend/README.md` to run the backend.
+Set `EXPO_PUBLIC_API_URL` in `.env` to the backend's address, without a slash at the end. Without it, the app makes no requests: descriptions never leave the phone, the text screen shows no suggestion, guides are not updated, and there are no weather alerts. The address is built into the app, so never put a key in it. See `../backend/README.md` to run the backend.
 
 ## Places
 
