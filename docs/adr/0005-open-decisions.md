@@ -12,4 +12,4 @@
 | 6 | Runtime validation library | Decided: Zod in the backend ([ADR 0006](0006-zod-validation.md)) | Done |
 | 7 | OpenFreeMap terms for offline tile caching | No tile caching | Map workflow |
 | 8 | NWS zones / county codes for Raleigh and Durham | Prototype values are unverified; confirm via NWS API | Alerts workflow |
-| 9 | Help-sound recording (voice, language, licence) | Placeholder asset, clearly marked | Audible help workflow |
+| 9 | Help-sound recording (voice, language, licence) | Decided: AI-generated English voice ([ADR 0007](0007-help-sound-voice.md)) | Done |

@@ -69,6 +69,8 @@ Candidates pending verification (not on the allowlist): `duke-energy.com`, `news
 
 - Activated only by an explicit user tap. Never triggered by AI classification.
 - The user can stop and replay it. The app does not claim anyone will hear it.
+- It repeats until the user stops it or leaves the screen, plays in silent mode and keeps the screen on.
+- The voice is AI-generated, but the wording is fixed. No AI runs in the app to play it.
 
 ## Privacy
 

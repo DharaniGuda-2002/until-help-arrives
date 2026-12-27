@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import List from 'lucide-react-native/icons/list';
 import Mic from 'lucide-react-native/icons/mic';
+import Music from 'lucide-react-native/icons/music';
 import Pencil from 'lucide-react-native/icons/pencil';
 import { Text } from 'react-native';
 
@@ -40,6 +41,12 @@ export default function Emergency() {
         description="Carbon monoxide, medical, gas leak and other fires."
         icon={List}
         onPress={() => router.push('/emergency/category')}
+      />
+      <LinkRow
+        title="Help sound"
+        description="Play a loud message that asks people nearby for help."
+        icon={Music}
+        onPress={() => router.push('/emergency/help-sound')}
       />
     </Screen>
   );

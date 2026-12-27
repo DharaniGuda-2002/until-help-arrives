@@ -17,6 +17,10 @@
     "plugins": [
       "expo-router",
       [
+        "expo-audio",
+        { "recordAudioAndroid": false, "enableBackgroundPlayback": false }
+      ],
+      [
         "expo-speech-recognition",
         {
           "microphonePermission": "Until Help Arrives uses the microphone only when you choose to describe an emergency by voice.",
