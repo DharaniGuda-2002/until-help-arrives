@@ -12,7 +12,8 @@
     "typecheck": "tsc",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "try-claude": "node --env-file-if-exists=.env evals/run.ts"
+    "try-claude": "node --env-file-if-exists=.env evals/run.ts",
+    "find-sources": "node --env-file-if-exists=.env knowledge/find-sources.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

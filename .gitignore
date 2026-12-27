@@ -8,6 +8,9 @@ node_modules/
 *service-account*.json
 *-credentials.json
 
+# Page text found for review. Some of it is under copyright.
+backend/knowledge/review/
+
 # Build output
 dist/
 build/
