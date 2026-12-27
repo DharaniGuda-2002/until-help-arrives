@@ -2,157 +2,112 @@
   "title": "Carbon monoxide",
   "steps": [
     {
-      "instruction": "If a carbon monoxide alarm sounds, get everyone outside immediately, including pets.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "If you are alerted by either a CO alarm or detector, evacuate immediately."
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Get everyone in the household, including pets, outside immediately to your meeting place."
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "Even low levels of carbon monoxide can cause dizziness, fatigue, nausea, headaches, confusion or fainting. If you are experiencing these symptoms, get to fresh air immediately and seek medical attention."
         }
       ]
     },
     {
-      "instruction": "Call 911 yourself once you are outside.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Call 911 once you are outside."
+          "url": "https://www.usfa.fema.gov/prevention/life-safety-hazards/burns-first-aid-911",
+          "quote": "When in doubt, call 911. Don't wait to call 911 or your local emergency number for medical help."
         }
       ]
     },
     {
-      "instruction": "Stay outside until emergency responders say it is safe to go back in.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Do not go back inside until emergency responders say it is safe."
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "People who are sleeping or intoxicated can die from carbon monoxide poisoning without ever becoming aware of their symptoms."
         }
       ]
     },
     {
-      "instruction": "Know the signs of poisoning. It can feel like the flu, with dizziness, headache, confusion, vomiting, trouble breathing or tiredness.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "The initial symptoms are often described as “flu-like” and can include"
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Dizziness"
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Headache"
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Mental confusion"
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Vomiting"
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Trouble breathing"
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Feeling tired"
-        }
-      ]
-    },
-    {
-      "instruction": "If you were exposed, get a blood test within 4 hours.",
-      "evidence": [
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "If you have been exposed to CO it is important to get a blood test within 4 hours of the exposure."
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Generators and fuel should always be used outdoors and at least 20 feet away from windows, doors and attached garages."
         }
       ]
     }
   ],
   "avoid": [
     {
-      "instruction": "Do not use a generator inside your home, basement, garage or shed, or on a porch.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Do not use portable generators inside your home, basement, garage, crawlspace, shed, or in a semi-enclosed space like a porch."
+          "url": "https://www.weather.gov/safety/hurricane-after",
+          "quote": "Never use a portable generator inside your home or garage."
         }
       ]
     },
     {
-      "instruction": "Do not use a charcoal or gas grill inside your home, garage, vehicle or tent, or on a porch.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Never use a charcoal or gas grill inside your home, garage, vehicle, tent or semi- enclosed space like a porch."
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "Do not use charcoal grills or propane stoves indoors, even in a fireplace."
         }
       ]
     },
     {
-      "instruction": "Do not leave a car running in a garage, even with the garage door open.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Never leave a car running inside a garage, even if the garage door is open."
+          "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
+          "quote": "Do not idle your car, truck or other vehicle in the garage, even if the garage door to the outside is open."
         }
       ]
     },
     {
-      "instruction": "Do not heat your home with a gas range or oven.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
-          "quote": "Do not use a gas range or oven to heat your home."
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Do not use a gas stove or oven to heat your home. It increases your risk of carbon monoxide poisoning."
         }
       ]
     }
   ],
   "practice": [
     {
-      "situation": "Your carbon monoxide alarm sounds. Nobody feels sick.",
+      "situation": "A heater is running in a closed room. You and a friend both have a headache and feel dizzy.",
       "question": "What do you do first?",
       "options": [
         {
-          "title": "Open the windows",
-          "description": "Let in fresh air and stay inside."
+          "title": "Lie down and rest",
+          "description": "Wait for the headache to pass."
         },
         {
-          "title": "Get everyone outside",
-          "description": "Leave immediately, with your pets."
+          "title": "Get to fresh air",
+          "description": "Leave the room immediately."
         },
         {
-          "title": "Take out the battery",
-          "description": "It may be a false alarm."
+          "title": "Turn the heater down",
+          "description": "Stay in the room and see if it helps."
         }
       ],
       "answer": 2,
       "stepId": "step-1"
     },
     {
-      "situation": "You are outside after the alarm, and it has stopped.",
-      "question": "When do you go back in?",
+      "situation": "It is cold, and you want to warm up the car before you leave.",
+      "question": "What is safe?",
       "options": [
         {
-          "title": "When the alarm is quiet",
-          "description": "The gas must be gone."
+          "title": "Run it in the closed garage",
+          "description": "The garage stays warm."
         },
         {
-          "title": "After ten minutes",
-          "description": "That is enough time for fresh air."
+          "title": "Run it with the garage door open",
+          "description": "The fumes can blow out."
         },
         {
-          "title": "When responders say it is safe",
-          "description": "Wait outside until then."
+          "title": "Do not run it in the garage",
+          "description": "Take the car outside first."
         }
       ],
       "answer": 3,
-      "stepId": "step-3"
+      "stepId": "avoid-3"
     }
   ]
 }

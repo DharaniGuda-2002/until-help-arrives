@@ -2,12 +2,55 @@
   "title": "Kitchen fire",
   "steps": [
     {
-      "instruction": "If the fire is spreading, or you are not sure it is safe to fight, shout \"Fire!\", go outside right away and call 911 yourself from there.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html",
-          "quote": "Yell \"Fire!\" several times and go outside right away."
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "When in doubt, just get out."
         },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Get everyone outside."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Call the fire department from outside."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf",
+          "quote": "If grease catches fire:"
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf",
+          "quote": "Slide a lid over the pan."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf",
+          "quote": "Turn off the heat if it is safe to do so."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Keep the lid on the pan until it is cool."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/cooking_fire_safety_flyer.pdf",
+          "quote": "If you have a fire in your oven, turn it off."
+        },
+        {
+          "url": "https://www.usfa.fema.gov/downloads/pdf/publications/cooking_fire_safety_flyer.pdf",
+          "quote": "If you have a fire in your oven and the flames escape it, leave your home and call 911."
+        }
+      ]
+    },
+    {
+      "evidence": [
         {
           "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers",
           "quote": "If you're unsure about whether it is safe to use a fire extinguisher, and for all other situations, alert others, leave the building, and call 911 from a mobile or neighbor's phone."
@@ -15,122 +58,68 @@
       ]
     },
     {
-      "instruction": "If a small fire is only in a pan, cover the pan with a lid or a baking sheet.",
-      "evidence": [
-        {
-          "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking",
-          "quote": "Keep a pan lid or baking sheet nearby. Use it to cover the pan if it catches on fire. This will put out the fire."
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/is-your-home-a-fire-hazard.html",
-          "quote": "put a lid on it to suffocate the flames"
-        }
-      ]
-    },
-    {
-      "instruction": "Use a fire extinguisher only if you know how, the fire is small and not spreading, there is not much smoke, 911 has been called, everyone else is leaving, and your back is to an exit.",
-      "evidence": [
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html",
-          "quote": "Know how to safely operate a fire extinguisher"
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
-          "quote": "Everyone has left or is leaving the home."
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
-          "quote": "The fire department has been called."
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
-          "quote": "The fire is small and not spreading."
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
-          "quote": "Your back is to an exit you can use quickly."
-        },
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
-          "quote": "There is not much smoke in the room."
-        }
-      ]
-    },
-    {
-      "instruction": "If the fire does not die down immediately, drop the extinguisher and get out.",
-      "evidence": [
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
-          "quote": "If you try to use a fire extinguisher on a fire and the fire does not immediately die down, drop the extinguisher and get out."
-        }
-      ]
-    },
-    {
-      "instruction": "If you must go through smoke, stay low and go under it to your exit. Close doors behind you.",
-      "evidence": [
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html",
-          "quote": "If you must escape through smoke, get low and go under the smoke to your exit. Close doors behind you."
-        }
-      ]
-    },
-    {
-      "instruction": "Once you are out, stay out. If someone is still inside, call 911 and say where they are.",
-      "evidence": [
-        {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html",
-          "quote": "Remember to GET OUT, STAY OUT and CALL 9-1-1 or your local emergency phone number."
-        },
-        {
-          "url": "https://www.ready.gov/home-fires",
-          "quote": "If you can’t get to someone needing assistance, leave the home and call 9-1-1 or the fire department. Tell the emergency operator where the person is located."
-        }
-      ]
-    },
-    {
-      "instruction": "If you cannot get out, close the door and cover vents and the cracks around the door with cloth or tape. Call 911, say where you are, and signal at the window with a light-colored cloth or a flashlight.",
       "evidence": [
         {
           "url": "https://www.ready.gov/home-fires",
-          "quote": "If you can’t get out, close the door and cover vents and cracks around doors with cloth or tape to keep smoke out. Call 9-1-1 or your fire department. Say where you are and signal for help at the window with a light-colored cloth or a flashlight."
+          "quote": "Drop down to the floor and crawl low, under any smoke to your exit."
         }
       ]
     },
     {
-      "instruction": "If your clothes catch fire, stop, drop to the ground, cover your face with your hands, and roll until the fire is out.",
       "evidence": [
         {
           "url": "https://www.ready.gov/home-fires",
-          "quote": "stop immediately, drop to the ground and cover your face with your hands. Roll over and over or back and forth until the fire is out."
+          "quote": "Before opening a door, feel the doorknob and door. If either is hot, or if there is smoke coming around the door, leave the door closed and use your second way out."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "If you can't get to someone needing assistance, leave the home and call 9-1-1 or the fire department. Tell the emergency operator where the person is located."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "If you can't get out, close the door and cover vents and cracks around doors with cloth or tape to keep smoke out. Call 9-1-1 or your fire department. Say where you are and signal for help at the window with a light-colored cloth or a flashlight."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/home-fires",
+          "quote": "If your clothes catch fire, stop, drop and roll – stop immediately, drop to the ground and cover your face with your hands. Roll over and over or back and forth until the fire is out."
         }
       ]
     }
   ],
   "avoid": [
     {
-      "instruction": "Do not put water on a grease fire.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/is-your-home-a-fire-hazard.html",
-          "quote": "don’t toss water on a grease fire"
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Never try to stop a grease or oil fire with water."
         }
       ]
     },
     {
-      "instruction": "Do not open a door that is warm to the touch. Use your second way out.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html",
-          "quote": "If closed doors or handles are warm or smoke blocks your primary escape route, use your second way out. Never open doors that are warm to the touch."
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Keep the pan where it is. Do not move it!"
         }
       ]
     },
     {
-      "instruction": "Do not stop to collect your things.",
       "evidence": [
         {
-          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html",
-          "quote": "Leave all your things where they are and save yourself."
+          "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf",
+          "quote": "Never go back inside a burning building."
         }
       ]
     }
@@ -157,23 +146,23 @@
       "stepId": "step-2"
     },
     {
-      "situation": "You used a fire extinguisher, but the fire did not die down.",
-      "question": "What do you do next?",
+      "situation": "A fire starts in your kitchen. You have a fire extinguisher, but you are not sure it is safe to use it.",
+      "question": "What do you do?",
       "options": [
         {
-          "title": "Look for another extinguisher",
-          "description": "Search the rest of your home."
+          "title": "Try it anyway",
+          "description": "Use it before the fire grows."
         },
         {
-          "title": "Wait and watch the fire",
-          "description": "See if it goes out on its own."
+          "title": "Leave and call 911",
+          "description": "Tell others and get out."
         },
         {
-          "title": "Drop it and get out",
-          "description": "Leave the fire and go outside."
+          "title": "Look up how it works",
+          "description": "Read the label first."
         }
       ],
-      "answer": 3,
+      "answer": 2,
       "stepId": "step-4"
     }
   ]

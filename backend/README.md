@@ -69,7 +69,7 @@ This lists the pages waiting for review and the other commands. It runs only on 
    {
      "title": "...",
      "steps": [
-       { "instruction": "...", "evidence": [{ "url": "https://...", "quote": "..." }] }
+       { "evidence": [{ "url": "https://...", "quote": "..." }] }
      ],
      "avoid": [],
      "practice": [
@@ -87,12 +87,14 @@ This lists the pages waiting for review and the other commands. It runs only on 
    }
    ```
 
+   A step has no wording of its own. The app shows its quotes, joined in order.
+
    `practice` is optional. `answer` is the number of the option that matches the guide. `stepId` is the step or avoid item that the app shows as feedback, such as `step-1` or `avoid-2`.
 
 4. Run `npm run review -- publish <guide>`. It shows the whole guide with its quotes and practice questions, and publishes only after you type the approval.
 5. Add the guide to the list in `mobile/src/modules/knowledge/__tests__/release.test.ts`. That test fails until you do, so a guide cannot slip in by accident. Then open a pull request.
 
-Each quote must be copied exactly from an approved page, or publishing stops. If an approved page changes later, the published guide stays, and `npm run review` tells you to check it.
+Each quote must be copied exactly from an approved page, including capital letters, or publishing stops. Check that a page's terms allow its text to be reused. The American Red Cross terms do not, so do not quote its pages. If an approved page changes later, the published guide stays, and `npm run review` tells you to check it.
 
 ## Privacy
 

@@ -44,7 +44,7 @@ Every one of these has an automated test once the related workflow exists ([TEST
 ## Guidance integrity
 
 - Normal emergency guidance comes only from approved playbooks in the active knowledge release.
-- A guide is published only if every step has an exact quote from an approved official page, and the owner types their approval after reading it in full.
+- A guide is published only if every step consists of exact quotes from approved official pages and nothing else (owner decision, 2026-12-27), and the owner types their approval after reading it in full.
 - No automatically generated emergency instructions may be published.
 - National Weather Service alerts are the one exception (owner decision, 2026-12-27, [ADR 0011](adr/0011-weather-alerts.md)). Their official text is shown word for word, with its sender and times. No AI reads or changes it.
 - The app never says there are no alerts when a check failed.

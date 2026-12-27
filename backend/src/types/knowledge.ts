@@ -41,9 +41,8 @@ export const knowledgeStore = z.strictObject({
 
 const text = z.string().trim().min(1);
 
-/** `evidence` holds exact quotes from approved pages. It is checked, but not sent to the app. */
+/** A step has no wording of its own. The app shows its exact quotes from approved pages, in order. */
 const draftStep = z.strictObject({
-  instruction: text,
   evidence: z.array(z.strictObject({ url: z.url(), quote: text })).min(1),
 });
 

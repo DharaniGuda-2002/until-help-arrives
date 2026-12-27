@@ -7,26 +7,25 @@ export const topics: readonly Topic[] = [
     query: 'cooking fire safety: what to do if a kitchen or grease fire starts',
     pages: [
       {
-        title: 'What To Do if a Fire Starts',
-        url: 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/if-a-fire-starts.html',
+        title: 'Cook Safely: Watch What You Heat',
+        url: 'https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_flyer_custom.pdf',
+      },
+      {
+        title: 'Holiday Safety at Home',
+        url: 'https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf',
+      },
+      {
+        title: 'Cooking Fire Safety',
+        url: 'https://www.usfa.fema.gov/downloads/pdf/publications/cooking_fire_safety_flyer.pdf',
       },
       {
         title: 'Choosing and Using Fire Extinguishers',
         url: 'https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers',
       },
       {
-        title: 'Cooking Fire Safety',
-        url: 'https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking',
+        title: 'Home Fires',
+        url: 'https://www.ready.gov/home-fires',
       },
-      {
-        title: 'Is Your Home a Fire Hazard?',
-        url: 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/is-your-home-a-fire-hazard.html',
-      },
-      {
-        title: 'Fire Safety Equipment',
-        url: 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html',
-      },
-      { title: 'Home Fires', url: 'https://www.ready.gov/home-fires' },
     ],
   },
   {
@@ -34,10 +33,13 @@ export const topics: readonly Topic[] = [
     query: 'extreme heat safety: heat stroke and heat exhaustion, what to do',
     pages: [
       {
+        title: 'Extreme Heat',
+        url: 'https://www.ready.gov/heat',
+      },
+      {
         title: 'Heat Cramps, Exhaustion, Stroke',
         url: 'https://www.weather.gov/safety/heat-illness',
       },
-      { title: 'Extreme Heat', url: 'https://www.ready.gov/heat' },
     ],
   },
   {
@@ -45,10 +47,25 @@ export const topics: readonly Topic[] = [
     query: 'power outage safety: what to do during a power outage',
     pages: [
       {
-        title: 'Power Outage Safety',
-        url: 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html',
+        title: 'Sample Press Releases',
+        url: 'https://www.usfa.fema.gov/prevention/fire-officials/public-information-officers/sample-press-releases',
       },
-      { title: 'Power Outages', url: 'https://www.ready.gov/power-outages' },
+      {
+        title: 'Power Outages',
+        url: 'https://www.ready.gov/power-outages',
+      },
+      {
+        title: 'Candle Fire Safety',
+        url: 'https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle',
+      },
+      {
+        title: 'After a Hurricane',
+        url: 'https://www.weather.gov/safety/hurricane-after',
+      },
+      {
+        title: 'Avoid Deadly Carbon Monoxide',
+        url: 'https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby',
+      },
     ],
   },
   {
@@ -56,8 +73,20 @@ export const topics: readonly Topic[] = [
     query: 'carbon monoxide alarm or poisoning: what to do',
     pages: [
       {
-        title: 'Carbon Monoxide Poisoning Safety',
-        url: 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html',
+        title: 'Avoid Deadly Carbon Monoxide',
+        url: 'https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby',
+      },
+      {
+        title: 'Burn Prevention, First Aid and Calling 911',
+        url: 'https://www.usfa.fema.gov/prevention/life-safety-hazards/burns-first-aid-911',
+      },
+      {
+        title: 'Power Outages',
+        url: 'https://www.ready.gov/power-outages',
+      },
+      {
+        title: 'After a Hurricane',
+        url: 'https://www.weather.gov/safety/hurricane-after',
       },
     ],
   },

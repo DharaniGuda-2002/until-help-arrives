@@ -2,20 +2,18 @@
   "title": "Extreme heat",
   "steps": [
     {
-      "instruction": "Call 911 yourself right away if someone has signs of heat stroke: confusion, slurred speech, fainting, hot red skin, or a body temperature above 103°F.",
       "evidence": [
         {
-          "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Throbbing headache; confusion; slurred speech; nausea; dizziness; body temperature above 103°F; hot, red, dry or damp skin; rapid and strong pulse; fainting; loss of consciousness."
+          "url": "https://www.ready.gov/heat",
+          "quote": "If you suspect heat stroke, call 9-1-1 or take the person to a hospital immediately."
         },
         {
           "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Call 911 or get the victim to a hospital immediately. Heat stroke is a severe medical emergency. Delay can be fatal."
+          "quote": "Symptoms: Throbbing headache; confusion; slurred speech; nausea; dizziness; body temperature above 103°F; hot, red, dry or damp skin; rapid and strong pulse; fainting; loss of consciousness."
         }
       ]
     },
     {
-      "instruction": "For heat stroke, move the person to a cool, shaded place if possible and remove their outer clothing. Put cold, wet cloths or ice packs on the head, neck, armpits and groin.",
       "evidence": [
         {
           "url": "https://www.ready.gov/heat",
@@ -24,20 +22,18 @@
       ]
     },
     {
-      "instruction": "For heat exhaustion (heavy sweating, weakness, dizziness or nausea), move the person somewhere cooler and loosen their clothing. Use cool, wet cloths and offer sips of water.",
       "evidence": [
         {
-          "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Heavy sweating; weakness or tiredness; cool, pale, clammy skin; fast, weak pulse; muscle cramps; dizziness, nausea or vomiting; headache; fainting."
+          "url": "https://www.ready.gov/heat",
+          "quote": "If you have signs of heat cramps or heat exhaustion, go to a cooler location and cool down by removing excess clothing and taking sips of sports drinks or water."
         },
         {
-          "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Move person to a cooler environment, preferably a well air-conditioned room. Loosen clothing. Apply cool, wet cloths or have person sit in a cool bath. Offer sips of water."
+          "url": "https://www.ready.gov/heat",
+          "quote": "Signs: Heavy sweating, paleness, muscle cramps, tiredness, weakness, fast or weak pulse, dizziness, headache, fainting, nausea, vomiting"
         }
       ]
     },
     {
-      "instruction": "Get medical help immediately if a person with heat exhaustion vomits, gets worse, or has symptoms for more than 1 hour.",
       "evidence": [
         {
           "url": "https://www.weather.gov/safety/heat-illness",
@@ -46,7 +42,6 @@
       ]
     },
     {
-      "instruction": "If your home has no air conditioning, go to a cooling center. Cool showers or baths also help.",
       "evidence": [
         {
           "url": "https://www.ready.gov/heat",
@@ -59,7 +54,6 @@
       ]
     },
     {
-      "instruction": "Drink plenty of fluids, and avoid hard activity in the midday heat.",
       "evidence": [
         {
           "url": "https://www.ready.gov/heat",
@@ -72,7 +66,6 @@
       ]
     },
     {
-      "instruction": "Check on family members, older adults and neighbors.",
       "evidence": [
         {
           "url": "https://www.ready.gov/heat",
@@ -83,8 +76,11 @@
   ],
   "avoid": [
     {
-      "instruction": "Do not give fluids to someone with heat stroke.",
       "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Heat stroke is a severe medical emergency."
+        },
         {
           "url": "https://www.weather.gov/safety/heat-illness",
           "quote": "Do NOT give fluids."
@@ -92,7 +88,6 @@
       ]
     },
     {
-      "instruction": "Do not leave people or pets in a closed car on a warm day.",
       "evidence": [
         {
           "url": "https://www.ready.gov/heat",
@@ -101,7 +96,6 @@
       ]
     },
     {
-      "instruction": "Do not rely on a fan as your main way to cool down.",
       "evidence": [
         {
           "url": "https://www.ready.gov/heat",
