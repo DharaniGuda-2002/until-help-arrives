@@ -76,6 +76,7 @@ backend/
     services/
       claude.service.ts      Claude client behind an interface (mockable)
       tavily.service.ts      Tavily client behind an interface (mockable)
+      discovery.service.ts   Trusted pages, change detection, review candidates
       knowledge.service.ts
       safety.service.ts
       sync.service.ts

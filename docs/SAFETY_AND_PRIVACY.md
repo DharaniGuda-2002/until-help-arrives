@@ -96,6 +96,6 @@ Starts only after a tap. It reads only what the guide screen shows, with the 911
 ## Cost safety
 
 - Automated tests mock Claude and Tavily and consume no credits.
-- Tavily results are cached; no continuous or repeated searches.
+- Tavily results are cached for seven days; no continuous or repeated searches. Searches run only by hand for now.
 - No paid Google Maps dependency.
 - Budget alerts and quotas are configured before any deployment; pricing is verified at that time.
