@@ -13,7 +13,7 @@ let db: NodeDatabase;
 beforeEach(async () => {
   db = new NodeDatabase();
   await migrate(db);
-  await installRelease(db, { ...testRelease(1), sources: [], playbooks: [] });
+  await installRelease(db, { ...testRelease(1), sources: [], playbooks: [], resources: [] });
   jest.spyOn(database, 'getDatabase').mockResolvedValue(db);
 });
 

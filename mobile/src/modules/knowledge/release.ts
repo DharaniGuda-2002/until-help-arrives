@@ -25,11 +25,40 @@ export interface EmergencyPlaybook {
   sourceIds: string[];
 }
 
+export const cities = ['raleigh', 'durham'] as const;
+export const resourceCategories = [
+  'hospital',
+  'urgent_care',
+  'shelter',
+  'cooling_center',
+  'food_water',
+  'community',
+] as const;
+
+export type City = (typeof cities)[number];
+export type ResourceCategory = (typeof resourceCategories)[number];
+
+/** A verified place. Whether it is open now is never known from saved data. */
+export interface EmergencyResource {
+  id: string;
+  name: string;
+  category: ResourceCategory;
+  city: City;
+  address: string;
+  latitude: number;
+  longitude: number;
+  /** Shown as text only, for example "919-555-0100". */
+  phone?: string;
+  sourceUrl: string;
+  verifiedAt: string;
+}
+
 export interface KnowledgeRelease {
   version: number;
   publishedAt: string;
   sources: Source[];
   playbooks: EmergencyPlaybook[];
+  resources: EmergencyResource[];
 }
 
 function check(condition: boolean, problem: string): asserts condition {
@@ -47,6 +76,37 @@ function isDate(value: unknown): boolean {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+const isBetween = (value: unknown, low: number, high: number) =>
+  typeof value === 'number' && value >= low && value <= high;
+
+function checkResources(resources: unknown) {
+  check(Array.isArray(resources), 'no place list');
+  for (const place of resources) {
+    check(isRecord(place) && isText(place.id), 'place without an ID');
+    const { id } = place;
+    check(isText(place.name), `place ${id} has no name`);
+    check(isText(place.address), `place ${id} has no address`);
+    check(
+      resourceCategories.includes(place.category as ResourceCategory),
+      `place ${id} has an unknown category`,
+    );
+    check(cities.includes(place.city as City), `place ${id} has an unknown city`);
+    // Around Raleigh and Durham. Catches swapped or mistyped numbers.
+    check(
+      isBetween(place.latitude, 35.4, 36.4) && isBetween(place.longitude, -79.3, -78.2),
+      `place ${id} is outside the area`,
+    );
+    check(
+      place.phone === undefined ||
+        (typeof place.phone === 'string' && /^\d{3}-\d{3}-\d{4}$/.test(place.phone)),
+      `place ${id} has a bad phone number`,
+    );
+    check(isText(place.sourceUrl) && isTrustedUrl(place.sourceUrl), `place ${id} is not trusted`);
+    check(isDate(place.verifiedAt), `place ${id} has no valid verification date`);
+  }
+  check(isUnique(resources.map((place) => place.id)), 'place IDs repeat');
 }
 
 function checkSteps(steps: unknown, allowedSources: unknown[], where: string) {
@@ -100,5 +160,6 @@ export function validateRelease(value: unknown): KnowledgeRelease {
     checkSteps(avoid, listed, `${scenarioId} avoid item`);
   }
   check(isUnique(playbooks.map((playbook) => playbook.scenarioId)), 'scenarios repeat');
+  checkResources(value.resources);
   return value as unknown as KnowledgeRelease;
 }

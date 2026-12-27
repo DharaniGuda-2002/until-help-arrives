@@ -20,7 +20,24 @@ import {
 const now = new Date('2027-01-05T10:00:00Z');
 const heat = 'https://www.ready.gov/heat';
 const cdc = 'https://www.cdc.gov/heat';
-const empty: KnowledgeRelease = { version: 1, publishedAt: '2026-12-26', sources: [], playbooks: [] };
+const place: KnowledgeRelease['resources'][number] = {
+  id: 'test-hospital',
+  name: 'Test Hospital',
+  category: 'hospital',
+  city: 'raleigh',
+  address: '1 Test Street, Raleigh, NC 27601',
+  latitude: 35.78,
+  longitude: -78.64,
+  sourceUrl: 'https://www.wake.gov/test',
+  verifiedAt: '2026-01-01',
+};
+const empty: KnowledgeRelease = {
+  version: 1,
+  publishedAt: '2026-12-26',
+  sources: [],
+  playbooks: [],
+  resources: [place],
+};
 
 const page = (url: string, content: string, approvalState = 'approved') =>
   ({
@@ -149,6 +166,7 @@ describe('publishing', () => {
           sourceIds: ['ready.gov/heat', 'cdc.gov/heat'],
         },
       ],
+      resources: [place],
     });
   });
 

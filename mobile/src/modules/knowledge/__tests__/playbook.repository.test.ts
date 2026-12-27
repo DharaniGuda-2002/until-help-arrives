@@ -2,7 +2,7 @@ import { migrate } from '@/database/migrations';
 import { NodeDatabase } from '@/test/node-sqlite';
 import { testRelease } from '@/test/release-fixture';
 
-import { countPlaybooks, getPlaybook, installRelease } from '../playbook.repository';
+import { countPlaybooks, getPlaybook, getResources, installRelease } from '../playbook.repository';
 
 let db: NodeDatabase;
 
@@ -26,12 +26,21 @@ it('returns the stored playbook with its sources', async () => {
   expect(await countPlaybooks(db)).toBe(1);
 });
 
+it('returns the stored places', async () => {
+  expect(await getResources(db)).toEqual([]);
+  await installRelease(db, testRelease());
+  expect(await getResources(db)).toEqual(
+    expect.arrayContaining(testRelease().resources),
+  );
+});
+
 it('replaces an older release completely', async () => {
   await installRelease(db, testRelease(2));
   expect(await installRelease(db, testRelease(3))).toBe(true);
   expect(await title()).toBe('Test guide v3');
   expect(await db.getAllAsync('SELECT * FROM local_playbooks')).toHaveLength(1);
   expect(await db.getAllAsync('SELECT * FROM local_sources')).toHaveLength(2);
+  expect(await getResources(db)).toHaveLength(2);
 });
 
 it.each([1, 2])('ignores version %i when 2 is active', async (version) => {
@@ -48,7 +57,7 @@ it('rejects an invalid release and keeps the previous one', async () => {
   expect(await title()).toBe('Test guide v2');
 });
 
-it.each(['local_playbooks', 'local_sources', 'sync_state'])(
+it.each(['local_playbooks', 'local_sources', 'local_resources', 'sync_state'])(
   'rolls back when writing %s fails',
   async (table) => {
     await installRelease(db, testRelease(2));

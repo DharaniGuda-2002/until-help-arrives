@@ -34,6 +34,17 @@ it.each<[string, (r: Mutable) => void]>([
   ['an unlisted subdomain', (r) => (r.sources[0].url = 'https://blog.ready.gov/')],
   ['a hostname in the user part', (r) => (r.sources[0].url = 'https://ready.gov@example.com/')],
   ['a source that is not a URL', (r) => (r.sources[0].url = 'ready.gov')],
+  ['no place list', (r) => delete (r as Partial<Mutable>).resources],
+  ['a repeated place', (r) => r.resources.push(r.resources[0])],
+  ['a place without a name', (r) => (r.resources[0].name = '')],
+  ['a place without an address', (r) => (r.resources[0].address = ' ')],
+  ['an unknown place category', (r) => (r.resources[0].category = 'bank' as never)],
+  ['an unknown city', (r) => (r.resources[0].city = 'cary' as never)],
+  ['swapped coordinates', (r) => Object.assign(r.resources[0], { latitude: -78.64, longitude: 35.78 })],
+  ['a missing coordinate', (r) => (r.resources[0].latitude = undefined as never)],
+  ['911 as a place phone number', (r) => (r.resources[0].phone = '911')],
+  ['a place source off the allowlist', (r) => (r.resources[0].sourceUrl = 'https://example.com/')],
+  ['a place without a verification date', (r) => (r.resources[0].verifiedAt = '')],
 ])('rejects a release with %s', (_, change) => {
   const release = testRelease();
   change(release);
@@ -52,5 +63,10 @@ describe('bundled release', () => {
   // Change this list only together with owner-approved content.
   it('contains only approved playbooks', () => {
     expect(bundledRelease.playbooks.map((p) => p.scenarioId)).toEqual([]);
+  });
+
+  // Change this list only together with places the owner approved.
+  it('contains only approved places', () => {
+    expect(bundledRelease.resources.map((r) => r.id)).toEqual([]);
   });
 });

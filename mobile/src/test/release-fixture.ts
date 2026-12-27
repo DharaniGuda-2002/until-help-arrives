@@ -23,5 +23,30 @@ export function testRelease(version = 2): KnowledgeRelease {
         sourceIds: ['s1', 's2'],
       },
     ],
+    resources: [
+      {
+        id: 'test-hospital',
+        name: 'Test Hospital',
+        category: 'hospital',
+        city: 'raleigh',
+        address: '1 Test Street, Raleigh, NC 27601',
+        latitude: 35.78,
+        longitude: -78.64,
+        phone: '919-555-0100',
+        sourceUrl: 'https://www.wake.gov/test-hospital',
+        verifiedAt: '2026-01-01',
+      },
+      {
+        id: 'test-cooling',
+        name: 'Test Cooling Center',
+        category: 'cooling_center',
+        city: 'durham',
+        address: '2 Test Street, Durham, NC 27701',
+        latitude: 35.99,
+        longitude: -78.9,
+        sourceUrl: 'https://www.dconc.gov/test-cooling',
+        verifiedAt: '2026-01-02',
+      },
+    ],
   };
 }

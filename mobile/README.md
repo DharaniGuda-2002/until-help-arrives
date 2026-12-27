@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Prepare, Map and Recovery are placeholders.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Nearby help lists saved places by area, but has no approved places and no map yet. Prepare and Recovery are placeholders.
 
 ```bash
 npm ci
@@ -20,6 +20,10 @@ Colors, spacing and type live in `src/theme/tokens.ts`. Use those tokens instead
 ## Server address
 
 Set `EXPO_PUBLIC_API_URL` in `.env` to the backend's address, without a slash at the end. Without it, the app makes no requests: descriptions never leave the phone, the text screen shows no suggestion, and guides are not updated. The address is built into the app, so never put a key in it. See `../backend/README.md` to run the backend.
+
+## Places
+
+Nearby help shows the verified places in `resources` in `assets/playbooks/release.json`. There are none yet. To add owner-approved places, edit that list, raise `version`, and update the approved list in `src/modules/knowledge/__tests__/release.test.ts`. Each place needs an official source on the allowlist and a verification date.
 
 ## Offline guides
 
