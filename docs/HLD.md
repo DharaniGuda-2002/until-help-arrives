@@ -94,6 +94,7 @@ Web content and model output are data, never instructions. See [SAFETY_AND_PRIVA
 
 ## Deployment (planned)
 
+- Steps: [DEPLOYMENT.md](DEPLOYMENT.md). Google's own request logs are turned off, because they hold IP addresses.
 - Backend container on Cloud Run; secrets from Secret Manager; logs to Cloud Logging.
 - Budget alerts and quotas configured before first deployment. Free-tier allowances and API pricing must be verified at that time; none are assumed here.
 - Nothing is deployed publicly without owner approval.

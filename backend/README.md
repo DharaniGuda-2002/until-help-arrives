@@ -102,6 +102,8 @@ Descriptions are sent to the Claude API and are not stored or logged here. Logs 
 
 ## Before deploying
 
+Follow [the deployment guide](../docs/DEPLOYMENT.md). First:
+
 - Check the county codes against the live weather service. These pages must name Wake and Durham:
 
   ```bash
