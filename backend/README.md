@@ -63,7 +63,7 @@ This lists the pages waiting for review and the other commands. It runs only on 
 
 1. Read a page with `npm run review -- show <ID>`, and compare it with the live page. The saved copy can miss text, such as lists. For a page you approved before, it shows only what changed.
 2. Approve it with `npm run review -- approve <ID>`, or reject it with `npm run review -- reject <ID> <reason>`.
-3. Read the draft in `knowledge/guides/<guide>.json` and correct anything you disagree with. The first four guides have drafts. They are not approved. If you quote another page, list it in `knowledge/topics.ts`. The format is:
+3. Read the draft in `knowledge/guides/<guide>.json` and correct anything you disagree with. The first four guides have drafts. Only kitchen fire is approved and published. If you quote another page, list it in `knowledge/topics.ts`. The format is:
 
    ```json
    {
