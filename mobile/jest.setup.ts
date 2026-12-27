@@ -11,3 +11,4 @@ jest.mock('expo-location', () => ({
   requestForegroundPermissionsAsync: jest.fn(async () => ({ granted: false })),
   getCurrentPositionAsync: jest.fn(),
 }));
+jest.mock('expo-print', () => ({ printAsync: jest.fn(async () => {}) }));

@@ -93,7 +93,7 @@ describe('household profile', () => {
     await press('Remove a person');
     await fireEvent.changeText(screen.getByLabelText('Access or communication needs'), '  ');
     await save();
-    expect(screen.getByText('Your saved profile was removed.')).toBeTruthy();
+    expect(screen.getByText('Your saved details were removed.')).toBeTruthy();
     expect(await db.getAllAsync('SELECT * FROM household_profile')).toEqual([]);
   });
 

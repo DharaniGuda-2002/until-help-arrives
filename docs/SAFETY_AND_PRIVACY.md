@@ -83,7 +83,9 @@ Starts only after a tap. It reads only what the guide screen shows, with the 911
 
 - No account is required for emergency guidance.
 - With a server address, the app checks for new guides at launch. The request contains only the saved version number.
-- Household profile, emergency contacts, family plan and kit progress stay on the device (SQLite) in the initial release. Android backups are turned off, so Google does not receive a copy. An iPhone backup may include them, and the profile screen says so.
+- Household profile, emergency contacts, family plan and kit progress stay on the device (SQLite) in the initial release. Android backups are turned off, so Google does not receive a copy. An iPhone backup may include them, and the profile and plan screens say so.
+- Phone numbers of emergency contacts are plain text. The app never calls or messages a contact.
+- The emergency plan leaves the app only when the user opens the phone's print screen and prints it or saves a PDF.
 - Emergency descriptions sent to `/emergency/interpret` are not stored by the backend beyond request handling. Logs contain no description text, location, or contact data.
 - The text screen says, before the user continues, that the description goes to our server and to Claude. Without a server address in the app, it stays on the phone. City and county are not sent.
 - The microphone starts only after the user taps, and stops when they leave the voice screen or the app. The app never records audio to a file or sends it to our server. Words are recognized on the phone when it supports that; otherwise the phone may send the audio to Apple or Google, and the voice screen says so (wording approved by the owner, 2026-12-27). The user reviews the words before they go further.
