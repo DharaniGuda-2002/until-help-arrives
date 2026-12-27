@@ -60,4 +60,5 @@ Rules:
 
 - Speech recognition may not work offline on every device; text and category input are always available. The app asks for recognition on the phone when the phone supports it for US English. On Android 12 and older it cannot confirm that, so it uses the phone's own service.
 - Reading aloud uses the phone's own voice. If it is missing or fails, the screen says so and the text stays visible.
-- Map tiles: initial release prioritizes the saved resource list and coordinates. Tile caching only after the provider's terms explicitly permit it (OpenFreeMap terms to be checked).
+- The map needs internet and the native map library. Without either, the screen says so and the saved lists still work. No map areas are downloaded for offline use ([ADR 0010](adr/0010-map-provider-and-location.md)).
+- Location is optional. If it is denied, off or takes longer than 20 seconds, the user can choose Raleigh or Durham.

@@ -1,13 +1,13 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Nearby help lists saved places by area, but has no approved places and no map yet. Prepare and Recovery are placeholders.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. Nearby help shows saved places on a map and in lists, but has no approved places yet. Prepare and Recovery are placeholders.
 
 ```bash
 npm ci
 npm start
 ```
 
-Voice input needs a development build (`npx expo run:ios` or `npx expo run:android`). In Expo Go, the voice screen offers typing instead.
+Voice input and the map need a development build (`npx expo run:ios` or `npx expo run:android`). In Expo Go, the voice screen offers typing instead, and Nearby help shows only the lists.
 
 Checks, also run in CI:
 

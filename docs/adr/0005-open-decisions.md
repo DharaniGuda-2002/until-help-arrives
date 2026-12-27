@@ -10,6 +10,6 @@
 | 4 | Who reviews and approves playbooks and safety rules | Repository owner | First playbook |
 | 5 | Repository licence | None (all rights reserved) | Before outside contributions |
 | 6 | Runtime validation library | Decided: Zod in the backend ([ADR 0006](0006-zod-validation.md)) | Done |
-| 7 | OpenFreeMap terms for offline tile caching | No tile caching | Map workflow |
+| 7 | OpenFreeMap terms for offline tile caching | Decided: no map areas are downloaded ([ADR 0010](0010-map-provider-and-location.md)) | Done |
 | 8 | NWS zones / county codes for Raleigh and Durham | Prototype values are unverified; confirm via NWS API | Alerts workflow |
 | 9 | Help-sound recording (voice, language, licence) | Decided: AI-generated English voice ([ADR 0007](0007-help-sound-voice.md)) | Done |

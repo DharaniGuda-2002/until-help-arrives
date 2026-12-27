@@ -6,6 +6,7 @@ import { Screen } from '@/components/Screen';
 import { OfficialSources } from '@/modules/emergency/OfficialSources';
 import { officialSources } from '@/modules/emergency/situations';
 import { cities } from '@/modules/knowledge/release';
+import { formatMiles, milesBetween, usePosition } from '@/modules/map/location.service';
 import {
   availabilityUnknown,
   categoryNames,
@@ -18,6 +19,7 @@ export default function ResourceList() {
   const router = useRouter();
   const params = useLocalSearchParams<{ groupId: string; city?: string }>();
   const resources = useResources();
+  const position = usePosition();
   const group = resourceGroups.find(({ id }) => id === params.groupId);
   const city = cities.find((name) => name === params.city);
   const area = city ? cityNames[city] : 'Raleigh–Durham';
@@ -26,7 +28,8 @@ export default function ResourceList() {
   const places = resources
     ?.filter(({ category }) => group.categories.includes(category))
     .filter((place) => !city || place.city === city)
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .map((place) => ({ ...place, miles: position && milesBetween(position, place) }))
+    .sort((a, b) => (a.miles ?? 0) - (b.miles ?? 0) || a.name.localeCompare(b.name));
   return (
     <Screen kind="stack" title={group.title} subtitle={`Saved places in ${area}.`}>
       {places?.length === 0 && (
@@ -46,7 +49,11 @@ export default function ResourceList() {
             <LinkRow
               key={place.id}
               title={place.name}
-              description={`${categoryNames[place.category]} · ${place.address}`}
+              description={[
+                categoryNames[place.category],
+                ...(place.miles === undefined ? [] : [formatMiles(place.miles)]),
+                place.address,
+              ].join(' · ')}
               icon={group.icon}
               onPress={() =>
                 router.push({ pathname: '/map/[resourceId]', params: { resourceId: place.id } })

@@ -5,3 +5,9 @@ jest.mock('expo-crypto', () => ({
   digestStringAsync: async (_algorithm: string, text: string) =>
     jest.requireActual('node:crypto').createHash('sha256').update(text).digest('hex'),
 }));
+jest.mock('@maplibre/maplibre-react-native', () => jest.requireActual('./src/test/fake-map'));
+jest.mock('expo-location', () => ({
+  Accuracy: { Balanced: 3 },
+  requestForegroundPermissionsAsync: jest.fn(async () => ({ granted: false })),
+  getCurrentPositionAsync: jest.fn(),
+}));

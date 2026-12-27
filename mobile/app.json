@@ -26,7 +26,18 @@
           "microphonePermission": "Until Help Arrives uses the microphone only when you choose to describe an emergency by voice.",
           "speechRecognitionPermission": "Until Help Arrives turns your speech into words you can review. Apple may receive the audio to do this."
         }
-      ]
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Until Help Arrives uses your location once, when you ask, to list the nearest saved places first. It is not saved or sent.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "locationFullAccuracyPermission": false,
+          "motionUsagePermission": false
+        }
+      ],
+      "@maplibre/maplibre-react-native"
     ],
     "experiments": { "typedRoutes": true }
   }
