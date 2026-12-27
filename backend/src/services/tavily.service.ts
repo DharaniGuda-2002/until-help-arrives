@@ -67,7 +67,8 @@ export function createTavily(apiKey: string, fetch: typeof globalThis.fetch): Ta
     async extract(urls) {
       const { results, usage } = await post(
         'extract',
-        { urls, extract_depth: 'basic', format: 'markdown' },
+        // The basic mode leaves out bullet lists on some official pages.
+        { urls, extract_depth: 'advanced', format: 'markdown' },
         extractReply,
       );
       return {

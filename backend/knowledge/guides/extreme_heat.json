@@ -8,8 +8,8 @@
           "quote": "If you suspect heat stroke, call 9-1-1 or take the person to a hospital immediately."
         },
         {
-          "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Symptoms: Throbbing headache; confusion; slurred speech; nausea; dizziness; body temperature above 103°F; hot, red, dry or damp skin; rapid and strong pulse; fainting; loss of consciousness."
+          "url": "https://www.weather.gov/abq/northamericanmonsoon-heatstress",
+          "quote": "Symptoms of heat stroke include confusion, dizziness, and becoming unconscious."
         }
       ]
     },
@@ -25,19 +25,11 @@
       "evidence": [
         {
           "url": "https://www.ready.gov/heat",
-          "quote": "If you have signs of heat cramps or heat exhaustion, go to a cooler location and cool down by removing excess clothing and taking sips of sports drinks or water."
+          "quote": "If you have signs of heat cramps or heat exhaustion, go to a cooler location and cool down by removing excess clothing and taking sips of sports drinks or water. Call your healthcare provider if symptoms get worse or last more than an hour."
         },
         {
           "url": "https://www.ready.gov/heat",
           "quote": "Signs: Heavy sweating, paleness, muscle cramps, tiredness, weakness, fast or weak pulse, dizziness, headache, fainting, nausea, vomiting"
-        }
-      ]
-    },
-    {
-      "evidence": [
-        {
-          "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Seek immediate medical attention if the person vomits, symptoms worsen or last longer than 1 hour"
         }
       ]
     },
@@ -78,18 +70,6 @@
     {
       "evidence": [
         {
-          "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Heat stroke is a severe medical emergency."
-        },
-        {
-          "url": "https://www.weather.gov/safety/heat-illness",
-          "quote": "Do NOT give fluids."
-        }
-      ]
-    },
-    {
-      "evidence": [
-        {
           "url": "https://www.ready.gov/heat",
           "quote": "Never leave people or pets in a closed car on a warm day."
         }
@@ -106,7 +86,7 @@
   ],
   "practice": [
     {
-      "situation": "It is a very hot day. Your neighbor is confused, their speech is slurred, and their skin is hot and red.",
+      "situation": "It is a very hot day. Your neighbor is confused and dizzy, and then becomes unconscious.",
       "question": "What do you do first?",
       "options": [
         {
@@ -114,8 +94,8 @@
           "description": "Get emergency help right away."
         },
         {
-          "title": "Give them a cold drink",
-          "description": "Help them drink a full glass."
+          "title": "Fetch a cold drink",
+          "description": "Have it ready for when they wake up."
         },
         {
           "title": "Let them rest for an hour",
@@ -143,7 +123,7 @@
         }
       ],
       "answer": 2,
-      "stepId": "step-5"
+      "stepId": "step-4"
     }
   ]
 }
