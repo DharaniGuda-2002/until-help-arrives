@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import HeartHandshake from 'lucide-react-native/icons/heart-handshake';
 import House from 'lucide-react-native/icons/house';
 import MapPin from 'lucide-react-native/icons/map-pin';
+import Settings from 'lucide-react-native/icons/settings';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { GetHelpNowButton } from '@/components/GetHelpNowButton';
@@ -11,24 +12,15 @@ import { Screen } from '@/components/Screen';
 import { StatusChip } from '@/components/StatusChip';
 import { AreaNotice } from '@/modules/alerts/AreaNotice';
 import { hasServer } from '@/modules/emergency/api.client';
-import { useGuideStatus } from '@/modules/knowledge/guides';
+import { updateText, useGuideStatus } from '@/modules/knowledge/guides';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
-
-function updateText(checkedAt: string | null): string {
-  if (!checkedAt) return 'Not checked for updates yet';
-  const date = new Date(checkedAt).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-  return `Last checked for updates: ${date}`;
-}
 
 export default function Home() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { count, checkedAt } = useGuideStatus();
+  const { playbooks, checkedAt } = useGuideStatus();
+  const count = playbooks?.length ?? 0;
   return (
     <Screen
       kind="tab"
@@ -75,6 +67,12 @@ export default function Home() {
           description="Find practical next steps."
           icon={HeartHandshake}
           onPress={() => router.push('/recovery')}
+        />
+        <LinkRow
+          title="Settings"
+          description="Appearance, saved guides and your city."
+          icon={Settings}
+          onPress={() => router.push('/settings')}
         />
       </View>
       <AreaNotice />

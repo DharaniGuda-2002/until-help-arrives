@@ -2,7 +2,7 @@ import { migrate } from '@/database/migrations';
 import { NodeDatabase } from '@/test/node-sqlite';
 import { testRelease } from '@/test/release-fixture';
 
-import { countPlaybooks, getPlaybook, getResources, installRelease } from '../playbook.repository';
+import { getPlaybook, getPlaybooks, getResources, installRelease } from '../playbook.repository';
 
 let db: NodeDatabase;
 
@@ -15,7 +15,7 @@ const title = async () => (await getPlaybook(db, 'kitchen_fire'))?.playbook.titl
 
 it('has no playbooks before a release is installed', async () => {
   expect(await getPlaybook(db, 'kitchen_fire')).toBeNull();
-  expect(await countPlaybooks(db)).toBe(0);
+  expect(await getPlaybooks(db)).toHaveLength(0);
 });
 
 it('returns the stored playbook with its sources', async () => {
@@ -23,7 +23,7 @@ it('returns the stored playbook with its sources', async () => {
   const { playbooks, sources } = testRelease();
   expect(await getPlaybook(db, 'kitchen_fire')).toEqual({ playbook: playbooks[0], sources });
   expect(await getPlaybook(db, 'flooding')).toBeNull();
-  expect(await countPlaybooks(db)).toBe(1);
+  expect(await getPlaybooks(db)).toHaveLength(1);
 });
 
 it('returns the stored places', async () => {

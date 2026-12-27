@@ -68,6 +68,10 @@ export const migrations: readonly string[] = [
      scenario_id TEXT PRIMARY KEY,
      finished_at TEXT NOT NULL
    );`,
+  `CREATE TABLE app_settings (
+     name TEXT PRIMARY KEY,
+     value TEXT NOT NULL
+   );`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {

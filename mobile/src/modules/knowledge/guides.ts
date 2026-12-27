@@ -6,12 +6,13 @@ import type { ScenarioId } from '@/modules/emergency/situations';
 import * as bundled from './bundled-release';
 import { onSync } from './knowledge.sync';
 import {
-  countPlaybooks,
   findInRelease,
   getPlaybook,
+  getPlaybooks,
   getSyncState,
   type Guide,
 } from './playbook.repository';
+import type { EmergencyPlaybook } from './release';
 
 /** Reads the stored guide. If storage fails, reads the guides that ship with the app. */
 export async function loadGuide(scenarioId: ScenarioId): Promise<Guide | null> {
@@ -44,7 +45,8 @@ export function useGuide(scenarioId: ScenarioId | null): Guide | null | undefine
 }
 
 interface GuideStatus {
-  count: number;
+  /** Undefined while loading. */
+  playbooks?: EmergencyPlaybook[];
   /** The last successful check for updates. Undefined while loading. */
   checkedAt?: string | null;
 }
@@ -52,15 +54,25 @@ interface GuideStatus {
 async function loadStatus(): Promise<GuideStatus> {
   try {
     const db = await database.getDatabase();
-    return { count: await countPlaybooks(db), checkedAt: (await getSyncState(db)).lastSuccessAt };
+    return { playbooks: await getPlaybooks(db), checkedAt: (await getSyncState(db)).lastSuccessAt };
   } catch {
-    return { count: bundled.bundledRelease.playbooks.length, checkedAt: null };
+    return { playbooks: bundled.bundledRelease.playbooks, checkedAt: null };
   }
+}
+
+export function updateText(checkedAt: string | null): string {
+  if (!checkedAt) return 'Not checked for updates yet';
+  const date = new Date(checkedAt).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+  return `Last checked for updates: ${date}`;
 }
 
 /** The saved guides, refreshed after each check for updates. */
 export function useGuideStatus(): GuideStatus {
-  const [status, setStatus] = useState<GuideStatus>({ count: 0 });
+  const [status, setStatus] = useState<GuideStatus>({});
 
   useEffect(() => {
     let current = true;

@@ -39,7 +39,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 - Help sound: opens from the bottom of Get Help Now, because the design has no link to it. The "Works offline" card is one line in the message card, and the 911 notice is added at the top.
 - Emergency briefing card: the 911 notice stays at the top, and unknown fields are listed by name. The button says "Details are correct" instead of "I’ll show this to 911", which could suggest that the card is sent (owner decision, 2026-12-27). It then gives way to "Reviewed by you".
 - Nearby help: each group opens a list at `/map/group/[groupId]`, which has no design. The area field is a choice of Raleigh–Durham, Raleigh or Durham. A "Use my location" button is added under the map, and "Illustrative location view" gives way to a line on where the map comes from. The map keeps its light style in dark mode.
-- Weather alerts: `/alerts` has no design. The "Around your area" card on Home opens it, and the guides for severe weather and flooding link to it. The city is chosen there, not on Home (owner decision, 2026-12-27).
+- Weather alerts: `/alerts` has no design. The "Around your area" card on Home opens it, and the guides for severe weather and flooding link to it. The city is chosen there, not on Home (owner decision, 2026-12-27). If the chosen city leaves out alerts, a notice says so.
 - Prepare: steps that are not built yet have no row, and a notice names them.
 - Household profile: the home area is a choice of Raleigh, Durham, Wake County, Durham County or "Not set". Pets are checkboxes, and "Other / none" is "Other pet", because leaving all of them empty means none. The household size starts as not set. A privacy notice is added.
 - Emergency plan: each section opens at `/prepare/plan/[section]` and has its own "Save emergency plan" button, because the design shows no section screens. The printable plan is at `/prepare/plan/print`.
@@ -52,5 +52,5 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 - Get Help Now appears on every screen outside the emergency flow.
 - Practice feedback and the result appear in the question's screen, so Back cannot change an answer that was already given. The result screen has no design. Rows in the list open a scenario directly, so there is no "Start practice" button.
 - Every practice screen is labelled as practice. The severe storm scenario is left out until it has an approved playbook.
-- Settings covers appearance, city and offline content status.
+- Settings: opens from a row on Home, because the design has no link to it. Each row opens its own screen at `/settings/...`, which has no design. The saved city is only the starting choice on the map and alerts screens; Home shows alerts for both cities (owner decisions, 2026-12-27). "Saved playbooks" is "Saved guides". "Privacy and data" and "Sources and safety" are not built yet and have no row.
 - Guidance text in the design is sample copy, not approved playbook content.

@@ -1,0 +1,43 @@
+import { useRouter } from 'expo-router';
+import Contrast from 'lucide-react-native/icons/contrast';
+import Download from 'lucide-react-native/icons/download';
+import LocateFixed from 'lucide-react-native/icons/locate-fixed';
+
+import { LinkRow } from '@/components/LinkRow';
+import { NoticeCard } from '@/components/NoticeCard';
+import { Screen } from '@/components/Screen';
+
+export default function SettingsScreen() {
+  const router = useRouter();
+  return (
+    <Screen
+      kind="stack"
+      title="Make the app work for you."
+      subtitle="Choose your display and review saved guidance."
+    >
+      <LinkRow
+        title="Appearance"
+        description="System default · Light · Dark"
+        icon={Contrast}
+        onPress={() => router.push('/settings/appearance')}
+      />
+      <LinkRow
+        title="Offline emergency guides"
+        description="Saved guides and last update time."
+        icon={Download}
+        onPress={() => router.push('/settings/guides')}
+      />
+      <LinkRow
+        title="Location preferences"
+        description="Choose a city or manage access."
+        icon={LocateFixed}
+        onPress={() => router.push('/settings/location')}
+      />
+      <NoticeCard
+        tone="information"
+        title="Offline status"
+        text="Saved content works without internet. Current alerts and facility availability may be out of date while offline."
+      />
+    </Screen>
+  );
+}

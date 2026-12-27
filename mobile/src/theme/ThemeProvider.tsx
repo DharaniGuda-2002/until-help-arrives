@@ -1,5 +1,5 @@
-import { createContext, use, useMemo, type ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import { createContext, use, useEffect, useMemo, type ReactNode } from 'react';
+import { Appearance, useColorScheme } from 'react-native';
 
 import { colors, type ColorScheme, type ThemeColors } from './tokens';
 
@@ -20,6 +20,10 @@ interface ThemeProviderProps {
 export function ThemeProvider({ preference = 'system', children }: ThemeProviderProps) {
   const system = useColorScheme() === 'dark' ? 'dark' : 'light';
   const scheme = preference === 'system' ? system : preference;
+  // The keyboard and system windows follow the choice too.
+  useEffect(() => {
+    Appearance.setColorScheme(preference === 'system' ? 'unspecified' : preference);
+  }, [preference]);
   const theme = useMemo(() => ({ scheme, colors: colors[scheme] }), [scheme]);
   return <ThemeContext value={theme}>{children}</ThemeContext>;
 }
