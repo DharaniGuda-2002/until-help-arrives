@@ -86,7 +86,8 @@ Starts only after a tap. It reads only what the guide screen shows, with the 911
 - The text screen says, before the user continues, that the description goes to our server and to Claude. Without a server address in the app, it stays on the phone. City and county are not sent.
 - The microphone starts only after the user taps, and stops when they leave the voice screen or the app. The app never records audio to a file or sends it to our server. Words are recognized on the phone when it supports that; otherwise the phone may send the audio to Apple or Google, and the voice screen says so (wording approved by the owner, 2026-12-27). The user reviews the words before they go further.
 - The emergency description and briefing card are kept in memory only. They are cleared when the user leaves Get Help Now. The card is never sent anywhere.
-- Location is used only with permission; manual city selection is always available.
+- Location is used only with permission; manual city selection is always available. It is read once after the user taps, kept in memory only, and never sent. The map does not move to it, because that would show the map service where the user is.
+- The map loads from OpenFreeMap, which sees the phone's internet address and the area shown on the map.
 - Family Safety Check-in (backlog) will share status only with explicitly chosen contacts. No public tracking.
 
 ## Secrets

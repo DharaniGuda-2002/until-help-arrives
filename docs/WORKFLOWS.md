@@ -130,7 +130,7 @@ flowchart TD
     H --> I["Directions or contact"]
 ```
 
-Phone numbers are text only, and directions open the phone's maps app ([ADR 0009](adr/0009-phone-numbers-and-directions.md)). Built so far: the saved places. The map, markers and device location come next.
+Phone numbers are text only, and directions open the phone's maps app ([ADR 0009](adr/0009-phone-numbers-and-directions.md)). The map comes from OpenFreeMap, and the location is read once after a tap ([ADR 0010](adr/0010-map-provider-and-location.md)). The lists work without either.
 
 ## Workflow 8: Tavily knowledge updates
 
