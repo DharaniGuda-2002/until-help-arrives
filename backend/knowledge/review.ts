@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
+import { readRelease, releasePath } from '../src/repositories/release.repository.ts';
 import { createFileRepository } from '../src/repositories/source.repository.ts';
 import {
   buildRelease,
@@ -12,10 +13,9 @@ import {
   ReviewError,
 } from '../src/services/review.service.ts';
 import { scenarioIds } from '../src/types/emergency.ts';
-import { guideDraft, knowledgeRelease } from '../src/types/knowledge.ts';
+import { guideDraft } from '../src/types/knowledge.ts';
 
 const pathOf = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-const releasePath = pathOf('../../mobile/assets/playbooks/release.json');
 const repository = createFileRepository(pathOf('./review/'));
 
 const usage = `npm run review                              what is waiting
@@ -24,7 +24,7 @@ npm run review -- approve <ID>              approve a page as a source
 npm run review -- reject <ID> <reason>      reject a page
 npm run review -- publish <guide>           read, approve and publish a guide`;
 
-const loadRelease = () => knowledgeRelease.parse(JSON.parse(readFileSync(releasePath, 'utf8')));
+const loadRelease = () => readRelease(releasePath).release;
 
 function list() {
   const store = repository.load();

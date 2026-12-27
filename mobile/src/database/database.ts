@@ -9,6 +9,8 @@ let opening: Promise<Database> | null = null;
 
 async function open(): Promise<Database> {
   const db = await openDatabaseAsync('until-help-arrives.db');
+  // Lets a guide open while an update is being saved.
+  await db.execAsync('PRAGMA journal_mode = WAL');
   await migrate(db);
   await installRelease(db, bundledRelease);
   return db;

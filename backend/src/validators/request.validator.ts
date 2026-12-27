@@ -6,3 +6,7 @@ export const emergencyInput = z.strictObject({
   city: z.string().max(100).optional(),
   county: z.string().max(100).optional(),
 });
+
+export const updatesQuery = z.object({
+  since: z.string().regex(/^\d{1,9}$/).transform(Number),
+});

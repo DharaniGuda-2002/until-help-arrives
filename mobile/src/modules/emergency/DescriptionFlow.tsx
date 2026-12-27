@@ -10,7 +10,7 @@ import { useEmergency } from './EmergencyProvider';
 import { Suggestion } from './Suggestion';
 import { SituationRow } from './SituationRow';
 import {
-  canInterpret,
+  hasServer,
   interpretDescription,
   type InputMethod,
   type Interpretation,
@@ -66,7 +66,7 @@ export function DescriptionFlow({
 
   // Never awaited: the danger question and the full list must not depend on the network.
   async function interpret(text: string) {
-    if (!canInterpret() || text === lastSent.current) return;
+    if (!hasServer() || text === lastSent.current) return;
     lastSent.current = text;
     setResult(undefined);
     const reply = await interpretDescription(text, inputMethod);
@@ -126,7 +126,7 @@ export function DescriptionFlow({
           <NoticeCard
             tone="information"
             title="Privacy"
-            text={canInterpret() ? onlinePrivacyText : privacyText}
+            text={hasServer() ? onlinePrivacyText : privacyText}
           />
           <Button label={submitLabel} onPress={submit} />
           {children}
@@ -147,7 +147,7 @@ export function DescriptionFlow({
           <Text accessibilityRole="header" style={[typography.heading, { color: colors.textPrimary }]}>
             Choose the closest situation
           </Text>
-          {canInterpret() && (
+          {hasServer() && (
             <Suggestion
               result={result}
               onAddDetails={hasAsked || escalated ? undefined : addDetails}

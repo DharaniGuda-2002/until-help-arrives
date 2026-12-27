@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { scenarioIds as mobileScenarioIds } from '../../mobile/src/modules/emergency/situations.ts';
 import { buildApp } from '../src/app.ts';
+import { readRelease, releasePath } from '../src/repositories/release.repository.ts';
 import { InterpretationError, type Interpret } from '../src/services/claude.service.ts';
 import { scenarioIds } from '../src/types/emergency.ts';
 import { description, interpretation } from './helpers.ts';
@@ -22,7 +23,11 @@ async function start(interpret = vi.fn<Interpret>(async () => interpretation)) {
       done();
     },
   });
-  app = await buildApp({ interpret, logger: { level: 'info', stream } });
+  app = await buildApp({
+    interpret,
+    release: readRelease(releasePath),
+    logger: { level: 'info', stream },
+  });
   return interpret;
 }
 

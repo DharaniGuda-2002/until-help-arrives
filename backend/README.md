@@ -33,6 +33,10 @@ npm run try-claude
 
 This sends the 45 made-up descriptions in `evals/descriptions.json` to Claude and compares the result with the phone's danger-sign rules. It uses paid credits and never runs in CI. It is a small check, not an accuracy measurement.
 
+## Offline guides
+
+The server sends the app the release in `../mobile/assets/playbooks/release.json`, so a deployment must include that file. The server does not start if the file is missing or invalid. Deploy again after merging a new guide.
+
 ## Find official sources
 
 ```bash

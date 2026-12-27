@@ -7,7 +7,9 @@ import {
 } from '@expo-google-fonts/inter';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 
+import { syncGuides } from '@/modules/knowledge/knowledge.sync';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 
 function ThemedStack() {
@@ -25,6 +27,9 @@ function ThemedStack() {
 export default function RootLayout() {
   // Fonts ship with the app. Render without waiting, so a font problem never blocks guidance.
   useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
+  useEffect(() => {
+    void syncGuides();
+  }, []);
   return (
     <ThemeProvider>
       <ThemedStack />

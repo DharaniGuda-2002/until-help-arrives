@@ -1,6 +1,6 @@
 # Offline Design
 
-> Status: **draft.** Implemented: bundled release, local storage and the guide screen. Downloads and checksums are not. Offline is a primary requirement, not a fallback.
+> Status: **draft.** Implemented: bundled release, local storage, the guide screen and guide downloads. Saved resources and alerts are not. Offline is a primary requirement, not a fallback.
 
 ## Available offline
 
@@ -46,6 +46,9 @@ Rules:
 - A package is accepted only if its version is newer, its checksum matches, its schema validates, and every step references an included source.
 - The update is one SQLite transaction; interruption or failure leaves the previous release active.
 - `sync_state` records last attempt, last success and active version; Home shows the last successful sync.
+- The check runs once per launch. It fails silently and is tried again at the next launch.
+- A guide that is already open does not change. The new version shows the next time it is opened.
+- The checksum finds damaged downloads. It comes from the same server, so it does not prove who published the release; HTTPS protects the connection.
 
 ## Labelling
 

@@ -1,6 +1,6 @@
 # Database Design
 
-> Status: **draft.** Implemented on mobile: `local_playbooks`, `local_sources` and `sync_state.active_version`. Field lists are starting points; changes are recorded here as workflows land.
+> Status: **draft.** Implemented on mobile: `local_playbooks`, `local_sources` and `sync_state`. Field lists are starting points; changes are recorded here as workflows land.
 
 ## Firestore (backend)
 

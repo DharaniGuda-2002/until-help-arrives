@@ -2,6 +2,12 @@ import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
+// The check for new guides at launch has its own tests.
+jest.mock('@/modules/knowledge/knowledge.sync', () => ({
+  onSync: () => () => {},
+  syncGuides: async () => {},
+}));
+
 const escalated = 'Call 911 yourself now.';
 const pending = 'Looking for a match…';
 const noMatch = 'No match found. Choose below.';

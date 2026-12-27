@@ -1,15 +1,15 @@
 # API Contracts
 
-> Status: **draft.** Implemented: `health` and `emergency/interpret`. Base path `/api/v1`. JSON only. All request bodies are size-limited and schema-validated; invalid input returns `400` with no echo of the body.
+> Status: **draft.** Implemented: `health`, `emergency/interpret`, `knowledge/manifest` and `knowledge/updates`. Base path `/api/v1`. JSON only. All request bodies are size-limited and schema-validated; invalid input returns `400` with no echo of the body.
 
 ## Public API
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/v1/health` | Liveness; returns `{ "status": "ok" }`. No dependency checks that call paid APIs. |
-| GET | `/api/v1/knowledge/manifest` | Current published release: `{ version, publishedAt, checksum }` |
+| GET | `/api/v1/knowledge/manifest` | Current published release: `{ version, publishedAt, checksum }`. The checksum is the SHA-256 of the exact `updates` body, in lowercase hex |
 | GET | `/api/v1/knowledge/updates?since=<version>` | Full release package if newer than `since`, else `204` |
-| GET | `/api/v1/knowledge/playbooks/:id` | One approved playbook |
+| GET | `/api/v1/knowledge/playbooks/:id` | One approved playbook. Not built: the app downloads the whole release |
 | POST | `/api/v1/emergency/interpret` | `EmergencyInput` → `EmergencyInterpretation` (Claude, validated) |
 | GET | `/api/v1/resources?city=<raleigh\|durham>&category=<c>` | Verified resources |
 | GET | `/api/v1/alerts?city=<raleigh\|durham>` | NWS alerts and official notices, each with source and timestamps |

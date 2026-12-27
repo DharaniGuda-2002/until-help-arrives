@@ -28,3 +28,16 @@ it('leaves the version unchanged when a migration fails', async () => {
   expect(await version(db)).toBe(migrations.length);
   await expect(db.getAllAsync('SELECT * FROM extra')).rejects.toThrow();
 });
+
+it('keeps the active version when upgrading from the first schema', async () => {
+  const db = new NodeDatabase();
+  await migrate(db, migrations.slice(0, 1));
+  await db.runAsync('INSERT INTO sync_state (id, active_version) VALUES (1, 4)');
+  await migrate(db);
+  expect({ ...(await db.getFirstAsync<object>('SELECT * FROM sync_state')) }).toEqual({
+    id: 1,
+    active_version: 4,
+    last_attempt_at: null,
+    last_success_at: null,
+  });
+});

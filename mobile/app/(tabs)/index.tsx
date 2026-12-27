@@ -9,25 +9,43 @@ import { LinkRow } from '@/components/LinkRow';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
 import { StatusChip } from '@/components/StatusChip';
-import { useSavedGuideCount } from '@/modules/knowledge/guides';
+import { hasServer } from '@/modules/emergency/api.client';
+import { useGuideStatus } from '@/modules/knowledge/guides';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
+
+function updateText(checkedAt: string | null): string {
+  if (!checkedAt) return 'Not checked for updates yet';
+  const date = new Date(checkedAt).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+  return `Last checked for updates: ${date}`;
+}
 
 export default function Home() {
   const router = useRouter();
   const { colors } = useTheme();
-  const savedGuides = useSavedGuideCount();
+  const { count, checkedAt } = useGuideStatus();
   return (
     <Screen
       kind="tab"
       title="A little more prepared."
       subtitle="Until Help Arrives · Local guidance for Raleigh–Durham."
     >
-      {savedGuides > 0 ? (
-        <StatusChip label={`Offline guides saved: ${savedGuides}`} tone="success" />
-      ) : (
-        <StatusChip label="Offline guide not available yet" tone="warning" />
-      )}
+      <View style={styles.status}>
+        {count > 0 ? (
+          <StatusChip label={`Offline guides saved: ${count}`} tone="success" />
+        ) : (
+          <StatusChip label="Offline guide not available yet" tone="warning" />
+        )}
+        {hasServer() && checkedAt !== undefined && (
+          <Text style={[typography.caption, { color: colors.textSecondary }]}>
+            {updateText(checkedAt)}
+          </Text>
+        )}
+      </View>
       <NoticeCard
         tone="emergency"
         title="Get clear next steps"
@@ -67,4 +85,7 @@ export default function Home() {
   );
 }
 
-const styles = StyleSheet.create({ section: { gap: spacing.sm } });
+const styles = StyleSheet.create({
+  status: { gap: spacing.xs },
+  section: { gap: spacing.sm },
+});
