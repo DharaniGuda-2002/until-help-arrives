@@ -14,6 +14,7 @@ interface NoticeCardProps {
 const tones = {
   emergency: { surface: 'emergencySurface', text: 'onEmergencySurface' },
   warning: { surface: 'warningSurface', text: 'onWarningSurface' },
+  primary: { surface: 'primarySurface', text: 'textPrimary' },
   information: { surface: 'informationSurface', text: 'onInformationSurface' },
 } as const;
 
