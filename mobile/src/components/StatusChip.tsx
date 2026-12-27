@@ -5,6 +5,7 @@ import { radii, spacing, typography } from '@/theme/tokens';
 
 const tones = {
   warning: { surface: 'warningSurface', text: 'onWarningSurface' },
+  information: { surface: 'informationSurface', text: 'onInformationSurface' },
   success: { surface: 'successSurface', text: 'onSuccessSurface' },
 } as const;
 

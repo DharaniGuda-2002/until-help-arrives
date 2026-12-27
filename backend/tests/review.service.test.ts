@@ -11,6 +11,7 @@ import {
 } from '../src/services/review.service.ts';
 import {
   emptyStore,
+  guideDraft,
   type GuideDraft,
   type KnowledgeRelease,
   type KnowledgeStore,
@@ -75,6 +76,18 @@ const draft: GuideDraft = {
     },
   ],
   avoid: [{ instruction: 'TEST AVOID', evidence: [{ url: cdc, quote: "Don't do it." }] }],
+  practice: [
+    {
+      situation: 'TEST SITUATION',
+      question: 'TEST QUESTION',
+      options: [
+        { title: 'TEST A', description: 'TEST DETAIL A' },
+        { title: 'TEST B', description: 'TEST DETAIL B' },
+      ],
+      answer: 2,
+      stepId: 'avoid-1',
+    },
+  ],
 };
 
 const publish = (options: { draft?: GuideDraft; store?: KnowledgeStore; release?: KnowledgeRelease } = {}) =>
@@ -163,6 +176,7 @@ describe('publishing', () => {
             },
           ],
           avoid: [{ id: 'avoid-1', order: 1, instruction: 'TEST AVOID', sourceIds: ['cdc.gov/heat'] }],
+          practice: [{ id: 'question-1', ...draft.practice[0] }],
           sourceIds: ['ready.gov/heat', 'cdc.gov/heat'],
         },
       ],
@@ -176,11 +190,33 @@ describe('publishing', () => {
     expect(first.playbooks.map(({ scenarioId }) => scenarioId)).toEqual(['extreme_heat', 'power_outage']);
     expect(first.playbooks[1]).toEqual(outage);
 
-    const shorter = { ...draft, steps: draft.steps.slice(0, 1), avoid: [] };
+    const shorter = { ...draft, steps: draft.steps.slice(0, 1), avoid: [], practice: [] };
     const alone = publish({ draft: shorter, release: publish() });
     expect(alone.playbooks[0]?.version).toBe(2);
     expect(alone.version).toBe(3);
     expect(alone.sources.map(({ id }) => id)).toEqual(['ready.gov/heat']);
+  });
+
+  it('publishes again when only a practice question changes', () => {
+    const practice = [{ ...draft.practice[0]!, answer: 1 }];
+    const next = publish({ draft: { ...draft, practice }, release: publish() });
+    expect(next.playbooks[0]).toMatchObject({ version: 2, practice: [{ answer: 1 }] });
+  });
+
+  it('refuses a practice question about a step that is not in the guide', () => {
+    const practice = [{ ...draft.practice[0]!, stepId: 'step-9' }];
+    expect(() => publish({ draft: { ...draft, practice } })).toThrow(/there is no step-9/);
+  });
+
+  it.each([
+    ['an answer that is not an option', { answer: 3 }],
+    ['one option', { options: draft.practice[0]!.options.slice(0, 1), answer: 1 }],
+    ['the same option twice', { options: Array(2).fill(draft.practice[0]!.options[0]) }],
+    ['no question', { question: ' ' }],
+  ])('refuses a draft with practice that has %s', (_name, change) => {
+    const practice = [{ ...draft.practice[0], ...change }];
+    expect(guideDraft.safeParse(draft).success).toBe(true);
+    expect(guideDraft.safeParse({ ...draft, practice }).success).toBe(false);
   });
 
   it('refuses to publish the same guide twice', () => {

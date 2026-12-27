@@ -88,6 +88,16 @@ async function publish(name: string) {
   print(draft.steps);
   if (draft.avoid.length > 0) console.log('\nWHAT TO AVOID');
   print(draft.avoid);
+  if (draft.practice.length > 0) console.log('\nPRACTICE QUESTIONS');
+  const { steps, avoid } = release.playbooks.find((playbook) => playbook.scenarioId === scenarioId)!;
+  draft.practice.forEach(({ situation, question, options, answer, stepId }, index) => {
+    console.log(`\n${index + 1}. ${situation}\n   ${question}`);
+    options.forEach(({ title, description }, option) =>
+      console.log(`   ${option + 1 === answer ? 'RIGHT' : 'wrong'}  ${title}: ${description}`),
+    );
+    const step = [...steps, ...avoid].find(({ id }) => id === stepId)!;
+    console.log(`   Feedback (${stepId}): ${step.instruction}`);
+  });
 
   if (!process.stdin.isTTY) throw new ReviewError('Publishing needs your typed approval in a terminal');
   const phrase = `approve ${scenarioId}`;

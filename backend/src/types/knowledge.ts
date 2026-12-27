@@ -47,11 +47,34 @@ const draftStep = z.strictObject({
   evidence: z.array(z.strictObject({ url: z.url(), quote: text })).min(1),
 });
 
+const practiceOption = z.strictObject({ title: text, description: text });
+
+/** A question that the owner approves with the guide. */
+const practiceDraft = z
+  .strictObject({
+    situation: text,
+    question: text,
+    options: z.array(practiceOption).min(2).max(4),
+    /** The number of the option that matches the guide, starting at 1. */
+    answer: z.int().min(1),
+    /** The step or avoid item that the feedback shows, for example "step-1" or "avoid-2". */
+    stepId: text,
+  })
+  .refine(({ answer, options }) => answer <= options.length, {
+    path: ['answer'],
+    message: 'must be the number of an option',
+  })
+  .refine(({ options }) => new Set(options.map(({ title }) => title)).size === options.length, {
+    path: ['options'],
+    message: 'must have different titles',
+  });
+
 /** A guide in knowledge/guides/ that waits for the owner's approval. */
 export const guideDraft = z.strictObject({
   title: text,
   steps: z.array(draftStep).min(1),
   avoid: z.array(draftStep),
+  practice: z.array(practiceDraft).default([]),
 });
 
 const playbookStep = z.strictObject({
@@ -96,6 +119,16 @@ export const knowledgeRelease = z.strictObject({
       reviewedAt: z.string(),
       steps: z.array(playbookStep).min(1),
       avoid: z.array(playbookStep),
+      practice: z.array(
+        z.strictObject({
+          id: z.string(),
+          situation: z.string(),
+          question: z.string(),
+          options: z.array(practiceOption),
+          answer: z.int(),
+          stepId: z.string(),
+        }),
+      ),
       sourceIds: z.array(z.string()),
     }),
   ),

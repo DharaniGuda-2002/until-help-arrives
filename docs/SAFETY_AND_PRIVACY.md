@@ -51,6 +51,7 @@ Every one of these has an automated test once the related workflow exists ([TEST
 - Unsupported or ambiguous situations get a fixed safe fallback (contact 911 if in danger, plus links to official sources), never generated advice.
 - Every displayed step shows its source and the playbook's review date.
 - Practice Mode is visibly labelled as practice on every screen.
+- Practice questions are approved with their guide. Feedback shows the approved step and its source word for word. Without approved questions, Practice Mode says so and shows no samples.
 
 ## Freshness and availability
 

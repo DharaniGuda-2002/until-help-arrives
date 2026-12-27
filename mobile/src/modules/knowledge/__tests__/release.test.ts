@@ -1,7 +1,7 @@
 import { testRelease } from '@/test/release-fixture';
 
 import { bundledRelease } from '../bundled-release';
-import { validateRelease } from '../release';
+import { validateRelease, type EmergencyPlaybook } from '../release';
 
 type Mutable = ReturnType<typeof testRelease>;
 
@@ -24,6 +24,12 @@ it.each<[string, (r: Mutable) => void]>([
   ['steps out of order', (r) => r.playbooks[0].steps.reverse()],
   ['a step without a source', (r) => (r.playbooks[0].steps[0].sourceIds = [])],
   ['a step with an unknown source', (r) => (r.playbooks[0].steps[0].sourceIds = ['nope'])],
+  ['no practice list', (r) => delete (r.playbooks[0] as Partial<EmergencyPlaybook>).practice],
+  ['practice about an unknown step', (r) => (r.playbooks[0].practice[0].stepId = 'other')],
+  ['practice with an answer that is not an option', (r) => (r.playbooks[0].practice[0].answer = 3)],
+  ['practice with one option', (r) => r.playbooks[0].practice[0].options.pop()],
+  ['practice without text', (r) => (r.playbooks[0].practice[0].question = ' ')],
+  ['practice IDs that repeat', (r) => (r.playbooks[0].practice[1].id = 'q1')],
   ['an avoid item without a source', (r) => (r.playbooks[0].avoid[0].sourceIds = [])],
   ['a step source the playbook does not list', (r) => (r.playbooks[0].sourceIds = ['s1'])],
   ['a repeated source ID', (r) => r.sources.push(r.sources[0])],

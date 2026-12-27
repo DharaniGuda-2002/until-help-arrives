@@ -64,12 +64,23 @@ export interface PlaybookStep {
   sourceIds: string[];
 }
 
+export interface PracticeQuestion {
+  id: string;
+  situation: string;
+  question: string;
+  options: { title: string; description: string }[]; // 2 to 4
+  answer: number; // the option that matches the guide, starting at 1
+  stepId: string; // the step or avoid item shown as feedback
+}
+
 export interface EmergencyPlaybook {
   scenarioId: ScenarioId;
   title: string;
   version: number;
   reviewedAt: string;
   steps: PlaybookStep[];
+  avoid: PlaybookStep[]; // sourced like steps
+  practice: PracticeQuestion[]; // approved with the guide
   sourceIds: string[];
 }
 
@@ -104,7 +115,6 @@ export interface WeatherAlert {
 
 ### Planned additions (to confirm in their workflow PRs)
 
-- `EmergencyPlaybook.avoid?: PlaybookStep[]` — "what to avoid" items, sourced like steps.
 - `EmergencyResource` has no availability, because saved data cannot show that a place is open. Live availability would need its own field with a check time.
 - The briefing card is not part of the API. It lives only on the phone, as text fields: `location`, `whatHappened`, `peopleAffected`, `symptomsOrHazards`, `actionsTaken`. An empty field counts as unknown. The user reviews the whole card at once, and any change needs a new review.
 

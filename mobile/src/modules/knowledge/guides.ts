@@ -14,7 +14,7 @@ import {
 } from './playbook.repository';
 
 /** Reads the stored guide. If storage fails, reads the guides that ship with the app. */
-async function loadGuide(scenarioId: ScenarioId): Promise<Guide | null> {
+export async function loadGuide(scenarioId: ScenarioId): Promise<Guide | null> {
   try {
     return await getPlaybook(await database.getDatabase(), scenarioId);
   } catch {

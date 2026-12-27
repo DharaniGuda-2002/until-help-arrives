@@ -20,6 +20,31 @@ export function testRelease(version = 2): KnowledgeRelease {
           { id: 'b', order: 2, instruction: 'TEST STEP TWO', sourceIds: ['s1', 's2'] },
         ],
         avoid: [{ id: 'c', order: 1, instruction: 'TEST AVOID', sourceIds: ['s2'] }],
+        practice: [
+          {
+            id: 'q1',
+            situation: 'TEST SITUATION ONE',
+            question: 'TEST QUESTION ONE',
+            options: [
+              { title: 'TEST OPTION A', description: 'TEST DETAIL A' },
+              { title: 'TEST OPTION B', description: 'TEST DETAIL B' },
+            ],
+            answer: 2,
+            stepId: 'b',
+          },
+          {
+            id: 'q2',
+            situation: 'TEST SITUATION TWO',
+            question: 'TEST QUESTION TWO',
+            options: [
+              { title: 'TEST OPTION A', description: 'TEST DETAIL A' },
+              { title: 'TEST OPTION B', description: 'TEST DETAIL B' },
+              { title: 'TEST OPTION C', description: 'TEST DETAIL C' },
+            ],
+            answer: 3,
+            stepId: 'c',
+          },
+        ],
         sourceIds: ['s1', 's2'],
       },
     ],
