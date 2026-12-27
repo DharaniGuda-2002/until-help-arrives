@@ -17,3 +17,5 @@ const app = await buildApp({
   logger: { level: 'info' },
 });
 await app.listen({ host: '0.0.0.0', port: Number(process.env.PORT ?? 8080) });
+// Cloud Run sends this before it stops a copy. Requests that are already running can finish.
+process.once('SIGTERM', () => void app.close());

@@ -1,0 +1,6 @@
+# Only what backend/Dockerfile copies. Keys, page copies and drafts stay out.
+*
+!backend/package.json
+!backend/package-lock.json
+!backend/src
+!mobile/assets/playbooks/release.json

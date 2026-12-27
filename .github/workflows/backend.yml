@@ -26,3 +26,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f backend/Dockerfile -t backend .
+      - run: scripts/check-container.sh backend

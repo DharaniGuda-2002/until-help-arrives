@@ -1,0 +1,5 @@
+# Builds the container on Google Cloud. See docs/DEPLOYMENT.md.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'backend/Dockerfile', '-t', '$_IMAGE', '.']
+images: ['$_IMAGE']

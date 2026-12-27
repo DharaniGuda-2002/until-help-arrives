@@ -1,0 +1,15 @@
+# Only what the container build needs. Keys, page copies and drafts are never uploaded.
+/*
+!/.dockerignore
+!/backend/
+/backend/*
+!/backend/Dockerfile
+!/backend/cloudbuild.yaml
+!/backend/package.json
+!/backend/package-lock.json
+!/backend/src/
+!/mobile/
+/mobile/*
+!/mobile/assets/
+/mobile/assets/*
+!/mobile/assets/playbooks/
