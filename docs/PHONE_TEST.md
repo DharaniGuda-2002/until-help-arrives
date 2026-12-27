@@ -113,6 +113,7 @@ Turn on airplane mode, turn off Wi-Fi, and close the app fully first.
 | 7.2 | Open Get Help Now and a situation, and play the help sound. | All of it works, with the 911 instruction at the top. | | |
 | 7.3 | Open the profile, plan, kit and recovery checklist. | Your saved details are there. | | |
 | 7.4 | Tap an official source. | The browser says there is no connection. The app still works when you go back. | | |
+| 7.5 | Do this last. In **Settings**, **Privacy and data**, tap **Delete my data**, then **Delete everything**. Restart the app. | The profile, plan, kit and recovery tasks are empty, and Appearance is back to System default. | | |
 
 ## 8. With a server
 
