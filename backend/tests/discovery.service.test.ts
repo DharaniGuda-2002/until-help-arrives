@@ -78,6 +78,8 @@ it('replaces the open candidate when the text changes again', async () => {
   expect(store.documents).toHaveLength(1);
   expect(store.documents[0]?.content).toBe('New text.');
   expect(store.candidates).toHaveLength(1);
+  // A new ID, so an approval can only be for the text that was read.
+  expect(store.candidates[0]?.id).not.toBe(first.store.candidates[0]?.id);
   // Nothing was approved yet, so there is still no earlier version to compare with.
   expect(store.candidates[0]).toMatchObject({
     previousHash: null,
@@ -97,6 +99,7 @@ it('compares a changed page with its approved version and asks for a new review'
   expect(next.store.candidates).toHaveLength(2);
   expect(next.store.candidates[1]).toMatchObject({
     previousHash: store.documents[0]?.contentHash,
+    previousContent: 'Drink water.',
     state: 'pending',
   });
 });

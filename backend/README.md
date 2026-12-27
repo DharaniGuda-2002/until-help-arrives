@@ -42,8 +42,35 @@ npm run find-sources
 Set `TAVILY_API_KEY` in `.env` first. The command searches for official pages about the first four guides with Tavily, and saves their text in `knowledge/review/`, one file for each guide. Git ignores that folder, because some of the text is under copyright.
 
 - Only pages on the exact-hostname allowlist are kept, and every redirect is checked.
-- The text is for a person to review. Nothing is approved or shown in the app.
+- The text is for a person to review, with the commands below. Nothing is approved or shown in the app.
 - It uses Tavily credits and never runs in CI. A topic searched in the last seven days is skipped. Add `-- --force` to search again.
+
+## Review pages and publish guides
+
+```bash
+npm run review
+```
+
+This lists the pages waiting for review and the other commands. It runs only on the owner's computer and uses no credits.
+
+1. Read a page with `npm run review -- show <ID>`. For a page you approved before, it shows only what changed.
+2. Approve it with `npm run review -- approve <ID>`, or reject it with `npm run review -- reject <ID> <reason>`.
+3. Write the guide in `knowledge/guides/<guide>.json`, for example `extreme_heat.json`:
+
+   ```json
+   {
+     "title": "...",
+     "steps": [
+       { "instruction": "...", "evidence": [{ "url": "https://...", "quote": "..." }] }
+     ],
+     "avoid": []
+   }
+   ```
+
+4. Run `npm run review -- publish <guide>`. It shows the whole guide with its quotes, and publishes only after you type the approval.
+5. Add the guide to the list in `mobile/src/modules/knowledge/__tests__/release.test.ts`. That test fails until you do, so a guide cannot slip in by accident. Then open a pull request.
+
+Each quote must be copied exactly from an approved page, or publishing stops. If an approved page changes later, the published guide stays, and `npm run review` tells you to check it.
 
 ## Privacy
 

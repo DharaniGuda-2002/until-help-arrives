@@ -1,18 +1,20 @@
 // The list in docs/SAFETY_AND_PRIVACY.md. A test checks that the app uses the same one.
-export const trustedHosts: readonly string[] = [
-  'ready.gov',
-  'usfa.fema.gov',
-  'fema.gov',
-  'cdc.gov',
-  'weather.gov',
-  'redcross.org',
-  'heart.org',
-  'ncdps.gov',
-  'raleighnc.gov',
-  'wake.gov',
-  'durhamnc.gov',
-  'dconc.gov',
-];
+export const organizations: Readonly<Record<string, string>> = {
+  'ready.gov': 'Ready.gov',
+  'usfa.fema.gov': 'U.S. Fire Administration',
+  'fema.gov': 'FEMA',
+  'cdc.gov': 'CDC',
+  'weather.gov': 'National Weather Service',
+  'redcross.org': 'American Red Cross',
+  'heart.org': 'American Heart Association',
+  'ncdps.gov': 'NC Department of Public Safety',
+  'raleighnc.gov': 'City of Raleigh',
+  'wake.gov': 'Wake County',
+  'durhamnc.gov': 'City of Durham',
+  'dconc.gov': 'Durham County',
+};
+
+export const trustedHosts: readonly string[] = Object.keys(organizations);
 
 const maxRedirects = 5;
 const timeoutMs = 10_000;
@@ -40,6 +42,9 @@ export function normalizeUrl(address: string): string {
   if (url.pathname !== '/') url.pathname = url.pathname.replace(/\/+$/, '');
   return url.href;
 }
+
+/** The same for "www." and other forms of one page's address. */
+export const pageKey = (url: string) => normalizeUrl(url).replace('https://www.', 'https://');
 
 export type CheckUrl = (url: string) => Promise<{ url: string } | { rejected: string }>;
 
