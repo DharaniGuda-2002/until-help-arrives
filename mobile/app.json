@@ -8,6 +8,7 @@
     "scheme": "untilhelparrives",
     "userInterfaceStyle": "automatic",
     "android": {
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#F7F5F0",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

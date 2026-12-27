@@ -44,6 +44,11 @@ export const migrations: readonly string[] = [
      content TEXT NOT NULL,
      checked_at TEXT NOT NULL
    );`,
+  `CREATE TABLE household_profile (
+     id INTEGER PRIMARY KEY CHECK (id = 1),
+     content TEXT NOT NULL,
+     updated_at TEXT NOT NULL
+   );`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {

@@ -1,6 +1,6 @@
 # Database Design
 
-> Status: **draft.** Implemented on mobile: `local_playbooks`, `local_sources`, `local_resources`, `local_alerts` and `sync_state`. Field lists are starting points; changes are recorded here as workflows land.
+> Status: **draft.** Implemented on mobile: `local_playbooks`, `local_sources`, `local_resources`, `local_alerts`, `household_profile` and `sync_state`. Field lists are starting points; changes are recorded here as workflows land.
 
 ## Firestore (backend)
 
@@ -35,7 +35,7 @@ Every `source_documents` entry has: `sourceId`, `url` (official), `organization`
 | `local_sources` | Sources referenced by those playbooks and resources |
 | `local_resources` | Verified places from the active knowledge release, as JSON |
 | `local_alerts` | The last weather alerts for each city, as JSON, and when they were checked |
-| `household_profile` | Optional city, county, household size, pets, accessibility notes |
+| `household_profile` | One row of JSON: optional home city or county, household size, pets, access notes. Removed when the user clears every detail |
 | `emergency_contacts` | User's contacts (device only) |
 | `emergency_plans` | Meeting places, alternates, evacuation and pet arrangements |
 | `kit_progress` | Checklist item states and last review date |
