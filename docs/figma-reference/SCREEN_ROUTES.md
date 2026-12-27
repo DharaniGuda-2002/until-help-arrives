@@ -26,7 +26,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 | 18 | Practice question | 8:616 | `/prepare/practice/[scenarioId]` |
 | 19 | Practice feedback | 8:647 | `/prepare/practice/[scenarioId]/feedback` |
 | 20 | Recovery home | 8:674 | `/recovery` |
-| 21 | Temporary housing support | 8:714 | `/recovery/accommodation` |
+| 21 | Temporary housing support | 8:714 | `/recovery/accommodation` (the other needs use the same layout at `/recovery/[need]`) |
 | 22 | Family safety check-in | 8:745 | None: backlog |
 | 23 | Play help sound | 8:777 | `/emergency/help-sound` |
 | 24 | Settings and offline content | 8:795 | `/settings` |
@@ -43,6 +43,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 - Prepare: steps that are not built yet have no row, and a notice names them.
 - Household profile: the home area is a choice of Raleigh, Durham, Wake County, Durham County or "Not set". Pets are checkboxes, and "Other / none" is "Other pet", because leaving all of them empty means none. The household size starts as not set. A privacy notice is added.
 - Emergency plan: each section opens at `/prepare/plan/[section]` and has its own "Save emergency plan" button, because the design shows no section screens. The printable plan is at `/prepare/plan/print`.
+- Recovery: each row on a need opens an official page (owner-approved links, 2026-12-27), so there is no separate "View official resources" button. "Still in danger?" is added because the workflow asks for it. The checklist at `/recovery/checklist` holds only the user's own tasks (owner decision, 2026-12-27).
 - Emergency kit: the design says 12 essentials but names six. The other six are radio, whistle, medicines and glasses, documents, hygiene supplies and cash (owner decision, 2026-12-27). Items are in three groups, and a link to Ready.gov is added.
 - Resource details: "Call location" is left out, and the address and phone number are text to copy (owner decision, 2026-12-27).
 - No dialer: "Call 911" becomes a non-tappable instruction; resource phone numbers are plain text.

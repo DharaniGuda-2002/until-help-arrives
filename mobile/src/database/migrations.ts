@@ -59,6 +59,11 @@ export const migrations: readonly string[] = [
      content TEXT NOT NULL,
      updated_at TEXT NOT NULL
    );`,
+  `CREATE TABLE recovery_tasks (
+     id INTEGER PRIMARY KEY,
+     title TEXT NOT NULL,
+     is_done INTEGER NOT NULL
+   );`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {
