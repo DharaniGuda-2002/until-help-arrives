@@ -73,6 +73,8 @@ Starts only after a tap. It reads only what the guide screen shows, with the 911
 
 - Activated only by an explicit user tap. Never triggered by AI classification.
 - The user can stop and replay it. The app does not claim anyone will hear it.
+- It repeats until the user stops it or leaves the screen, plays in silent mode and keeps the screen on.
+- The voice is AI-generated, but the wording is fixed. No AI runs in the app to play it.
 
 ## Privacy
 
