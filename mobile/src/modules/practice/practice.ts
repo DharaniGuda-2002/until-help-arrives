@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
-
 import * as database from '@/database/database';
-import { scenarioIds, type ScenarioId } from '@/modules/emergency/situations';
-import { loadGuide } from '@/modules/knowledge/guides';
+import type { ScenarioId } from '@/modules/emergency/situations';
+import { useSavedGuides } from '@/modules/knowledge/guides';
 import type { Guide } from '@/modules/knowledge/playbook.repository';
 import {
   organizationNames,
@@ -13,22 +11,7 @@ import {
 const hasQuestions = ({ playbook }: Guide) => playbook.practice.length > 0;
 
 /** Approved guides that have practice questions. Undefined while loading. */
-export function usePracticeGuides(): Guide[] | undefined {
-  const [guides, setGuides] = useState<Guide[]>();
-
-  useEffect(() => {
-    let current = true;
-    Promise.all(scenarioIds.map((id) => loadGuide(id).catch(() => null))).then((loaded) => {
-      if (!current) return;
-      setGuides(loaded.filter((guide) => guide !== null).filter(hasQuestions));
-    });
-    return () => {
-      current = false;
-    };
-  }, []);
-
-  return guides;
-}
+export const usePracticeGuides = () => useSavedGuides()?.filter(hasQuestions);
 
 /** The approved text that the feedback shows, and who published it. */
 export function guidanceFor({ playbook, sources }: Guide, { stepId }: PracticeQuestion) {

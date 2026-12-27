@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import * as database from '@/database/database';
-import type { ScenarioId } from '@/modules/emergency/situations';
+import { scenarioIds, type ScenarioId } from '@/modules/emergency/situations';
 
 import * as bundled from './bundled-release';
 import { onSync } from './knowledge.sync';
@@ -42,6 +42,23 @@ export function useGuide(scenarioId: ScenarioId | null): Guide | null | undefine
 
   if (!scenarioId) return null;
   return loaded?.id === scenarioId ? loaded.guide : undefined;
+}
+
+/** Every saved guide with its sources, in a fixed order. Undefined while loading. */
+export function useSavedGuides(): Guide[] | undefined {
+  const [guides, setGuides] = useState<Guide[]>();
+
+  useEffect(() => {
+    let current = true;
+    Promise.all(scenarioIds.map((id) => loadGuide(id).catch(() => null))).then((loaded) => {
+      if (current) setGuides(loaded.filter((guide) => guide !== null));
+    });
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  return guides;
 }
 
 interface GuideStatus {
