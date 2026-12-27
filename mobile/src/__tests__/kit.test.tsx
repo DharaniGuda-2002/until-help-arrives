@@ -72,10 +72,11 @@ it('unchecks an item that could not be saved, and says so', async () => {
 });
 
 it('does not show an empty checklist when saved items cannot be read', async () => {
-  jest.spyOn(database, 'getDatabase').mockRejectedValueOnce(new Error('busy'));
+  jest.spyOn(database, 'getDatabase').mockRejectedValue(new Error('busy'));
   await open();
   expect(screen.getByRole('alert')).toHaveTextContent(/could not be opened/);
   expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+  jest.mocked(database.getDatabase).mockResolvedValue(db);
   await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
   await act(async () => {});
   expect(screen.getAllByRole('checkbox')).toHaveLength(12);

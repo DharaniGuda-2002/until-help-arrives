@@ -127,6 +127,14 @@ describe('alerts screen', () => {
     expect(screen.getByText('Winter Storm Watch')).toBeTruthy();
   });
 
+  it('points out alerts that the chosen city leaves out', async () => {
+    serve([], [heat]);
+    await open('/alerts');
+    expect(screen.queryByText('More alerts nearby')).toBeNull();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Raleigh' }));
+    expect(screen.getByText('More alerts nearby')).toBeTruthy();
+  });
+
   it('puts the most severe alert first', async () => {
     serve([heat], [alert]);
     await open('/alerts');

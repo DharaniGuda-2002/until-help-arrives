@@ -1,18 +1,17 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 
 import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
-import type { City } from '@/modules/knowledge/release';
 import { CityPicker } from '@/modules/map/CityPicker';
 import { usePosition } from '@/modules/map/location.service';
 import { LocationButton } from '@/modules/map/LocationButton';
 import { ResourceMap } from '@/modules/map/ResourceMap';
 import { resourceGroups, useResources } from '@/modules/map/resources';
+import { useCityChoice } from '@/modules/settings/settings';
 
 export default function NearbyHelp() {
   const router = useRouter();
-  const [city, setCity] = useState<City>();
+  const [city, setCity] = useCityChoice();
   const resources = useResources();
   const position = usePosition();
   return (

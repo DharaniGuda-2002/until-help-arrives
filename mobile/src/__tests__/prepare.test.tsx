@@ -115,10 +115,11 @@ describe('household profile', () => {
   });
 
   it('does not offer an empty form over details it could not read', async () => {
-    jest.spyOn(database, 'getDatabase').mockRejectedValueOnce(new Error('busy'));
+    const storage = jest.spyOn(database, 'getDatabase').mockRejectedValue(new Error('busy'));
     await open('/prepare/profile');
     expect(screen.getByRole('alert')).toHaveTextContent(/could not be opened/);
     expect(screen.queryByRole('button', { name: 'Save household profile' })).toBeNull();
+    storage.mockRestore();
     await press('Try again');
     expect(screen.getByRole('button', { name: 'Save household profile' })).toBeTruthy();
   });

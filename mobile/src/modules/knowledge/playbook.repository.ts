@@ -115,12 +115,12 @@ export async function recordSuccess(db: Database, time: string): Promise<void> {
   await db.runAsync('UPDATE sync_state SET last_success_at = ? WHERE id = 1', time);
 }
 
-export async function countPlaybooks(db: Database): Promise<number> {
-  const row = await db.getFirstAsync<{ count: number }>(
-    `SELECT COUNT(*) AS count FROM local_playbooks
-     JOIN sync_state ON active_version = release_version`,
+export async function getPlaybooks(db: Database): Promise<EmergencyPlaybook[]> {
+  const rows = await db.getAllAsync<{ content: string }>(
+    `SELECT content FROM local_playbooks
+     JOIN sync_state ON active_version = release_version ORDER BY scenario_id`,
   );
-  return row?.count ?? 0;
+  return rows.map(({ content }) => JSON.parse(content) as EmergencyPlaybook);
 }
 
 export function findInRelease(release: KnowledgeRelease, scenarioId: ScenarioId): Guide | null {

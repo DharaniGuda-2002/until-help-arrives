@@ -89,7 +89,7 @@ describe('Home', () => {
   it('keeps every control at least 48 high', async () => {
     await open('/');
     const controls = (['button', 'link', 'tab'] as const).flatMap((r) => screen.getAllByRole(r));
-    expect(controls).toHaveLength(7);
+    expect(controls).toHaveLength(8);
     for (const control of controls) {
       const { minHeight } = StyleSheet.flatten(control.props.style);
       expect(minHeight).toBeGreaterThanOrEqual(minTouchTarget);
