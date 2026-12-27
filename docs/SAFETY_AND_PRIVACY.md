@@ -80,6 +80,7 @@ Starts only after a tap. It reads only what the guide screen shows, with the 911
 ## Privacy
 
 - No account is required for emergency guidance.
+- With a server address, the app checks for new guides at launch. The request contains only the saved version number.
 - Household profile, emergency contacts, family plan and kit progress stay on the device (SQLite) in the initial release.
 - Emergency descriptions sent to `/emergency/interpret` are not stored by the backend beyond request handling. Logs contain no description text, location, or contact data.
 - The text screen says, before the user continues, that the description goes to our server and to Claude. Without a server address in the app, it stays on the phone. City and county are not sent.

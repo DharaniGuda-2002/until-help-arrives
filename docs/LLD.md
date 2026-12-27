@@ -80,7 +80,6 @@ backend/
       review.service.ts      Page decisions, evidence checks, release building
       knowledge.service.ts
       safety.service.ts
-      sync.service.ts
     repositories/
       playbook.repository.ts
       source.repository.ts

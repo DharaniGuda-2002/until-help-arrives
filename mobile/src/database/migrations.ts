@@ -31,6 +31,8 @@ export const migrations: readonly string[] = [
      id INTEGER PRIMARY KEY CHECK (id = 1),
      active_version INTEGER NOT NULL
    );`,
+  `ALTER TABLE sync_state ADD COLUMN last_attempt_at TEXT;
+   ALTER TABLE sync_state ADD COLUMN last_success_at TEXT;`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {

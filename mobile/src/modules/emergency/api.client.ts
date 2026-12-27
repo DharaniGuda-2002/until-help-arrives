@@ -16,8 +16,26 @@ const timeoutMs = 25_000;
 
 const apiUrl = () => process.env.EXPO_PUBLIC_API_URL;
 
-/** Without a server address, descriptions never leave the phone. */
-export const canInterpret = () => Boolean(apiUrl());
+/** Without a server address, the app makes no requests, and descriptions never leave the phone. */
+export const hasServer = () => Boolean(apiUrl());
+
+/** Rejects on any failure. The time limit includes reading the reply. */
+export async function request<T>(
+  path: string,
+  limitMs: number,
+  read: (response: Response) => Promise<T>,
+  init?: RequestInit,
+): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), limitMs);
+  try {
+    const response = await fetch(`${apiUrl()}/api/v1${path}`, { ...init, signal: controller.signal });
+    if (!response.ok) throw new Error(`Server answered ${response.status}`);
+    return await read(response);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 const isScenario = (value: unknown): value is ScenarioId =>
   scenarioIds.includes(value as ScenarioId);
@@ -28,18 +46,17 @@ export async function interpretDescription(
   description: string,
   inputMethod: InputMethod,
 ): Promise<Interpretation | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(`${apiUrl()}/api/v1/emergency/interpret`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ description: description.slice(0, maxLength), inputMethod }),
-      signal: controller.signal,
-    });
-    if (!response.ok) return null;
-    const { candidateScenarios, possibleWarningSignals, requiresClarification } =
-      await response.json();
+    const { candidateScenarios, possibleWarningSignals, requiresClarification } = await request(
+      '/emergency/interpret',
+      timeoutMs,
+      (response) => response.json(),
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ description: description.slice(0, maxLength), inputMethod }),
+      },
+    );
     if (!isList(candidateScenarios) || !isList(possibleWarningSignals)) return null;
     const matches = [...new Set(candidateScenarios.filter(isScenario))];
     const isUnclear = requiresClarification === true;
@@ -52,7 +69,5 @@ export async function interpretDescription(
   } catch {
     // Do not log: the error could contain the description.
     return null;
-  } finally {
-    clearTimeout(timer);
   }
 }

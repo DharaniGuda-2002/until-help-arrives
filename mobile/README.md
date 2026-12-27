@@ -19,8 +19,10 @@ Colors, spacing and type live in `src/theme/tokens.ts`. Use those tokens instead
 
 ## Server address
 
-Set `EXPO_PUBLIC_API_URL` in `.env` to the backend's address, without a slash at the end. Without it, descriptions never leave the phone and the text screen shows no suggestion. The address is built into the app, so never put a key in it. See `../backend/README.md` to run the backend.
+Set `EXPO_PUBLIC_API_URL` in `.env` to the backend's address, without a slash at the end. Without it, the app makes no requests: descriptions never leave the phone, the text screen shows no suggestion, and guides are not updated. The address is built into the app, so never put a key in it. See `../backend/README.md` to run the backend.
 
 ## Offline guides
 
-`assets/playbooks/release.json` ships with the app and is saved to SQLite on first launch. If the database cannot be opened, the app reads the file directly. To add an owner-approved guide, edit the file, raise `version`, and update the approved list in `src/modules/knowledge/__tests__/release.test.ts`. A release with a missing source, an untrusted link or steps out of order is rejected as a whole.
+`assets/playbooks/release.json` ships with the app and is saved to SQLite on first launch. If the database cannot be opened, the app reads the file directly. To add an owner-approved guide, use `npm run review` in `../backend`, then update the approved list in `src/modules/knowledge/__tests__/release.test.ts`. A release with a missing source, an untrusted link or steps out of order is rejected as a whole.
+
+With a server address, the app checks for a newer release at each launch and saves it if it is valid. See `../docs/OFFLINE_DESIGN.md`.

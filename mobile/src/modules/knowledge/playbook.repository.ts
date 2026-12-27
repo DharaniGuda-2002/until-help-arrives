@@ -56,18 +56,45 @@ export async function installRelease(db: Database, candidate: unknown): Promise<
 }
 
 export async function getPlaybook(db: Database, scenarioId: ScenarioId): Promise<Guide | null> {
-  const row = await db.getFirstAsync<{ release_version: number; content: string }>(
-    `SELECT release_version, content FROM local_playbooks
-     JOIN sync_state ON active_version = release_version WHERE scenario_id = ?`,
+  // One query, so an update in between cannot separate a guide from its sources.
+  const rows = await db.getAllAsync<Source & { content: string }>(
+    `SELECT content, id, organization, url FROM local_playbooks
+     JOIN local_sources USING (release_version)
+     WHERE release_version = (SELECT active_version FROM sync_state) AND scenario_id = ?
+     ORDER BY id`,
     scenarioId,
   );
-  if (!row) return null;
-  const playbook = JSON.parse(row.content) as EmergencyPlaybook;
-  const sources = await db.getAllAsync<Source>(
-    'SELECT id, organization, url FROM local_sources WHERE release_version = ? ORDER BY id',
-    row.release_version,
+  if (rows.length === 0) return null;
+  const playbook = JSON.parse(rows[0].content) as EmergencyPlaybook;
+  return {
+    playbook,
+    sources: rows
+      .filter(({ id }) => playbook.sourceIds.includes(id))
+      .map(({ id, organization, url }) => ({ id, organization, url })),
+  };
+}
+
+export interface SyncState {
+  activeVersion: number;
+  lastAttemptAt: string | null;
+  /** The last time the server's release was checked, and installed if it was newer. */
+  lastSuccessAt: string | null;
+}
+
+export async function getSyncState(db: Database): Promise<SyncState> {
+  const state = await db.getFirstAsync<SyncState>(
+    `SELECT active_version AS activeVersion, last_attempt_at AS lastAttemptAt,
+       last_success_at AS lastSuccessAt FROM sync_state WHERE id = 1`,
   );
-  return { playbook, sources: sources.filter(({ id }) => playbook.sourceIds.includes(id)) };
+  return state ? { ...state } : { activeVersion: 0, lastAttemptAt: null, lastSuccessAt: null };
+}
+
+export async function recordAttempt(db: Database, time: string): Promise<void> {
+  await db.runAsync('UPDATE sync_state SET last_attempt_at = ? WHERE id = 1', time);
+}
+
+export async function recordSuccess(db: Database, time: string): Promise<void> {
+  await db.runAsync('UPDATE sync_state SET last_success_at = ? WHERE id = 1', time);
 }
 
 export async function countPlaybooks(db: Database): Promise<number> {

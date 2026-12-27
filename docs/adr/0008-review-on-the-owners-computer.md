@@ -6,4 +6,4 @@
 
 **Decision.** The owner reviews pages and publishes guides with `npm run review` in `backend/`. Decisions are kept in a local file. Publishing updates `mobile/assets/playbooks/release.json`, and a pull request that the owner merges brings it into the app.
 
-**Consequences.** Review needs no sign-in, cloud account or running cost, and there is no admin route to protect. The merged pull request is the shared record of each publication. Page decisions exist only on that computer. New guides reach phones with an app update until offline knowledge sync exists. The admin API, reviewer sign-in and Firestore are still planned for deployment, and will use the same rules in `review.service.ts`.
+**Consequences.** Review needs no sign-in, cloud account or running cost, and there is no admin route to protect. The merged pull request is the shared record of each publication. Page decisions exist only on that computer. New guides reach phones when the backend is deployed with the merged file, or with an app update. The admin API, reviewer sign-in and Firestore are still planned for deployment, and will use the same rules in `review.service.ts`.
