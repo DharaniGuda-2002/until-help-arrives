@@ -1,13 +1,20 @@
 import { useFocusEffect, useRouter } from 'expo-router';
+import Package from 'lucide-react-native/icons/package';
 import Users from 'lucide-react-native/icons/users';
 import { useCallback, useState } from 'react';
 
 import { LinkRow } from '@/components/LinkRow';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
+import { isKitComplete, loadKit } from '@/modules/prepare/kit';
 import { loadProfile } from '@/modules/prepare/profile';
 
 const stepCount = 4;
+
+async function countDone(): Promise<number> {
+  const [profile, kit] = await Promise.all([loadProfile(), loadKit()]);
+  return [profile !== null, isKitComplete(kit)].filter(Boolean).length;
+}
 
 function readinessText(done: number | null | undefined): string {
   if (done === undefined) return 'Opening your saved details…';
@@ -23,8 +30,7 @@ export default function Prepare() {
   useFocusEffect(
     useCallback(() => {
       let current = true;
-      loadProfile()
-        .then((profile) => (profile ? 1 : 0))
+      countDone()
         .catch(() => null)
         .then((value) => {
           if (current) setDone(value);
@@ -48,15 +54,21 @@ export default function Prepare() {
         icon={Users}
         onPress={() => router.push('/prepare/profile')}
       />
+      <LinkRow
+        title="Emergency kit"
+        description="A practical household checklist."
+        icon={Package}
+        onPress={() => router.push('/prepare/kit')}
+      />
       <NoticeCard
         tone="information"
         title="More steps are coming"
-        text="The emergency plan, emergency kit and practice are not in this version yet."
+        text="The emergency plan and practice are not in this version yet."
       />
       <NoticeCard
         tone="information"
         title="Works offline"
-        text="Your saved profile stays available on this phone."
+        text="Your saved profile and checklist stay available on this phone."
       />
     </Screen>
   );

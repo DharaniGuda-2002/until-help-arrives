@@ -6,16 +6,17 @@ import { minTouchTarget, radii, spacing, typography } from '@/theme/tokens';
 
 interface CheckRowProps {
   label: string;
+  description?: string;
   isChecked: boolean;
   onChange: (isChecked: boolean) => void;
 }
 
-export function CheckRow({ label, isChecked, onChange }: CheckRowProps) {
+export function CheckRow({ label, description, isChecked, onChange }: CheckRowProps) {
   const { colors } = useTheme();
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityLabel={label}
+      accessibilityLabel={description ? `${label}. ${description}` : label}
       accessibilityState={{ checked: isChecked }}
       onPress={() => onChange(!isChecked)}
       style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}
@@ -31,7 +32,12 @@ export function CheckRow({ label, isChecked, onChange }: CheckRowProps) {
       >
         {isChecked && <Check size={16} color={colors.onAction} />}
       </View>
-      <Text style={[typography.body, styles.label, { color: colors.textPrimary }]}>{label}</Text>
+      <View style={styles.label}>
+        <Text style={[typography.body, { color: colors.textPrimary }]}>{label}</Text>
+        {description && (
+          <Text style={[typography.small, { color: colors.textSecondary }]}>{description}</Text>
+        )}
+      </View>
     </Pressable>
   );
 }
