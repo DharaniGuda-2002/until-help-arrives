@@ -33,6 +33,10 @@ export const topics: readonly Topic[] = [
     query: 'extreme heat safety: heat stroke and heat exhaustion, what to do',
     pages: [
       {
+        title: 'Heat-Related Illnesses',
+        url: 'https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf',
+      },
+      {
         title: 'Extreme Heat',
         url: 'https://www.ready.gov/heat',
       },
@@ -72,6 +76,10 @@ export const topics: readonly Topic[] = [
     id: 'carbon_monoxide',
     query: 'carbon monoxide alarm or poisoning: what to do',
     pages: [
+      {
+        title: 'After a Hurricane or Other Tropical Storm',
+        url: 'https://www.cdc.gov/hurricanes/safety/how-to-safely-stay-safe-after-a-hurricane-or-other-tropical-storm.html',
+      },
       {
         title: 'Avoid Deadly Carbon Monoxide',
         url: 'https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby',
