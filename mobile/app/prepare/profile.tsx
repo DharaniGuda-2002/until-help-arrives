@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -15,6 +15,7 @@ import {
   type HouseholdProfile,
   type Pet,
 } from '@/modules/prepare/profile';
+import { SavedDetails } from '@/modules/prepare/SavedDetails';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
 
@@ -124,48 +125,18 @@ function ProfileForm({ saved }: { saved: HouseholdProfile }) {
   );
 }
 
+const loadForm = async () => (await loadProfile()) ?? emptyProfile;
+
 export default function Profile() {
-  const { colors } = useTheme();
-  const [saved, setSaved] = useState<HouseholdProfile>();
-  const [hasFailed, setHasFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let current = true;
-    loadProfile().then(
-      (profile) => {
-        if (current) setSaved(profile ?? emptyProfile);
-      },
-      () => {
-        if (current) setHasFailed(true);
-      },
-    );
-    return () => {
-      current = false;
-    };
-  }, [attempt]);
-
   return (
     <Screen
       kind="stack"
       title="Household profile"
       subtitle="Only add what will help your plan. Every detail is optional."
     >
-      {saved && <ProfileForm saved={saved} />}
-      {hasFailed && (
-        <>
-          <Text accessibilityRole="alert" style={[typography.body, { color: colors.emergency }]}>
-            Your saved profile could not be opened.
-          </Text>
-          <Button
-            label="Try again"
-            onPress={() => {
-              setHasFailed(false);
-              setAttempt(attempt + 1);
-            }}
-          />
-        </>
-      )}
+      <SavedDetails load={loadForm} errorText="Your saved profile could not be opened.">
+        {(saved) => <ProfileForm saved={saved} />}
+      </SavedDetails>
     </Screen>
   );
 }

@@ -49,6 +49,11 @@ export const migrations: readonly string[] = [
      content TEXT NOT NULL,
      updated_at TEXT NOT NULL
    );`,
+  `CREATE TABLE kit_progress (
+     item_id TEXT PRIMARY KEY,
+     is_checked INTEGER NOT NULL,
+     changed_at TEXT NOT NULL
+   );`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {
