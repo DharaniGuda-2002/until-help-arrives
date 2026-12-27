@@ -1,0 +1,155 @@
+{
+  "title": "Extreme heat",
+  "steps": [
+    {
+      "instruction": "Call 911 yourself right away if someone has signs of heat stroke: confusion, slurred speech, fainting, hot red skin, or a body temperature above 103°F.",
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Throbbing headache; confusion; slurred speech; nausea; dizziness; body temperature above 103°F; hot, red, dry or damp skin; rapid and strong pulse; fainting; loss of consciousness."
+        },
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Call 911 or get the victim to a hospital immediately. Heat stroke is a severe medical emergency. Delay can be fatal."
+        }
+      ]
+    },
+    {
+      "instruction": "For heat stroke, move the person to a cool, shaded place if possible and remove their outer clothing. Put cold, wet cloths or ice packs on the head, neck, armpits and groin.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "If possible, move the person suffering from heat stroke into a cool, shaded area. Remove any outer clothing. Place a cold, wet cloth or ice pack on the head, neck, armpits, and groin."
+        }
+      ]
+    },
+    {
+      "instruction": "For heat exhaustion (heavy sweating, weakness, dizziness or nausea), move the person somewhere cooler and loosen their clothing. Use cool, wet cloths and offer sips of water.",
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Heavy sweating; weakness or tiredness; cool, pale, clammy skin; fast, weak pulse; muscle cramps; dizziness, nausea or vomiting; headache; fainting."
+        },
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Move person to a cooler environment, preferably a well air-conditioned room. Loosen clothing. Apply cool, wet cloths or have person sit in a cool bath. Offer sips of water."
+        }
+      ]
+    },
+    {
+      "instruction": "Get medical help immediately if a person with heat exhaustion vomits, gets worse, or has symptoms for more than 1 hour.",
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Seek immediate medical attention if the person vomits, symptoms worsen or last longer than 1 hour"
+        }
+      ]
+    },
+    {
+      "instruction": "If your home has no air conditioning, go to a cooling center. Cool showers or baths also help.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "If air conditioning is not available in your home find a cooling center."
+        },
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Take cool showers or baths."
+        }
+      ]
+    },
+    {
+      "instruction": "Drink plenty of fluids, and avoid hard activity in the midday heat.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Drink plenty of fluids to stay hydrated."
+        },
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Avoid high-energy activities or outdoor work during midday heat if possible."
+        }
+      ]
+    },
+    {
+      "instruction": "Check on family members, older adults and neighbors.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Check on family members, older adults and neighbors."
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "instruction": "Do not give fluids to someone with heat stroke.",
+      "evidence": [
+        {
+          "url": "https://www.weather.gov/safety/heat-illness",
+          "quote": "Do NOT give fluids."
+        }
+      ]
+    },
+    {
+      "instruction": "Do not leave people or pets in a closed car on a warm day.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Never leave people or pets in a closed car on a warm day."
+        }
+      ]
+    },
+    {
+      "instruction": "Do not rely on a fan as your main way to cool down.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/heat",
+          "quote": "Do not rely on a fan as your primary cooling device."
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "situation": "It is a very hot day. Your neighbor is confused, their speech is slurred, and their skin is hot and red.",
+      "question": "What do you do first?",
+      "options": [
+        {
+          "title": "Call 911",
+          "description": "Get emergency help right away."
+        },
+        {
+          "title": "Give them a cold drink",
+          "description": "Help them drink a full glass."
+        },
+        {
+          "title": "Let them rest for an hour",
+          "description": "See if they feel better."
+        }
+      ],
+      "answer": 1,
+      "stepId": "step-1"
+    },
+    {
+      "situation": "It is very hot, and your home has no air conditioning.",
+      "question": "What is the best plan?",
+      "options": [
+        {
+          "title": "Sit in front of a fan",
+          "description": "Use it as your main way to cool down."
+        },
+        {
+          "title": "Go to a cooling center",
+          "description": "Spend time somewhere that is cool."
+        },
+        {
+          "title": "Wait in a parked car",
+          "description": "Sit in the car with the windows closed."
+        }
+      ],
+      "answer": 2,
+      "stepId": "step-5"
+    }
+  ]
+}

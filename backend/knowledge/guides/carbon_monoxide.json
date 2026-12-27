@@ -1,0 +1,158 @@
+{
+  "title": "Carbon monoxide",
+  "steps": [
+    {
+      "instruction": "If a carbon monoxide alarm sounds, get everyone outside immediately, including pets.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "If you are alerted by either a CO alarm or detector, evacuate immediately."
+        },
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Get everyone in the household, including pets, outside immediately to your meeting place."
+        }
+      ]
+    },
+    {
+      "instruction": "Call 911 yourself once you are outside.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Call 911 once you are outside."
+        }
+      ]
+    },
+    {
+      "instruction": "Stay outside until emergency responders say it is safe to go back in.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Do not go back inside until emergency responders say it is safe."
+        }
+      ]
+    },
+    {
+      "instruction": "Know the signs of poisoning. It can feel like the flu, with dizziness, headache, confusion, vomiting, trouble breathing or tiredness.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "The initial symptoms are often described as “flu-like” and can include"
+        },
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Dizziness"
+        },
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Headache"
+        },
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Mental confusion"
+        },
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Vomiting"
+        },
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Trouble breathing"
+        },
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Feeling tired"
+        }
+      ]
+    },
+    {
+      "instruction": "If you were exposed, get a blood test within 4 hours.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "If you have been exposed to CO it is important to get a blood test within 4 hours of the exposure."
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "instruction": "Do not use a generator inside your home, basement, garage or shed, or on a porch.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Do not use portable generators inside your home, basement, garage, crawlspace, shed, or in a semi-enclosed space like a porch."
+        }
+      ]
+    },
+    {
+      "instruction": "Do not use a charcoal or gas grill inside your home, garage, vehicle or tent, or on a porch.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Never use a charcoal or gas grill inside your home, garage, vehicle, tent or semi- enclosed space like a porch."
+        }
+      ]
+    },
+    {
+      "instruction": "Do not leave a car running in a garage, even with the garage door open.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Never leave a car running inside a garage, even if the garage door is open."
+        }
+      ]
+    },
+    {
+      "instruction": "Do not heat your home with a gas range or oven.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+          "quote": "Do not use a gas range or oven to heat your home."
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "situation": "Your carbon monoxide alarm sounds. Nobody feels sick.",
+      "question": "What do you do first?",
+      "options": [
+        {
+          "title": "Open the windows",
+          "description": "Let in fresh air and stay inside."
+        },
+        {
+          "title": "Get everyone outside",
+          "description": "Leave immediately, with your pets."
+        },
+        {
+          "title": "Take out the battery",
+          "description": "It may be a false alarm."
+        }
+      ],
+      "answer": 2,
+      "stepId": "step-1"
+    },
+    {
+      "situation": "You are outside after the alarm, and it has stopped.",
+      "question": "When do you go back in?",
+      "options": [
+        {
+          "title": "When the alarm is quiet",
+          "description": "The gas must be gone."
+        },
+        {
+          "title": "After ten minutes",
+          "description": "That is enough time for fresh air."
+        },
+        {
+          "title": "When responders say it is safe",
+          "description": "Wait outside until then."
+        }
+      ],
+      "answer": 3,
+      "stepId": "step-3"
+    }
+  ]
+}

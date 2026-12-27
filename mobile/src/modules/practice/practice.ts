@@ -4,7 +4,11 @@ import * as database from '@/database/database';
 import { scenarioIds, type ScenarioId } from '@/modules/emergency/situations';
 import { loadGuide } from '@/modules/knowledge/guides';
 import type { Guide } from '@/modules/knowledge/playbook.repository';
-import type { PlaybookStep, PracticeQuestion } from '@/modules/knowledge/release';
+import {
+  organizationNames,
+  type PlaybookStep,
+  type PracticeQuestion,
+} from '@/modules/knowledge/release';
 
 const hasQuestions = ({ playbook }: Guide) => playbook.practice.length > 0;
 
@@ -31,10 +35,8 @@ export function guidanceFor({ playbook, sources }: Guide, { stepId }: PracticeQu
   const isAvoid = playbook.avoid.some(({ id }) => id === stepId);
   // The release was checked, so the step exists.
   const step = [...playbook.steps, ...playbook.avoid].find(({ id }) => id === stepId) as PlaybookStep;
-  const organizations = sources
-    .filter(({ id }) => step.sourceIds.includes(id))
-    .map(({ organization }) => organization);
-  return { isAvoid, instruction: step.instruction, sourceText: organizations.join(', ') };
+  const sourceText = organizationNames(sources.filter(({ id }) => step.sourceIds.includes(id)));
+  return { isAvoid, instruction: step.instruction, sourceText };
 }
 
 export const countMatches = (questions: readonly PracticeQuestion[], choices: readonly number[]) =>

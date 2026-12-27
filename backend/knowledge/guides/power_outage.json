@@ -1,0 +1,143 @@
+{
+  "title": "Power outage",
+  "steps": [
+    {
+      "instruction": "Stay at least 35 feet away from fallen power lines and anything they touch. Call 911 yourself to report them.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html",
+          "quote": "Stay at least 35 feet away from fallen power lines and anything they are touching. Call 911 and let them know."
+        }
+      ]
+    },
+    {
+      "instruction": "If your home is too hot or too cold, or you have a medical device that needs power, go to a place that has power.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html",
+          "quote": "Evacuate if your home is too hot or too cold, or if you have medical devices that need power."
+        },
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Go to a community location with power if heat or cold is extreme."
+        }
+      ]
+    },
+    {
+      "instruction": "Use flashlights, not candles.",
+      "evidence": [
+        {
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html",
+          "quote": "Use flashlights, not candles."
+        }
+      ]
+    },
+    {
+      "instruction": "Use a generator only outdoors, at least 20 feet away from windows, doors and attached garages.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Generators and fuel should always be used outdoors and at least 20 feet away from windows, doors and attached garages."
+        }
+      ]
+    },
+    {
+      "instruction": "Turn off or unplug appliances and electronics. Power can return with a surge that damages them.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Turn off or disconnect appliances, equipment, or electronics. Power may return with momentary surges or spikes that can cause damage."
+        }
+      ]
+    },
+    {
+      "instruction": "Keep the refrigerator and freezer closed. A closed refrigerator keeps food cold for about 4 hours. A full freezer holds its temperature for about 48 hours.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Keep freezers and refrigerators closed. The refrigerator will keep food cold for about four hours. A full freezer will keep the temperature for about 48 hours."
+        }
+      ]
+    },
+    {
+      "instruction": "Throw away food that has been at 40°F or warmer for two hours or more, or that has an unusual odor, color or texture.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Throw away any food that has been exposed to temperatures 40 degrees or higher for two hours or more, or that has an unusual odor, color or texture."
+        }
+      ]
+    },
+    {
+      "instruction": "If the power is out for more than a day, throw away medicine that should be refrigerated, unless its label says otherwise. Ask your doctor or pharmacist immediately for a new supply.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "If the power is out for more than a day, discard any medication that should be refrigerated, unless the drug’s label says otherwise. Consult your doctor or pharmacist immediately for a new supply."
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "instruction": "Do not heat your home with a gas stove or oven. It can cause carbon monoxide poisoning.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Do not use a gas stove or oven to heat your home. It increases your risk of carbon monoxide poisoning."
+        }
+      ]
+    },
+    {
+      "instruction": "Do not use a camp stove or charcoal grill indoors.",
+      "evidence": [
+        {
+          "url": "https://www.ready.gov/power-outages",
+          "quote": "Generators, camp stoves or charcoal grills should always be used outdoors and at least 20 feet away from windows."
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "situation": "The power is out, and you want to run a generator.",
+      "question": "Where do you put it?",
+      "options": [
+        {
+          "title": "In the garage",
+          "description": "Leave the garage door open."
+        },
+        {
+          "title": "Outside, next to a window",
+          "description": "Keep the cord short."
+        },
+        {
+          "title": "Outside, far from the house",
+          "description": "At least 20 feet from windows and doors."
+        }
+      ],
+      "answer": 3,
+      "stepId": "step-4"
+    },
+    {
+      "situation": "The power went out an hour ago. You have food in the refrigerator.",
+      "question": "What do you do?",
+      "options": [
+        {
+          "title": "Keep the door closed",
+          "description": "The food stays cold for longer."
+        },
+        {
+          "title": "Check the food often",
+          "description": "Open the door to see if it is cold."
+        },
+        {
+          "title": "Throw everything away",
+          "description": "Empty the refrigerator now."
+        }
+      ],
+      "answer": 1,
+      "stepId": "step-6"
+    }
+  ]
+}

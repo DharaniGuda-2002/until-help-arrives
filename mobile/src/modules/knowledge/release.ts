@@ -8,6 +8,10 @@ export interface Source {
   url: string;
 }
 
+/** Each organization once. A step can cite two pages of the same one. */
+export const organizationNames = (sources: readonly Source[]) =>
+  [...new Set(sources.map(({ organization }) => organization))].join(', ');
+
 export interface PlaybookStep {
   id: string;
   order: number;

@@ -48,6 +48,7 @@ npm run find-sources
 
 Set `TAVILY_API_KEY` in `.env` first. The command searches for official pages about the first four guides with Tavily, and saves their text in `knowledge/review/`, one file for each guide. Git ignores that folder, because some of the text is under copyright.
 
+- The pages quoted by the drafts in `knowledge/guides/` are listed in `knowledge/topics.ts` and are always fetched. Search results fill the remaining places, up to five pages for each guide.
 - Only pages on the exact-hostname allowlist are kept, and every redirect is checked.
 - The text is for a person to review, with the commands below. Nothing is approved or shown in the app.
 - It uses Tavily credits and never runs in CI. A topic searched in the last seven days is skipped. Add `-- --force` to search again.
@@ -62,7 +63,7 @@ This lists the pages waiting for review and the other commands. It runs only on 
 
 1. Read a page with `npm run review -- show <ID>`. For a page you approved before, it shows only what changed.
 2. Approve it with `npm run review -- approve <ID>`, or reject it with `npm run review -- reject <ID> <reason>`.
-3. Write the guide in `knowledge/guides/<guide>.json`, for example `extreme_heat.json`:
+3. Read the draft in `knowledge/guides/<guide>.json` and correct anything you disagree with. The first four guides have drafts. They are not approved. If you quote another page, list it in `knowledge/topics.ts`. The format is:
 
    ```json
    {

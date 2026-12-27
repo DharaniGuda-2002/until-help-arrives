@@ -17,6 +17,7 @@ function run(
     checkUrl?: CheckUrl;
     store?: KnowledgeStore;
     now?: Date;
+    pages?: { title: string; url: string }[];
   } = {},
 ) {
   const { found = [heat], texts = { [heat]: 'Drink water.' } } = options;
@@ -32,7 +33,7 @@ function run(
   };
   const checkUrl = options.checkUrl ?? (async (url: string) => ({ url }));
   const store = options.store ?? emptyStore();
-  return { tavily, result: discover(topic, store, { tavily, checkUrl, now: options.now ?? now }) };
+  return { tavily, result: discover({ ...topic, pages: options.pages ?? [] }, store, { tavily, checkUrl, now: options.now ?? now }) };
 }
 
 it('saves a new page as a pending candidate', async () => {
@@ -159,7 +160,7 @@ it('reports a page without text', async () => {
 
 it('adds a topic to a page that another topic found', async () => {
   const first = await run().result;
-  const outage = { id: 'power_outage', query: 'x' } as const;
+  const outage = { id: 'power_outage', query: 'x', pages: [] } as const;
   const { tavily } = run();
   const { store } = await discover(outage, first.store, { tavily, checkUrl: async (url) => ({ url }), now });
   expect(store.documents[0]?.topics).toEqual(['extreme_heat', 'power_outage']);
@@ -168,4 +169,28 @@ it('adds a topic to a page that another topic found', async () => {
 it('does not count a search as done when no page could be read', async () => {
   const { store } = await run({ checkUrl: async () => ({ rejected: 'could not be reached' }) }).result;
   expect(store.checkedAt).toEqual({});
+});
+
+it('always fetches the listed pages, before the ones that were found', async () => {
+  const listed = [1, 2, 3, 4, 5, 6].map((n) => ({
+    title: `Listed ${n}`,
+    url: `https://www.ready.gov/listed-${n}`,
+  }));
+  const { tavily, result } = run({ pages: listed, found: [heat, listed[0]!.url], texts: { [listed[0]!.url]: 'Text.' } });
+  const { store } = await result;
+  expect(tavily.extract).toHaveBeenCalledWith(listed.map(({ url }) => url));
+  expect(store.documents[0]).toMatchObject({ title: 'Listed 1', url: listed[0]!.url });
+});
+
+it('fills the remaining places with found pages', async () => {
+  const listed = { title: 'Listed', url: 'https://www.ready.gov/listed' };
+  const { tavily, result } = run({ pages: [listed], found: [heat] });
+  await result;
+  expect(tavily.extract).toHaveBeenCalledWith([listed.url, heat]);
+});
+
+it('checks a listed page like any other', async () => {
+  const listed = { title: 'Listed', url: 'https://example.com/page' };
+  const { summary } = await run({ pages: [listed] }).result;
+  expect(summary.rejected).toEqual([{ url: listed.url, reason: 'not on the allowlist' }]);
 });
