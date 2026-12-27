@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import type { KnowledgeStore, SourceDocument, TopicId, UpdateCandidate } from '../types/knowledge.ts';
 import {
   domainOf,
+  isCollectableUrl,
   isTrustedUrl,
   normalizeUrl,
   pageKey,
@@ -64,6 +65,10 @@ export async function discover(
     const url = URL.canParse(page.url) ? normalizeUrl(page.url) : page.url;
     if (!isTrustedUrl(url)) {
       summary.rejected.push({ url, reason: 'not on the allowlist' });
+      continue;
+    }
+    if (!isCollectableUrl(url)) {
+      summary.rejected.push({ url, reason: 'its terms do not allow collecting pages' });
       continue;
     }
     const known = results.get(pageKey(url));

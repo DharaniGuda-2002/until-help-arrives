@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { trustedHosts } from '../validators/source.validator.ts';
+import { collectableHosts } from '../validators/source.validator.ts';
 
 /** The message is safe to log: it never contains the key or Tavily's reply. */
 export class TavilyError extends Error {}
@@ -48,7 +48,7 @@ export function createTavily(apiKey: string, fetch: typeof globalThis.fetch): Ta
         'search',
         {
           query,
-          include_domains: trustedHosts,
+          include_domains: collectableHosts,
           max_results: 8,
           search_depth: 'basic',
           include_answer: false,
