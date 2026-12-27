@@ -1,6 +1,6 @@
 # Offline Design
 
-> Status: **draft.** Implemented: bundled release, local storage, the guide screen, saved places and downloads of both. Alerts are not. Offline is a primary requirement, not a fallback.
+> Status: **draft.** Implemented: bundled release, local storage, the guide screen, saved places, downloads of both, and weather alerts. Offline is a primary requirement, not a fallback.
 
 ## Available offline
 
@@ -54,7 +54,8 @@ Rules:
 
 - Offline or cached screens show "Saved information — last verified <date>". They never show live statuses.
 - Resource availability offline is always "Availability unknown".
-- Alerts shown from cache are labelled with their fetch time and are not presented as active.
+- Alerts shown from cache are labelled with their fetch time and are not presented as active. Alerts that have ended are left out.
+- The app checks for alerts when Home or the alerts screen opens, every five minutes while it stays open, and when the user returns to the app. After ten minutes without a successful check, alerts count as saved, not current.
 
 ## Device-dependent features
 

@@ -46,6 +46,8 @@ Every one of these has an automated test once the related workflow exists ([TEST
 - Normal emergency guidance comes only from approved playbooks in the active knowledge release.
 - A guide is published only if every step has an exact quote from an approved official page, and the owner types their approval after reading it in full.
 - No automatically generated emergency instructions may be published.
+- National Weather Service alerts are the one exception (owner decision, 2026-12-27, [ADR 0011](adr/0011-weather-alerts.md)). Their official text is shown word for word, with its sender and times. No AI reads or changes it.
+- The app never says there are no alerts when a check failed.
 - Unsupported or ambiguous situations get a fixed safe fallback (contact 911 if in danger, plus links to official sources), never generated advice.
 - Every displayed step shows its source and the playbook's review date.
 - Practice Mode is visibly labelled as practice on every screen.
@@ -87,6 +89,7 @@ Starts only after a tap. It reads only what the guide screen shows, with the 911
 - The microphone starts only after the user taps, and stops when they leave the voice screen or the app. The app never records audio to a file or sends it to our server. Words are recognized on the phone when it supports that; otherwise the phone may send the audio to Apple or Google, and the voice screen says so (wording approved by the owner, 2026-12-27). The user reviews the words before they go further.
 - The emergency description and briefing card are kept in memory only. They are cleared when the user leaves Get Help Now. The card is never sent anywhere.
 - Location is used only with permission; manual city selection is always available. It is read once after the user taps, kept in memory only, and never sent. The map does not move to it, because that would show the map service where the user is.
+- Weather alerts are always requested for both cities, so the server does not learn which one the user chose. The request contains nothing about the user.
 - The map loads from OpenFreeMap, which sees the phone's internet address and the area shown on the map.
 - Family Safety Check-in (backlog) will share status only with explicitly chosen contacts. No public tracking.
 

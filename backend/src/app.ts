@@ -2,13 +2,16 @@ import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyError, type FastifyLoggerOptions } from 'fastify';
 
 import type { PublishedRelease } from './repositories/release.repository.ts';
+import { alertsRoutes } from './routes/alerts.routes.ts';
 import { emergencyRoutes } from './routes/emergency.routes.ts';
 import { knowledgeRoutes } from './routes/knowledge.routes.ts';
+import type { GetAlerts } from './services/alerts.service.ts';
 import type { Interpret } from './services/claude.service.ts';
 
 interface AppOptions {
   interpret: Interpret;
   release: PublishedRelease;
+  getAlerts: GetAlerts;
   logger?: FastifyLoggerOptions & { stream?: NodeJS.WritableStream };
 }
 
@@ -17,7 +20,7 @@ const errorNames: Record<number, string> = {
   429: 'too_many_requests',
 };
 
-export async function buildApp({ interpret, release, logger }: AppOptions) {
+export async function buildApp({ interpret, release, getAlerts, logger }: AppOptions) {
   const app = Fastify({
     bodyLimit: 16 * 1024,
     // Cloud Run adds the caller's address as the last X-Forwarded-For entry. Earlier ones can be faked.
@@ -44,5 +47,6 @@ export async function buildApp({ interpret, release, logger }: AppOptions) {
   app.get('/api/v1/health', () => ({ status: 'ok' }));
   emergencyRoutes(app, interpret);
   knowledgeRoutes(app, release);
+  alertsRoutes(app, getAlerts);
   return app;
 }

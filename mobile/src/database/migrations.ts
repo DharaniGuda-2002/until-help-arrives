@@ -39,6 +39,11 @@ export const migrations: readonly string[] = [
      content TEXT NOT NULL,
      PRIMARY KEY (release_version, id)
    );`,
+  `CREATE TABLE local_alerts (
+     city TEXT PRIMARY KEY,
+     content TEXT NOT NULL,
+     checked_at TEXT NOT NULL
+   );`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {
