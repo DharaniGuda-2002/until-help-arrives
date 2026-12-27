@@ -1,7 +1,104 @@
 {
-  "version": 1,
-  "publishedAt": "2026-12-26",
+  "version": 2,
+  "publishedAt": "2026-12-27",
   "sources": [],
   "playbooks": [],
-  "resources": []
+  "resources": [
+    {
+      "id": "wakemed-raleigh",
+      "name": "WakeMed Raleigh Campus",
+      "category": "hospital",
+      "city": "raleigh",
+      "address": "3000 New Bern Avenue, Raleigh, NC 27610",
+      "latitude": 35.784154,
+      "longitude": -78.587949,
+      "phone": "919-350-8000",
+      "sourceUrl": "https://www.wakemed.org/location/raleigh-campus-adult-er",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "wakemed-north",
+      "name": "WakeMed North Hospital",
+      "category": "hospital",
+      "city": "raleigh",
+      "address": "10000 Falls of Neuse Road, Raleigh, NC 27614",
+      "latitude": 35.909234,
+      "longitude": -78.597931,
+      "phone": "919-350-8000",
+      "sourceUrl": "https://www.wakemed.org/location/north-hospital-er",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "unc-rex",
+      "name": "UNC REX Hospital",
+      "category": "hospital",
+      "city": "raleigh",
+      "address": "4420 Lake Boone Trail, Raleigh, NC 27607",
+      "latitude": 35.8183,
+      "longitude": -78.7039,
+      "phone": "919-784-1615",
+      "sourceUrl": "https://www.unchealth.org/care-services/locations/unc-rex-hospital-emergency-department-unc-rex-hospital",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "duke-raleigh",
+      "name": "Duke Raleigh Hospital",
+      "category": "hospital",
+      "city": "raleigh",
+      "address": "3400 Wake Forest Road, Raleigh, NC 27609",
+      "latitude": 35.828719,
+      "longitude": -78.618885,
+      "phone": "919-954-3271",
+      "sourceUrl": "https://www.dukehealth.org/locations/duke-raleigh-emergency-room",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "duke-university",
+      "name": "Duke University Hospital",
+      "category": "hospital",
+      "city": "durham",
+      "address": "2301 Erwin Road, Durham, NC 27705",
+      "latitude": 36.007098,
+      "longitude": -78.937123,
+      "phone": "919-684-2413",
+      "sourceUrl": "https://www.dukehealth.org/locations/duke-university-hospital-emergency-room",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "duke-regional",
+      "name": "Duke Regional Hospital",
+      "category": "hospital",
+      "city": "durham",
+      "address": "3643 N Roxboro Street, Durham, NC 27704",
+      "latitude": 36.036806,
+      "longitude": -78.90026,
+      "phone": "919-470-5345",
+      "sourceUrl": "https://www.dukehealth.org/locations/duke-regional-hospital-emergency-room",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "wake-recovery-response",
+      "name": "Wake Recovery Response Center (mental health crisis, adults)",
+      "category": "community",
+      "city": "raleigh",
+      "address": "107 Sunnybrook Road, Raleigh, NC 27610",
+      "latitude": 35.78277,
+      "longitude": -78.58328,
+      "phone": "919-975-5396",
+      "sourceUrl": "https://www.wake.gov/departments-government/behavioral-health/having-crisis",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "durham-recovery-response",
+      "name": "Durham Recovery Response Center (mental health crisis)",
+      "category": "community",
+      "city": "durham",
+      "address": "309 Crutchfield Street, Durham, NC 27704",
+      "latitude": 36.03879,
+      "longitude": -78.90255,
+      "phone": "919-560-7305",
+      "sourceUrl": "https://dconc.gov/Public-Health1/Documents/SubstanceUseandAddiction/English-SUD-Resource-Guide-2025-hyperlinks.pdf",
+      "verifiedAt": "2026-12-27"
+    }
+  ]
 }

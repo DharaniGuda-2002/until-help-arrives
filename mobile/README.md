@@ -1,6 +1,6 @@
 # Until Help Arrives: mobile app
 
-Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. With a server address, Home shows National Weather Service alerts. Nearby help shows saved places on a map and in lists, but has no approved places yet. Prepare has the household profile, the emergency plan and the emergency kit checklist, which stay on the phone. Recovery links to official pages for five needs and has a checklist for the user's own tasks. Practice mode is built, but has no approved questions yet. Settings has light or dark mode, the saved guides, a starting city, privacy with deleting saved data, and sources.
+Expo app (TypeScript, Expo Router). Early development: navigation, Home, the situation picker, offline guide storage, the on-device danger-sign rules, describing by text or voice, reading guidance aloud, and the help sound are built. With a server address, the app also suggests a situation. Every guide opens the emergency briefing card, which works offline. No approved emergency guides are included yet, so every situation shows the 911 reminder and official sources. With a server address, Home shows National Weather Service alerts. Nearby help shows eight approved places on a map and in lists. Prepare has the household profile, the emergency plan and the emergency kit checklist, which stay on the phone. Recovery links to official pages for five needs and has a checklist for the user's own tasks. Practice mode is built, but has no approved questions yet. Settings has light or dark mode, the saved guides, a starting city, privacy with deleting saved data, and sources.
 
 ```bash
 npm ci
@@ -25,7 +25,7 @@ Set `EXPO_PUBLIC_API_URL` in `.env` to the backend's address, without a slash at
 
 ## Places
 
-Nearby help shows the verified places in `resources` in `assets/playbooks/release.json`. There are none yet. To add owner-approved places, edit that list, raise `version`, and update the approved list in `src/modules/knowledge/__tests__/release.test.ts`. Each place needs an official source on the allowlist and a verification date.
+Nearby help shows the verified places in `resources` in `assets/playbooks/release.json`. There are eight: six hospitals and two crisis centers. Shelters and cooling stations that open only for an event are left out. Check every place again before a launch, and after that at least twice a year. To change them with the owner's approval, edit that list, raise `version`, and update the approved list in `src/modules/knowledge/__tests__/release.test.ts`. Each place needs an official source on the allowlist, or on the list for places in `src/modules/knowledge/trusted-hosts.ts`, and a verification date.
 
 ## Offline guides
 

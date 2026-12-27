@@ -1,6 +1,6 @@
 import { scenarioIds, type ScenarioId } from '@/modules/emergency/situations';
 
-import { isTrustedUrl } from './trusted-hosts';
+import { isPlaceSource, isTrustedUrl } from './trusted-hosts';
 
 export interface Source {
   id: string;
@@ -120,7 +120,7 @@ function checkResources(resources: unknown) {
         (typeof place.phone === 'string' && /^\d{3}-\d{3}-\d{4}$/.test(place.phone)),
       `place ${id} has a bad phone number`,
     );
-    check(isText(place.sourceUrl) && isTrustedUrl(place.sourceUrl), `place ${id} is not trusted`);
+    check(isText(place.sourceUrl) && isPlaceSource(place.sourceUrl), `place ${id} is not trusted`);
     check(isDate(place.verifiedAt), `place ${id} has no valid verification date`);
   }
   check(isUnique(resources.map((place) => place.id)), 'place IDs repeat');
