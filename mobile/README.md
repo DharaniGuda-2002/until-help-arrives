@@ -9,6 +9,8 @@ npm start
 
 Voice input and the map need a development build (`npx expo run:ios` or `npx expo run:android`). In Expo Go, the voice screen offers typing instead, and Nearby help shows only the lists.
 
+To test on a real phone, follow [the phone test checklist](../docs/PHONE_TEST.md).
+
 Checks, also run in CI:
 
 ```bash
