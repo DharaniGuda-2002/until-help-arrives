@@ -4,6 +4,14 @@
     {
       "evidence": [
         {
+          "url": "https://www.cdc.gov/hurricanes/safety/how-to-safely-stay-safe-after-a-hurricane-or-other-tropical-storm.html",
+          "quote": "If you have a CO detector and it starts beeping, leave your home right away and call 911."
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
           "url": "https://www.ncdps.gov/news/press-releases/2024/08/09/avoid-deadly-carbon-monoxide-during-and-after-tropical-system-debby",
           "quote": "Even low levels of carbon monoxide can cause dizziness, fatigue, nausea, headaches, confusion or fainting. If you are experiencing these symptoms, get to fresh air immediately and seek medical attention."
         }
@@ -70,6 +78,26 @@
   ],
   "practice": [
     {
+      "situation": "Your carbon monoxide detector starts beeping. Nobody feels sick.",
+      "question": "What do you do?",
+      "options": [
+        {
+          "title": "Open the windows",
+          "description": "Let in fresh air and stay inside."
+        },
+        {
+          "title": "Leave and call 911",
+          "description": "Get out of your home right away."
+        },
+        {
+          "title": "Take out the battery",
+          "description": "It may be a false alarm."
+        }
+      ],
+      "answer": 2,
+      "stepId": "step-1"
+    },
+    {
       "situation": "A heater is running in a closed room. You and a friend both have a headache and feel dizzy.",
       "question": "What do you do first?",
       "options": [
@@ -87,7 +115,7 @@
         }
       ],
       "answer": 2,
-      "stepId": "step-1"
+      "stepId": "step-2"
     },
     {
       "situation": "It is cold, and you want to warm up the car before you leave.",

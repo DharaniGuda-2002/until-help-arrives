@@ -18,6 +18,10 @@
         {
           "url": "https://www.ready.gov/heat",
           "quote": "If possible, move the person suffering from heat stroke into a cool, shaded area. Remove any outer clothing. Place a cold, wet cloth or ice pack on the head, neck, armpits, and groin."
+        },
+        {
+          "url": "https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf",
+          "quote": "Do not give the person anything to drink"
         }
       ]
     },
@@ -30,6 +34,18 @@
         {
           "url": "https://www.ready.gov/heat",
           "quote": "Signs: Heavy sweating, paleness, muscle cramps, tiredness, weakness, fast or weak pulse, dizziness, headache, fainting, nausea, vomiting"
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "url": "https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf",
+          "quote": "Get medical help right away if:"
+        },
+        {
+          "url": "https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf",
+          "quote": "You are throwing up"
         }
       ]
     },
@@ -123,7 +139,7 @@
         }
       ],
       "answer": 2,
-      "stepId": "step-4"
+      "stepId": "step-5"
     }
   ]
 }
