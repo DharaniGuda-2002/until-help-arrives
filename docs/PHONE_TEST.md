@@ -40,6 +40,7 @@ You need two builds, because one build cannot test everything:
 | 1.3 | Switch the phone between light and dark mode. | Colors change, and all text stays readable. | | |
 | 1.4 | Set the phone's text size to its largest, then open Get Help Now. | Text grows. You can scroll to every button and read it. | | |
 | 1.5 | Turn on VoiceOver or TalkBack, and open Get Help Now and one situation. | It reads each item in a sensible order, starting near the top. Every button has a name. | | |
+| 1.6 | Android only: in the phone's settings, open the app's permissions. | Only location and microphone are listed. | – | |
 
 ## 2. Get Help Now
 
