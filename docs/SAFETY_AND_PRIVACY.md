@@ -65,6 +65,10 @@ Initial allowlist: `ready.gov`, `usfa.fema.gov`, `fema.gov`, `cdc.gov`, `weather
 
 Candidates pending verification (not on the allowlist): `duke-energy.com`, `news.duke-energy.com`, `foodsafety.gov`, `readync.gov`, `api.weather.gov` / `forecast.weather.gov` (exact subdomains of weather.gov to list explicitly).
 
+## Reading aloud
+
+Starts only after a tap. It reads only what the guide screen shows, with the 911 instruction first, and stops when the user leaves the screen.
+
 ## Help sound
 
 - Activated only by an explicit user tap. Never triggered by AI classification.

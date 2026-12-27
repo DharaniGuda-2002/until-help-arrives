@@ -5,22 +5,24 @@ import { Text } from 'react-native';
 import { LinkRow } from '@/components/LinkRow';
 import { NoticeCard } from '@/components/NoticeCard';
 import { Screen } from '@/components/Screen';
-import { DangerNotice } from '@/modules/emergency/DangerNotice';
-import { GuideSteps } from '@/modules/emergency/GuideSteps';
+import { DangerNotice, useDangerText } from '@/modules/emergency/DangerNotice';
+import { guideLines, GuideSteps } from '@/modules/emergency/GuideSteps';
 import { OfficialSources } from '@/modules/emergency/OfficialSources';
+import { ReadAloud } from '@/modules/emergency/ReadAloud';
 import { findSituation, officialSources } from '@/modules/emergency/situations';
 import { useGuide } from '@/modules/knowledge/guides';
 import { useTheme } from '@/theme/ThemeProvider';
 import { typography } from '@/theme/tokens';
 
+const fallback = {
+  title: 'No approved guide yet',
+  text: 'This app has no reviewed steps for this situation. Use the official sources below.',
+};
+
 function SafeFallback() {
   return (
     <>
-      <NoticeCard
-        tone="information"
-        title="No approved guide yet"
-        text="This app has no reviewed steps for this situation. Use the official sources below."
-      />
+      <NoticeCard tone="information" {...fallback} />
       <OfficialSources sources={officialSources} />
     </>
   );
@@ -32,6 +34,7 @@ export default function GuideScreen() {
   const { colors } = useTheme();
   const situation = findSituation(scenarioId);
   const guide = useGuide(situation?.scenarioId ?? null);
+  const danger = useDangerText(situation?.id);
   return (
     <Screen
       kind="emergency"
@@ -41,6 +44,15 @@ export default function GuideScreen() {
       <DangerNotice situationId={situation?.id} />
       {guide === undefined && (
         <Text style={[typography.body, { color: colors.textSecondary }]}>Opening saved guide…</Text>
+      )}
+      {guide !== undefined && (
+        <ReadAloud
+          lines={[
+            danger.title,
+            danger.text,
+            ...(guide ? guideLines(guide) : [fallback.title, fallback.text]),
+          ]}
+        />
       )}
       {guide === null && <SafeFallback />}
       {guide && <GuideSteps guide={guide} />}
