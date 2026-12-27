@@ -7,7 +7,8 @@ interface ChoiceRowProps<T> {
   /** Read by screen readers. */
   label: string;
   options: readonly { value: T; label: string }[];
-  value: T;
+  /** Undefined when nothing is chosen yet. */
+  value: T | undefined;
   onChange: (value: T) => void;
 }
 

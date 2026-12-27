@@ -13,7 +13,7 @@ Until Help Arrives is an emergency preparedness app for Raleigh and Durham, Nort
 - You do not need an account.
 - We do not show ads, sell your information or track you across apps and websites.
 - Your household profile, emergency plan and checklists stay on your phone. We never receive them.
-- If you describe an emergency in your own words and continue, those words are sent to our server and to an AI service called Claude, to suggest a situation. You can choose a situation from a list instead, and nothing is sent.
+- If you describe an emergency in your own words, the app asks whether it may send them to our server and to an AI service called Claude, to suggest a situation. Nothing is sent unless you allow it. You can always choose a situation from a list instead.
 
 ## What stays on your phone
 
@@ -23,7 +23,7 @@ The app saves these on your phone. They are not sent to us:
 - your emergency plan, including contacts, meeting places and notes
 - your emergency kit and recovery checklists
 - which practice scenarios you finished
-- your settings, such as your city and light or dark mode
+- your settings, such as your city, light or dark mode, and whether descriptions may be sent
 
 Your plan leaves the app only if you print it or save it as a PDF. After that, your phone, printer or the place you save it handles the copy.
 
@@ -38,12 +38,12 @@ The app also uses these for a short time and does not save them:
 
 ### Descriptions of an emergency
 
-If you type or speak a description and continue while you are online, the app sends your words, and whether you typed or spoke them, to our server. Our server sends the words to Claude, an AI service made by Anthropic. Claude suggests which situation fits. It does not write emergency instructions.
+The first time you type or speak a description, the app asks for your permission. If you allow it, then each time you continue with a description while you are online, the app sends your words, and whether you typed or spoke them, to our server. Our server sends the words to Claude, an AI service made by Anthropic. Claude suggests which situation fits. It does not write emergency instructions.
 
 - **Please leave out names, addresses and other details that identify someone.** A description may still include health information, for example that someone is hurt.
 - Our server does not save descriptions or write them to its logs.
 - Anthropic normally deletes this data within 30 days. It may keep it longer if the law requires it. If its systems flag content as breaking its usage policy, it may keep that content for up to 2 years, and the related safety scores for up to 7 years. See [Anthropic's data retention page](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).
-- To send nothing, choose a situation from the list.
+- You can change your answer at any time in Settings, Privacy and data. To send nothing, choose "Don't allow" or pick a situation from the list.
 
 ### Voice
 
@@ -73,7 +73,7 @@ We use what we receive only to suggest a situation, provide weather alerts and g
 
 ## Your choices
 
-- **Do not send a description:** choose a situation from the list.
+- **Sending descriptions:** allow it or turn it off in Settings, Privacy and data.
 - **Turn off access:** you can refuse or turn off the microphone and location in your phone's settings. The rest of the app still works.
 - **Delete what you saved:** open Settings, Privacy and data, Delete my data. Deleting the app also removes it from your phone. Older backups and printed copies do not change.
 
@@ -107,8 +107,6 @@ If we change this policy, we will update it here and change the date at the top.
 
 **Change in the app first**
 
-- [ ] **Ask permission before sending a description to Claude.** Apple's App Review Guideline 5.1.2(i) asks for clear disclosure and explicit permission before personal data goes to a third-party AI. Now the app shows a notice, and tapping Continue sends the words.
-- [ ] **Correct "Claude may keep them for up to 30 days".** The text screen and the privacy screen both say this, but flagged content can be kept for longer.
 - [ ] Add a link to the published policy in Settings, Privacy and data. Apple asks for one inside the app.
 
 **Make true and check**

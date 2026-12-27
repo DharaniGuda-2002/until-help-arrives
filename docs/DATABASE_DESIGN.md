@@ -40,7 +40,7 @@ Every `source_documents` entry has: `sourceId`, `url` (official), `organization`
 | `recovery_tasks` | The user's own recovery tasks: text and whether it is done (device only) |
 | `practice_results` | Which practice scenarios were finished, and when. No answers or scores (device only) |
 | `kit_progress` | One row for each checklist item: checked or not, and when it last changed |
-| `app_settings` | One row for each setting that is not the default: light or dark, and starting city (device only) |
+| `app_settings` | One row for each setting that is not the default: light or dark, starting city, and whether descriptions may be sent to Claude (device only) |
 | `sync_state` | Active release version, checksum, last sync attempt/success |
 
 ### Rules

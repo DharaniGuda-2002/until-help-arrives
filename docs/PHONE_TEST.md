@@ -126,7 +126,7 @@ Set up the backend as `backend/README.md` describes, including the two Claude se
 
 | # | Do this | Expect | iPhone | Android |
 |---|---|---|---|---|
-| 8.1 | Open **Type it**. Read the privacy text, then send a made-up "There is smoke in my kitchen". | The text says that your words go to Claude. A fitting situation is suggested next to the full list. | | |
+| 8.1 | Open **Type it** and send a made-up "The lights went off on our street". Answer **No**, then tap **Allow**. | The list shows at once. The question names Claude, and nothing is sent before you tap. Then a fitting situation is suggested. The app does not ask again. | | |
 | 8.2 | Stop the server and send another made-up description. | The full list appears without waiting. | | |
 | 8.3 | Start the server and open Home. | "Around your area" shows alerts, or says there are none, with the time of the check. | | |
 | 8.4 | Compare **See weather alerts** with weather.gov for Wake and Durham counties. | The same alerts, word for word. | | |

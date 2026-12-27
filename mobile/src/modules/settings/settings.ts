@@ -8,10 +8,17 @@ export interface Settings {
   theme: ThemePreference;
   /** Undefined means both cities. */
   city: City | undefined;
+  /** Whether descriptions may be sent to Claude. Undefined until the user answers. */
+  aiSharing: 'allowed' | 'declined' | undefined;
 }
 
-const defaults: Settings = { theme: 'system', city: undefined };
+const defaults: Settings = {
+  theme: 'system',
+  city: undefined,
+  aiSharing: undefined,
+};
 const themes = ['light', 'dark'] as const;
+const aiAnswers = ['allowed', 'declined'] as const;
 
 // Starts with the defaults, so that no screen waits for storage.
 let settings = defaults;
@@ -42,6 +49,7 @@ export async function loadSettings(): Promise<void> {
     update({
       theme: themes.find((theme) => theme === saved.theme) ?? defaults.theme,
       city: cities.find((city) => city === saved.city),
+      aiSharing: aiAnswers.find((answer) => answer === saved.aiSharing),
     });
   } catch {
     update(defaults);

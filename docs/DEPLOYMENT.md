@@ -10,7 +10,7 @@ Run these commands yourself on your own computer. **Never put a key in a command
 
 - Check the two county codes in [backend/README.md](../backend/README.md#before-deploying).
 - In the Claude Console, create a key only for this server. **Set a monthly spending limit.** This is the only limit that stops spending on suggestions. When it is reached, the app keeps working with its own rules and the full list.
-- Check how long Claude keeps descriptions for the model you chose. The app tells people "up to 30 days".
+- Check how long Claude keeps descriptions for the model you chose. The app and the [privacy policy](PRIVACY_POLICY.md) say "normally deleted within 30 days", with exceptions.
 - Choose a contact address for the app that may be shared with the National Weather Service. Do not use a personal one.
 - Check current prices for Cloud Run, Cloud Build, Artifact Registry and Secret Manager.
 

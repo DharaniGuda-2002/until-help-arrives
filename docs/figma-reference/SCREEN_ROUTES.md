@@ -34,6 +34,7 @@ Home, Prepare and Map are tabs. Emergency descriptions stay in app state and are
 ## Agreed differences from the design
 
 - Describe by text: a yes/no danger question is added when no danger sign is found (owner decision, 2026-12-26). The location field is left out until the map uses it.
+- Sending descriptions: the design has no permission question. It is a card above the list of situations, with "Allow" and "Don't allow" (owner decision, 2026-12-27).
 - Voice: the privacy notice says that audio may go to Apple or Google. The transcript is one editable field instead of a quote plus an empty field. The review screen repeats the privacy notice and shows the 911 notice at the top, in place of the reminder at the bottom.
 - Guide: a "Read aloud" button is added under the 911 notice. The product brief requires it, but the design has no control for it.
 - Help sound: opens from the bottom of Get Help Now, because the design has no link to it. The "Works offline" card is one line in the message card, and the 911 notice is added at the top.
