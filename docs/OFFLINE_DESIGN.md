@@ -1,6 +1,6 @@
 # Offline Design
 
-> Status: **draft.** Implemented: bundled release, local storage, the guide screen and guide downloads. Saved resources and alerts are not. Offline is a primary requirement, not a fallback.
+> Status: **draft.** Implemented: bundled release, local storage, the guide screen, saved places and downloads of both. Alerts are not. Offline is a primary requirement, not a fallback.
 
 ## Available offline
 

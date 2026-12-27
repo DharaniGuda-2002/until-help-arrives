@@ -130,7 +130,7 @@ flowchart TD
     H --> I["Directions or contact"]
 ```
 
-How "Directions or contact" works without a dialer or paid maps is an open decision — see [ADR 0005](adr/0005-open-decisions.md).
+Phone numbers are text only, and directions open the phone's maps app ([ADR 0009](adr/0009-phone-numbers-and-directions.md)). Built so far: the saved places. The map, markers and device location come next.
 
 ## Workflow 8: Tavily knowledge updates
 

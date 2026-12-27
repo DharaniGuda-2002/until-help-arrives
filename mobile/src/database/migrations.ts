@@ -33,6 +33,12 @@ export const migrations: readonly string[] = [
    );`,
   `ALTER TABLE sync_state ADD COLUMN last_attempt_at TEXT;
    ALTER TABLE sync_state ADD COLUMN last_success_at TEXT;`,
+  `CREATE TABLE local_resources (
+     release_version INTEGER NOT NULL,
+     id TEXT NOT NULL,
+     content TEXT NOT NULL,
+     PRIMARY KEY (release_version, id)
+   );`,
 ];
 
 export async function migrate(db: Database, list = migrations): Promise<void> {

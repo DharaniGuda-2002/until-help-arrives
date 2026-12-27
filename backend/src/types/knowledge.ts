@@ -61,6 +61,26 @@ const playbookStep = z.strictObject({
   sourceIds: z.array(z.string()).min(1),
 });
 
+const resource = z.strictObject({
+  id: z.string(),
+  name: z.string(),
+  category: z.enum([
+    'hospital',
+    'urgent_care',
+    'shelter',
+    'cooling_center',
+    'food_water',
+    'community',
+  ]),
+  city: z.enum(['raleigh', 'durham']),
+  address: z.string(),
+  latitude: z.number(),
+  longitude: z.number(),
+  phone: z.string().optional(),
+  sourceUrl: z.string(),
+  verifiedAt: z.string(),
+});
+
 /** The file that ships with the app. mobile/src/modules/knowledge/release.ts checks it again. */
 export const knowledgeRelease = z.strictObject({
   version: z.int().min(1),
@@ -79,6 +99,7 @@ export const knowledgeRelease = z.strictObject({
       sourceIds: z.array(z.string()),
     }),
   ),
+  resources: z.array(resource),
 });
 
 export type GuideDraft = z.infer<typeof guideDraft>;

@@ -1,20 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { formatDate } from '@/modules/knowledge/dates';
 import type { Guide } from '@/modules/knowledge/playbook.repository';
 import type { PlaybookStep } from '@/modules/knowledge/release';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radii, spacing, typography } from '@/theme/tokens';
 
 import { OfficialSources } from './OfficialSources';
-
-function formatDate(isoDate: string): string {
-  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
-}
 
 /** What "Read aloud" says for this guide. */
 export function guideLines({ playbook, sources }: Guide): string[] {

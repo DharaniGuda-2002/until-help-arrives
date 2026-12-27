@@ -12,3 +12,4 @@ One file per decision: `NNNN-short-title.md` with Status, Context, Decision, Con
 | [0006](0006-zod-validation.md) | Zod for backend validation | Accepted |
 | [0007](0007-help-sound-voice.md) | AI-generated voice for the help sound | Accepted |
 | [0008](0008-review-on-the-owners-computer.md) | Guides are reviewed on the owner's computer first | Accepted |
+| [0009](0009-phone-numbers-and-directions.md) | Phone numbers are text, directions use the phone's maps app | Accepted |

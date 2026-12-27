@@ -134,6 +134,7 @@ export function buildRelease(
       .filter(({ id }) => used.has(id))
       .sort((a, b) => a.id.localeCompare(b.id)),
     playbooks,
+    resources: release.resources,
   };
 }
 

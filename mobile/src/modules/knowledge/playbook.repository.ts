@@ -4,6 +4,7 @@ import type { ScenarioId } from '@/modules/emergency/situations';
 import {
   validateRelease,
   type EmergencyPlaybook,
+  type EmergencyResource,
   type KnowledgeRelease,
   type Source,
 } from './release';
@@ -22,7 +23,7 @@ async function activeVersion(db: Transaction): Promise<number> {
 
 /** Installs a valid, newer release in one transaction. Returns false if it is not newer. */
 export async function installRelease(db: Database, candidate: unknown): Promise<boolean> {
-  const { version, sources, playbooks } = validateRelease(candidate);
+  const { version, sources, playbooks, resources } = validateRelease(candidate);
   let installed = false;
   await db.withExclusiveTransactionAsync(async (txn) => {
     if (version <= (await activeVersion(txn))) return;
@@ -43,6 +44,14 @@ export async function installRelease(db: Database, candidate: unknown): Promise<
         JSON.stringify(playbook),
       );
     }
+    for (const resource of resources) {
+      await txn.runAsync(
+        'INSERT INTO local_resources (release_version, id, content) VALUES (?, ?, ?)',
+        version,
+        resource.id,
+        JSON.stringify(resource),
+      );
+    }
     await txn.runAsync(
       `INSERT INTO sync_state (id, active_version) VALUES (1, ?)
        ON CONFLICT (id) DO UPDATE SET active_version = excluded.active_version`,
@@ -50,6 +59,7 @@ export async function installRelease(db: Database, candidate: unknown): Promise<
     );
     await txn.runAsync('DELETE FROM local_playbooks WHERE release_version <> ?', version);
     await txn.runAsync('DELETE FROM local_sources WHERE release_version <> ?', version);
+    await txn.runAsync('DELETE FROM local_resources WHERE release_version <> ?', version);
     installed = true;
   });
   return installed;
@@ -72,6 +82,14 @@ export async function getPlaybook(db: Database, scenarioId: ScenarioId): Promise
       .filter(({ id }) => playbook.sourceIds.includes(id))
       .map(({ id, organization, url }) => ({ id, organization, url })),
   };
+}
+
+export async function getResources(db: Database): Promise<EmergencyResource[]> {
+  const rows = await db.getAllAsync<{ content: string }>(
+    `SELECT content FROM local_resources
+     JOIN sync_state ON active_version = release_version`,
+  );
+  return rows.map(({ content }) => JSON.parse(content) as EmergencyResource);
 }
 
 export interface SyncState {

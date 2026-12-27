@@ -11,7 +11,7 @@
 | GET | `/api/v1/knowledge/updates?since=<version>` | Full release package if newer than `since`, else `204` |
 | GET | `/api/v1/knowledge/playbooks/:id` | One approved playbook. Not built: the app downloads the whole release |
 | POST | `/api/v1/emergency/interpret` | `EmergencyInput` → `EmergencyInterpretation` (Claude, validated) |
-| GET | `/api/v1/resources?city=<raleigh\|durham>&category=<c>` | Verified resources |
+| GET | `/api/v1/resources?city=<raleigh\|durham>&category=<c>` | Verified resources. Not built: places are part of the knowledge release |
 | GET | `/api/v1/alerts?city=<raleigh\|durham>` | NWS alerts and official notices, each with source and timestamps |
 
 Public endpoints are rate-limited.
@@ -76,21 +76,21 @@ export interface EmergencyPlaybook {
 export interface EmergencyResource {
   id: string;
   name: string;
-  category: string;
+  category: "hospital" | "urgent_care" | "shelter" | "cooling_center" | "food_water" | "community";
+  city: "raleigh" | "durham";
   address: string;
   latitude: number;
   longitude: number;
   phone?: string;
   sourceUrl: string;
   verifiedAt: string;
-  availability: "confirmed" | "unknown";
 }
 ```
 
 ### Planned additions (to confirm in their workflow PRs)
 
 - `EmergencyPlaybook.avoid?: PlaybookStep[]` — "what to avoid" items, sourced like steps.
-- `EmergencyResource.availabilityCheckedAt?: string` — required when `availability` is `"confirmed"`.
+- `EmergencyResource` has no availability, because saved data cannot show that a place is open. Live availability would need its own field with a check time.
 - The briefing card is not part of the API. It lives only on the phone, as text fields: `location`, `whatHappened`, `peopleAffected`, `symptomsOrHazards`, `actionsTaken`. An empty field counts as unknown. The user reviews the whole card at once, and any change needs a new review.
 
 ### Validation rules

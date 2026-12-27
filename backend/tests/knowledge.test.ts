@@ -8,7 +8,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.ts';
 import { readRelease, releasePath } from '../src/repositories/release.repository.ts';
 
-const release = { version: 3, publishedAt: '2027-01-05', sources: [], playbooks: [] };
+const release = { version: 3, publishedAt: '2027-01-05', sources: [], playbooks: [], resources: [] };
 // Spacing and accents must reach the phone unchanged, or the checksum would not match.
 const text = `${JSON.stringify({ ...release, publishedAt: '2027-01-05 é' }, null, 2)}\n`;
 let app: Awaited<ReturnType<typeof buildApp>>;
