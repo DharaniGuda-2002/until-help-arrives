@@ -1,6 +1,6 @@
 # Phone test checklist
 
-> Status: **not run yet.** The app has never been run on a real phone. Record results here only for checks you did.
+> Status: **started.** The app builds and opens on an iPhone. No check below has a recorded result yet. Record results here only for checks you did.
 
 **Never call 911 as part of a test.** The app cannot call, so no check needs it. Use made-up names, phone numbers and emergencies. Warn people nearby before you play the help sound.
 
