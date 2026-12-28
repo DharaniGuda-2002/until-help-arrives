@@ -6,14 +6,26 @@ When something goes wrong at home, the app helps you understand what to do, show
 
 > **Important:** This app does not call 911, dispatch responders, or contact emergency services. In an emergency, contact 911 yourself. The app is not a substitute for emergency responders, medical professionals or official instructions.
 
+## Demo
+
+[![A sped-up walkthrough of the app: the kitchen fire guide, the emergency brief, describing an emergency, practice, the emergency kit, nearby help and dark mode](docs/demo/preview.gif)](docs/demo/until-help-arrives-demo.mp4)
+
+[Watch the full video](docs/demo/until-help-arrives-demo.mp4) (2 minutes, no sound). It shows the app's real screens running in a browser, not on an iPhone, so the live map is missing. All details typed in it are made up.
+
 ## Status
 
-Early development. Screens are not designed yet. Work proceeds one workflow at a time through GitHub Issues and Pull Requests, test-first.
+Early development. The app builds and opens on an iPhone, and [phone testing](docs/PHONE_TEST.md) is in progress. It is not in the App Store or on Google Play.
 
-## Planned stack
+- The planned screens are built. Family Safety Check-in is left for later.
+- One emergency guide is published: kitchen fire. Extreme heat, power outage and carbon monoxide are drafts, so the app shows official links for them instead of steps.
+- The backend works on a developer's computer and is not deployed.
+
+Work proceeds one workflow at a time through GitHub Issues and Pull Requests, test-first.
+
+## Stack
 
 - Mobile: React Native + Expo (TypeScript, Expo Router, Expo SQLite)
-- Backend: Node.js + TypeScript + Fastify on Google Cloud Run, Firestore
+- Backend: Node.js + TypeScript + Fastify, planned for Google Cloud Run with Firestore
 - AI and retrieval: Claude API, Tavily Search/Extract (backend only)
 
 ## Background
