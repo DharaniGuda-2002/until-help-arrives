@@ -88,57 +88,42 @@ A reminder to call 911 yourself stays at the top of every emergency screen, whic
 The app does the important work on the phone. The server is optional: it suggests a situation, shows weather alerts and delivers new guides. If it is missing or fails, the guides still open.
 
 ```mermaid
-flowchart LR
-    subgraph PHONE["Phone app: works offline"]
-        VOICE["Voice<br/>speech to text,<br/>read aloud"]
-        RULES["Danger-sign rules<br/>fixed code, no AI"]
-        DB[("SQLite<br/>guides, places,<br/>plan, settings")]
-        SOUND["Help sound<br/>saved recording"]
-        UI["Screens<br/>React Native<br/>and Expo"]
-        VOICE <--> UI
-        RULES <--> UI
-        DB <--> UI
-        SOUND <--> UI
+flowchart TB
+    subgraph PHONE["Phone: works offline"]
+        UI["App screens<br/>React Native"]
+        RULES["Danger-sign rules"]
+        DB[("SQLite<br/>guides, places, your plan")]
+        UI --> RULES
+        UI <--> DB
     end
 
-    subgraph CLOUD["Google Cloud: planned"]
-        INT["Cloud Run<br/>interprets words"]
-        KNOW["Cloud Run<br/>sends new guides"]
-        ALERT["Cloud Run<br/>gets alerts"]
-        KEYS["Secret Manager<br/>Claude key"]
-        LOGS["Cloud Logging<br/>no user text"]
-    end
+    API["Optional server<br/>Node.js + Fastify<br/>not deployed yet"]
+    REL["Published guides"]
+    API --> REL
 
-    subgraph OUTSIDE["Outside services"]
-        CLAUDE["Claude API<br/>finds a match"]
-        NWS["National<br/>Weather Service"]
-        TILES["OpenFreeMap<br/>map images"]
-    end
+    CLAUDE["Claude API<br/>finds a match"]
+    NWS["Weather Service<br/>official alerts"]
+    TILES["OpenFreeMap<br/>map images"]
 
-    UI -.->|"if you allow it"| INT
-    UI -.-> KNOW
-    UI -.-> ALERT
-    INT -.-> CLAUDE
-    ALERT -.-> NWS
+    UI <-.->|"Suggestions, new<br/>guides and alerts"| API
+    API -.-> CLAUDE
+    API -.-> NWS
     UI -.-> TILES
 
     classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
-    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E,stroke-dasharray:6 4
-    classDef ai fill:#5B3E96,stroke:#3B2766,color:#FFFFFF
-    class UI,RULES,DB,SOUND phone
-    class INT,KNOW,ALERT,KEYS,LOGS server
-    class CLAUDE,VOICE ai
+    class UI,RULES,DB phone
+    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
+    class API,REL server
 ```
 
 **How to read it**
 
-- **Teal** runs on the phone and works offline. **Purple** uses AI. **Tan with a dashed border** is planned on Google Cloud.
+- **Teal** runs on the phone and works offline. **Tan** is the server.
 - **Dotted lines** need internet. Voice input also needs it on some phones, which use Apple or Google to turn speech into words.
-- The three Cloud Run boxes are one small Node.js and Fastify server. It limits how often and how much each caller can send.
+- Your words go to the server and Claude only if you allow it. The Claude key stays on the server and is never in the app.
 - Before the phone saves a new guide, it checks that the file is complete and valid. If not, it keeps the guides it has.
-- The Claude key stays on the server and is never in the app.
 
-**Is it on Google Cloud today?** Not yet. The server is written and tested, and its container is built on every pull request, but it runs only on a developer's computer. The app was built to work without a server, so the guides came first. The [deployment guide](docs/DEPLOYMENT.md) has the steps for Cloud Run.
+**Where does the server run?** It is planned for Google Cloud, but it is not there yet. The server is written and tested, and its container is built on every pull request, but it runs only on a developer's computer. The app was built to work without a server, so the guides came first. The [deployment guide](docs/DEPLOYMENT.md) has the steps for Cloud Run.
 
 | Google Cloud service | Planned use | State |
 |---|---|---|
