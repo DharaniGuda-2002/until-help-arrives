@@ -1,0 +1,23 @@
+flowchart TD
+    START(["Get Help Now"]) --> HOW{"How do you want<br/>to tell us?"}
+    HOW -->|Speak| WORDS["Check your words"]
+    HOW -->|Type| RULES{"Phone checks for<br/>danger signs"}
+    WORDS --> RULES
+    HOW -->|Choose from a list| GUIDE
+
+    RULES -->|Found| CALL["Call 911 yourself now"]
+    RULES -->|Not found| ASK{"Is anyone hurt,<br/>trapped or in danger?"}
+    ASK -->|Yes or not sure| CALL
+    ASK -->|No| PICK["Choose the closest situation"]
+    CALL --> PICK
+
+    PICK --> GUIDE{"Is there a<br/>published guide?"}
+    GUIDE -->|Yes| STEPS["Official steps,<br/>with read aloud"]
+    GUIDE -->|Not yet| LINKS["Links to<br/>official sources"]
+    STEPS --> BRIEF["Emergency brief<br/>for the 911 call"]
+    LINKS --> BRIEF
+
+    classDef urgent fill:#B42318,stroke:#7A1710,color:#FFFFFF
+    classDef main fill:#245967,stroke:#163B45,color:#FFFFFF
+    class CALL urgent
+    class START,STEPS,BRIEF main

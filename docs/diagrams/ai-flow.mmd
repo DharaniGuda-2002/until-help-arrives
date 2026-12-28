@@ -1,0 +1,23 @@
+flowchart TD
+    WORDS(["You type or speak"]) --> RULES["Phone checks for<br/>danger signs"]
+    WORDS -.->|"only if you allow it"| INPUT["Server checks<br/>the request"]
+    INPUT -.-> CLAUDE["Claude finds<br/>the best match"]
+    CLAUDE -.-> VALID{"Does the answer<br/>fit the format?"}
+    VALID -->|No, or no reply| LIST["Full list,<br/>no AI needed"]
+    VALID -->|Yes| QUOTE["Code checks it<br/>uses your words"]
+    QUOTE -->|Best match| SUGGEST["Suggested situation"]
+    QUOTE -->|Warning words| WARN["Call 911 yourself now"]
+    RULES -->|Danger sign| WARN
+    RULES --> LIST
+    SUGGEST --> YOU["You choose"]
+    LIST --> YOU
+    YOU --> GUIDE(["Approved guide<br/>or official links"])
+
+    classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
+    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
+    classDef ai fill:#5B3E96,stroke:#3B2766,color:#FFFFFF
+    classDef urgent fill:#B42318,stroke:#7A1710,color:#FFFFFF
+    class RULES,LIST,SUGGEST,YOU,GUIDE phone
+    class INPUT,VALID,QUOTE server
+    class CLAUDE ai
+    class WARN urgent

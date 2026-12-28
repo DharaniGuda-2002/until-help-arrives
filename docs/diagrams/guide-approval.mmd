@@ -1,0 +1,9 @@
+flowchart LR
+    FIND["Tavily collects<br/>official pages"] --> READ["A person approves<br/>each page"]
+    READ --> CHECK{"Is every quote<br/>an exact match?"}
+    CHECK -->|No| STOP["Not published"]
+    CHECK -->|Yes| OK["Owner approves<br/>the full guide"]
+    OK --> APP(["Guide ships<br/>in the app"])
+
+    classDef main fill:#245967,stroke:#163B45,color:#FFFFFF
+    class OK,APP main
