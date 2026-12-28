@@ -32,54 +32,15 @@ When something goes wrong at home, it is hard to search, read and think clearly.
 
 The whole app, from Home. **Get Help Now** is on every main screen.
 
-```mermaid
-flowchart LR
-    HOME(["Home"])
-    HOME --> HELP["Get Help Now"]
-    HOME --> PREP["Prepare"]
-    HOME --> MAP["Map"]
-    HOME --> REC["Recovery"]
-    HOME --> SET["Settings"]
-
-    HELP --> H1["Steps, 911 brief,<br/>help sound"]
-    PREP --> P1["Profile, plan,<br/>kit, practice"]
-    MAP --> M1["Hospitals and<br/>crisis centers"]
-    REC --> R1["Official help and<br/>a checklist"]
-    SET --> S1["Appearance, city,<br/>privacy, sources"]
-
-    classDef urgent fill:#B42318,stroke:#7A1710,color:#FFFFFF
-    classDef main fill:#245967,stroke:#163B45,color:#FFFFFF
-    class HELP urgent
-    class HOME main
-```
+<p align="center">
+  <img src="docs/diagrams/whole-app.png" width="641" alt="Home leads to Get Help Now, Prepare, Map, Recovery and Settings. Get Help Now has the steps, the 911 brief and the help sound.">
+</p>
 
 What happens after you tap **Get Help Now**:
 
-```mermaid
-flowchart TD
-    START(["Get Help Now"]) --> HOW{"How do you want<br/>to tell us?"}
-    HOW -->|Speak| WORDS["Check your words"]
-    HOW -->|Type| RULES{"Phone checks for<br/>danger signs"}
-    WORDS --> RULES
-    HOW -->|Choose from a list| GUIDE
-
-    RULES -->|Found| CALL["Call 911 yourself now"]
-    RULES -->|Not found| ASK{"Is anyone hurt,<br/>trapped or in danger?"}
-    ASK -->|Yes or not sure| CALL
-    ASK -->|No| PICK["Choose the closest situation"]
-    CALL --> PICK
-
-    PICK --> GUIDE{"Is there a<br/>published guide?"}
-    GUIDE -->|Yes| STEPS["Official steps,<br/>with read aloud"]
-    GUIDE -->|Not yet| LINKS["Links to<br/>official sources"]
-    STEPS --> BRIEF["Emergency brief<br/>for the 911 call"]
-    LINKS --> BRIEF
-
-    classDef urgent fill:#B42318,stroke:#7A1710,color:#FFFFFF
-    classDef main fill:#245967,stroke:#163B45,color:#FFFFFF
-    class CALL urgent
-    class START,STEPS,BRIEF main
-```
+<p align="center">
+  <img src="docs/diagrams/get-help-now.png" width="480" alt="You speak, type or choose from a list. The phone checks your words for danger signs. If it finds none, it asks if anyone is hurt, trapped or in danger. Any danger shows Call 911 yourself now. You then choose the closest situation and see official steps or links, followed by the emergency brief.">
+</p>
 
 A reminder to call 911 yourself stays at the top of every emergency screen, whichever way you go.
 
@@ -87,34 +48,9 @@ A reminder to call 911 yourself stays at the top of every emergency screen, whic
 
 The app does the important work on the phone. The server is optional: it suggests a situation, shows weather alerts and delivers new guides. If it is missing or fails, the guides still open.
 
-```mermaid
-flowchart TB
-    subgraph PHONE["Phone: works offline"]
-        UI["App screens<br/>React Native"]
-        RULES["Danger-sign rules"]
-        DB[("SQLite<br/>guides, places, your plan")]
-        UI --> RULES
-        UI <--> DB
-    end
-
-    API["Optional server<br/>Node.js + Fastify<br/>not deployed yet"]
-    REL["Published guides"]
-    API --> REL
-
-    CLAUDE["Claude API<br/>finds a match"]
-    NWS["Weather Service<br/>official alerts"]
-    TILES["OpenFreeMap<br/>map images"]
-
-    UI <-.->|"Suggestions, new<br/>guides and alerts"| API
-    API -.-> CLAUDE
-    API -.-> NWS
-    UI -.-> TILES
-
-    classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
-    class UI,RULES,DB phone
-    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
-    class API,REL server
-```
+<p align="center">
+  <img src="docs/diagrams/architecture.png" width="652" alt="The phone holds the app screens, the danger-sign rules and a SQLite database, and works offline. Over the internet, the app can reach an optional server and OpenFreeMap. The server holds the published guides and calls the Claude API and the Weather Service.">
+</p>
 
 **How to read it**
 
@@ -139,47 +75,17 @@ AI helps the app understand you. It never decides that you are safe, and it neve
 
 ### From your words to the right guide
 
-```mermaid
-flowchart TD
-    WORDS(["You type or speak"]) --> RULES["Phone checks for<br/>danger signs"]
-    WORDS -.->|"only if you allow it"| INPUT["Server checks<br/>the request"]
-    INPUT -.-> CLAUDE["Claude finds<br/>the best match"]
-    CLAUDE -.-> VALID{"Does the answer<br/>fit the format?"}
-    VALID -->|No, or no reply| LIST["Full list,<br/>no AI needed"]
-    VALID -->|Yes| QUOTE["Code checks it<br/>uses your words"]
-    QUOTE -->|Best match| SUGGEST["Suggested situation"]
-    QUOTE -->|Warning words| WARN["Call 911 yourself now"]
-    RULES -->|Danger sign| WARN
-    RULES --> LIST
-    SUGGEST --> YOU["You choose"]
-    LIST --> YOU
-    YOU --> GUIDE(["Approved guide<br/>or official links"])
-
-    classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
-    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
-    classDef ai fill:#5B3E96,stroke:#3B2766,color:#FFFFFF
-    classDef urgent fill:#B42318,stroke:#7A1710,color:#FFFFFF
-    class RULES,LIST,SUGGEST,YOU,GUIDE phone
-    class INPUT,VALID,QUOTE server
-    class CLAUDE ai
-    class WARN urgent
-```
+<p align="center">
+  <img src="docs/diagrams/ai-flow.png" width="620" alt="Your words go to the danger-sign rules on the phone and, only if you allow it, through the server to Claude. Code checks the answer. Warning words show Call 911 yourself now, and the best match becomes a suggestion. Without an answer, the full list still works. You choose the situation.">
+</p>
 
 The list opens without waiting for Claude. AI can add a 911 warning, but it cannot remove one.
 
 ### How a guide gets into the app
 
-```mermaid
-flowchart LR
-    FIND["Tavily collects<br/>official pages"] --> READ["A person approves<br/>each page"]
-    READ --> CHECK{"Is every quote<br/>an exact match?"}
-    CHECK -->|No| STOP["Not published"]
-    CHECK -->|Yes| OK["Owner approves<br/>the full guide"]
-    OK --> APP(["Guide ships<br/>in the app"])
-
-    classDef main fill:#245967,stroke:#163B45,color:#FFFFFF
-    class OK,APP main
-```
+<p align="center">
+  <img src="docs/diagrams/guide-approval.png" width="800" alt="Tavily collects official pages, a person approves each page, and every quote must match exactly. The owner then approves the full guide, and it ships in the app.">
+</p>
 
 ### AI concepts in this project
 
@@ -251,7 +157,7 @@ The app needs no server or keys. To add suggestions and weather alerts, see [the
 |---|---|
 | [`mobile`](mobile/README.md) | The app |
 | [`backend`](backend/README.md) | The server, and the tools for reviewing and publishing guides |
-| `docs` | Product, design, safety and testing documents |
+| `docs` | Product, design, safety and testing documents. `docs/diagrams` has the pictures above and their Mermaid sources |
 | `shared` | Test examples for the danger-sign rules |
 
 ## Learn more

@@ -1,0 +1,26 @@
+flowchart TB
+    subgraph PHONE["Phone: works offline"]
+        UI["App screens<br/>React Native"]
+        RULES["Danger-sign rules"]
+        DB[("SQLite<br/>guides, places, your plan")]
+        UI --> RULES
+        UI <--> DB
+    end
+
+    API["Optional server<br/>Node.js + Fastify<br/>not deployed yet"]
+    REL["Published guides"]
+    API --> REL
+
+    CLAUDE["Claude API<br/>finds a match"]
+    NWS["Weather Service<br/>official alerts"]
+    TILES["OpenFreeMap<br/>map images"]
+
+    UI <-.->|"Suggestions, new<br/>guides and alerts"| API
+    API -.-> CLAUDE
+    API -.-> NWS
+    UI -.-> TILES
+
+    classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
+    class UI,RULES,DB phone
+    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
+    class API,REL server

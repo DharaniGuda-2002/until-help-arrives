@@ -1,0 +1,18 @@
+flowchart LR
+    HOME(["Home"])
+    HOME --> HELP["Get Help Now"]
+    HOME --> PREP["Prepare"]
+    HOME --> MAP["Map"]
+    HOME --> REC["Recovery"]
+    HOME --> SET["Settings"]
+
+    HELP --> H1["Steps, 911 brief,<br/>help sound"]
+    PREP --> P1["Profile, plan,<br/>kit, practice"]
+    MAP --> M1["Hospitals and<br/>crisis centers"]
+    REC --> R1["Official help and<br/>a checklist"]
+    SET --> S1["Appearance, city,<br/>privacy, sources"]
+
+    classDef urgent fill:#B42318,stroke:#7A1710,color:#FFFFFF
+    classDef main fill:#245967,stroke:#163B45,color:#FFFFFF
+    class HELP urgent
+    class HOME main
