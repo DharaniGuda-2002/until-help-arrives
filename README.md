@@ -85,38 +85,85 @@ A reminder to call 911 yourself stays at the top of every emergency screen, whic
 
 ## Architecture
 
-The app does the important work on the phone. The server is optional: it can suggest a situation, show weather alerts and deliver new guides. If it is missing or fails, the guides still open.
+The app does the important work on the phone. The server is optional: it suggests a situation, shows weather alerts and delivers new guides. If it is missing or fails, the guides still open.
 
 ```mermaid
-flowchart TB
-    subgraph PHONE["Phone: works offline"]
-        UI["App screens<br/>React Native"]
-        RULES["Danger-sign rules"]
-        DB[("SQLite<br/>guides, places, your plan")]
+flowchart LR
+    subgraph PHONE["Phone app (works offline)"]
+        direction TB
+        UI["Screens<br/>React Native + Expo"]
+        VOICE["Speech to text,<br/>read aloud"]
+        RULES["Danger-sign rules<br/>fixed code, no AI"]
+        DB[("SQLite<br/>guides, places,<br/>your plan")]
+        VOICE <--> UI
         UI --> RULES
         UI <--> DB
     end
 
-    API["Optional server<br/>Node.js + Fastify<br/>not deployed yet"]
-    REL["Published guides"]
-    API --> REL
+    subgraph SERVER["Server (optional)"]
+        direction TB
+        INT["Interpret<br/>your words"]
+        KNOW["Send new<br/>guides"]
+        ALERT["Get weather<br/>alerts"]
+    end
 
-    CLAUDE["Claude API<br/>finds a match"]
-    NWS["Weather Service<br/>official alerts"]
-    TILES["OpenFreeMap<br/>map images"]
+    subgraph OUTSIDE["Outside services"]
+        direction TB
+        CLAUDE["Claude API"]
+        NWS["National<br/>Weather Service"]
+        TILES["OpenFreeMap"]
+    end
 
-    UI <-.->|"Suggestions, new<br/>guides and alerts"| API
-    API -.-> CLAUDE
-    API -.-> NWS
-    UI -.-> TILES
+    UI -.->|"only if you allow it"| INT
+    UI -.-> KNOW
+    UI -.-> ALERT
+    INT -.-> CLAUDE
+    ALERT -.-> NWS
+    UI -.->|"map images"| TILES
 
     classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
-    class UI,RULES,DB phone
     classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
-    class API,REL server
+    classDef ai fill:#5B3E96,stroke:#3B2766,color:#FFFFFF
+    class UI,RULES,DB phone
+    class INT,KNOW,ALERT server
+    class CLAUDE,VOICE ai
 ```
 
-Dotted lines need internet. Your words go to the server and Claude only if you allow it. API keys stay on the server and are never in the app.
+**Purple** parts use AI. **Dotted lines** need internet. Voice input also needs it on some phones, which use Apple or Google to turn speech into words. The server is built with Node.js and Fastify and is not deployed yet. API keys stay on the server and are never in the app.
+
+## How AI is used
+
+AI helps the app understand you. It never decides that you are safe, and it never writes emergency steps.
+
+### From your words to the right guide
+
+```mermaid
+flowchart TD
+    WORDS(["You type or speak"]) --> RULES["Phone checks for<br/>danger signs"]
+    WORDS -.->|"only if you allow it"| INPUT["Server checks<br/>the request"]
+    INPUT -.-> CLAUDE["Claude finds<br/>the best match"]
+    CLAUDE -.-> VALID{"Does the answer<br/>fit the format?"}
+    VALID -->|No, or no reply| LIST["Full list,<br/>no AI needed"]
+    VALID -->|Yes| QUOTE["Code checks it<br/>uses your words"]
+    QUOTE -->|Best match| SUGGEST["Suggested situation"]
+    QUOTE -->|Warning words| WARN["Call 911 yourself now"]
+    RULES -->|Danger sign| WARN
+    RULES --> LIST
+    SUGGEST --> YOU["You choose"]
+    LIST --> YOU
+    YOU --> GUIDE(["Approved guide<br/>or official links"])
+
+    classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
+    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
+    classDef ai fill:#5B3E96,stroke:#3B2766,color:#FFFFFF
+    classDef urgent fill:#B42318,stroke:#7A1710,color:#FFFFFF
+    class RULES,LIST,SUGGEST,YOU,GUIDE phone
+    class INPUT,VALID,QUOTE server
+    class CLAUDE ai
+    class WARN urgent
+```
+
+The list opens without waiting for Claude. AI can add a 911 warning, but it cannot remove one.
 
 ### How a guide gets into the app
 
@@ -132,6 +179,25 @@ flowchart LR
     class OK,APP main
 ```
 
+### AI concepts in this project
+
+| Concept | What it means here | Where |
+|---|---|---|
+| **Intent classification** | Claude matches your words to one of six situations, or to none. | [`claude.service.ts`](backend/src/services/claude.service.ts) |
+| **Structured output** | Claude must answer in a fixed format, not free text. Any other answer is thrown away. | [`emergency.ts`](backend/src/types/emergency.ts) |
+| **Grounding** | Facts and warnings from Claude must be your own words. Code checks this, so an invented fact is dropped. Guide steps must match official pages exactly. | [`claude.service.ts`](backend/src/services/claude.service.ts), [`review.service.ts`](backend/src/services/review.service.ts) |
+| **Guardrails** | Fixed rules on the phone decide on danger signs first. Claude can only add a warning. | [`safety.rules.ts`](mobile/src/modules/emergency/safety.rules.ts) |
+| **Prompt injection defense** | Your words are treated as data, not as instructions. Claude has no tools, and its text is never shown as advice. | [`claude.service.ts`](backend/src/services/claude.service.ts) |
+| **Handling uncertainty** | If your words are unclear, the app offers up to three matches or asks for more detail. The question's wording is fixed. | [`Suggestion.tsx`](mobile/src/modules/emergency/Suggestion.tsx) |
+| **Human in the loop** | You choose the situation. A person approves every source and guide. | [`review.ts`](backend/knowledge/review.ts) |
+| **Fallback** | If Claude is slow, wrong or offline, the full list and saved guides still work. | [`api.client.ts`](mobile/src/modules/emergency/api.client.ts) |
+| **Evaluation** | 45 made-up descriptions compare Claude with the phone's rules: missed danger, needless warnings, speed and tokens. It is a small check, not a measure of accuracy. | [`evals`](backend/evals/run.ts) |
+| **Consent and privacy** | The app asks before it sends anything to Claude. The server does not store or log your words. | [`AiConsent.tsx`](mobile/src/modules/emergency/AiConsent.tsx) |
+
+**Left out on purpose:** there is no chatbot, AI agent, vector database or AI-written answer. The app finds a guide by its situation, so the same choice always opens the same approved text.
+
+More detail: [AI design](docs/AI_DESIGN.md).
+
 ## Tech stack
 
 | Part | Built with | Why |
@@ -141,7 +207,7 @@ flowchart LR
 | Map | MapLibre with OpenFreeMap | Free, with no map account or key |
 | Voice | The phone's own speech recognition and voices | The server never receives your audio |
 | Backend | Node.js, TypeScript, Fastify, Zod | Small, and checks everything it receives |
-| AI | Claude API | Matches a description to a situation. It never writes guidance |
+| AI | Claude API, with structured output | Matches a description to a situation. It never writes guidance |
 | Finding sources | Tavily | Searches only a fixed list of official websites |
 | Weather | National Weather Service | Official alerts, with no key |
 | Tests | Jest, React Native Testing Library, Vitest, GitHub Actions | Run on every pull request, with no paid API calls |
