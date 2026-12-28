@@ -89,47 +89,64 @@ The app does the important work on the phone. The server is optional: it suggest
 
 ```mermaid
 flowchart LR
-    subgraph PHONE["Phone app (works offline)"]
-        direction TB
-        UI["Screens<br/>React Native + Expo"]
-        VOICE["Speech to text,<br/>read aloud"]
+    subgraph PHONE["Phone app: works offline"]
+        VOICE["Voice<br/>speech to text,<br/>read aloud"]
         RULES["Danger-sign rules<br/>fixed code, no AI"]
-        DB[("SQLite<br/>guides, places,<br/>your plan")]
+        DB[("SQLite<br/>guides, places,<br/>plan, settings")]
+        SOUND["Help sound<br/>saved recording"]
+        UI["Screens<br/>React Native<br/>and Expo"]
         VOICE <--> UI
-        UI --> RULES
-        UI <--> DB
+        RULES <--> UI
+        DB <--> UI
+        SOUND <--> UI
     end
 
-    subgraph SERVER["Server (optional)"]
-        direction TB
-        INT["Interpret<br/>your words"]
-        KNOW["Send new<br/>guides"]
-        ALERT["Get weather<br/>alerts"]
+    subgraph CLOUD["Google Cloud: planned"]
+        INT["Cloud Run<br/>interprets words"]
+        KNOW["Cloud Run<br/>sends new guides"]
+        ALERT["Cloud Run<br/>gets alerts"]
+        KEYS["Secret Manager<br/>Claude key"]
+        LOGS["Cloud Logging<br/>no user text"]
     end
 
     subgraph OUTSIDE["Outside services"]
-        direction TB
-        CLAUDE["Claude API"]
+        CLAUDE["Claude API<br/>finds a match"]
         NWS["National<br/>Weather Service"]
-        TILES["OpenFreeMap"]
+        TILES["OpenFreeMap<br/>map images"]
     end
 
-    UI -.->|"only if you allow it"| INT
+    UI -.->|"if you allow it"| INT
     UI -.-> KNOW
     UI -.-> ALERT
     INT -.-> CLAUDE
     ALERT -.-> NWS
-    UI -.->|"map images"| TILES
+    UI -.-> TILES
 
     classDef phone fill:#245967,stroke:#163B45,color:#FFFFFF
-    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E
+    classDef server fill:#F5E9CF,stroke:#8A6A1F,color:#3B2E0E,stroke-dasharray:6 4
     classDef ai fill:#5B3E96,stroke:#3B2766,color:#FFFFFF
-    class UI,RULES,DB phone
-    class INT,KNOW,ALERT server
+    class UI,RULES,DB,SOUND phone
+    class INT,KNOW,ALERT,KEYS,LOGS server
     class CLAUDE,VOICE ai
 ```
 
-**Purple** parts use AI. **Dotted lines** need internet. Voice input also needs it on some phones, which use Apple or Google to turn speech into words. The server is built with Node.js and Fastify and is not deployed yet. API keys stay on the server and are never in the app.
+**How to read it**
+
+- **Teal** runs on the phone and works offline. **Purple** uses AI. **Tan with a dashed border** is planned on Google Cloud.
+- **Dotted lines** need internet. Voice input also needs it on some phones, which use Apple or Google to turn speech into words.
+- The three Cloud Run boxes are one small Node.js and Fastify server. It limits how often and how much each caller can send.
+- Before the phone saves a new guide, it checks that the file is complete and valid. If not, it keeps the guides it has.
+- The Claude key stays on the server and is never in the app.
+
+**Is it on Google Cloud today?** Not yet. The server is written and tested, and its container is built on every pull request, but it runs only on a developer's computer. The app was built to work without a server, so the guides came first. The [deployment guide](docs/DEPLOYMENT.md) has the steps for Cloud Run.
+
+| Google Cloud service | Planned use | State |
+|---|---|---|
+| Cloud Run | Runs the server, and scales down to nothing when nobody uses it | Files ready |
+| Secret Manager | Keeps the Claude key | Steps written |
+| Cloud Build and Artifact Registry | Build and store the container | Files ready |
+| Cloud Logging | Errors and timing, without anyone's words or IP address | Steps written |
+| Firestore and Cloud Scheduler | Store guides under review, and check sources on a schedule | Later. Not built |
 
 ## How AI is used
 
@@ -211,7 +228,7 @@ More detail: [AI design](docs/AI_DESIGN.md).
 | Finding sources | Tavily | Searches only a fixed list of official websites |
 | Weather | National Weather Service | Official alerts, with no key |
 | Tests | Jest, React Native Testing Library, Vitest, GitHub Actions | Run on every pull request, with no paid API calls |
-| Hosting (planned) | Google Cloud Run, Firestore | Not set up yet |
+| Hosting (planned) | Google Cloud Run, Secret Manager, later Firestore | Pay only for use. Not set up yet |
 
 ## Status
 
